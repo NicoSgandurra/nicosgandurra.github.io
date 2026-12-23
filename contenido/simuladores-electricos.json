@@ -16,7 +16,7 @@
   "problema": "Muchos temas de circuitos se entienden mejor cuando se puede cambiar un valor y ver qué pasa.",
   "trabajo": [
     "Implementación y revisión técnica de las ecuaciones.",
-    "Simuladores de factor de potencia, estrella-triángulo, caída de tensión por tramos y motores paso a paso.",
+    "Simuladores de factor de potencia, estrella-triángulo y caída de tensión por tramos.",
     "Material de teoría sobre teoremas de redes, sistemas trifásicos y resonancia."
   ],
   "limites": [

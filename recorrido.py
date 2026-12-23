@@ -7,8 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 BOOK = json.loads((ROOT / "capitulos.json").read_text(encoding="utf8"))
 CHAPTERS = {c["slug"]: c["id"] for c in BOOK}
-GALLERY = ["oswald", "cuackdernos", "mibilletera", "pcscanner", "neutro-flotante",
-           "motor-paso-a-paso", "simuladores-electricos"]
+GALLERY = ["oswald", "cuackdernos", "mibilletera", "neutro-flotante", "simuladores-electricos"]
 EXTRAS = [
     ("Centrales y transmisión", "Guía de estudio y simuladores", "https://nicosgandurra.github.io/Presentations-Deploy/centrales-y-transmision/"),
     ("TrucoScore", "Anotador de truco", "https://github.com/NicoSgandurra/TrucoScore"),
@@ -39,7 +38,7 @@ def portada():
       <div class="inicial">
         <div class="lugar"><i></i>San Rafael, Mendoza <span>/</span> Argentina</div>
         <h1 id="nombre"><span><b>Nicolás</b></span><span><b>Sgandurra<i>.</i></b></span></h1>
-        <p>Estudiante avanzado de <strong>Ingeniería Electromecánica</strong> en la UTN, programador y docente de Circuitos Eléctricos.</p>
+        <p>Técnico electricista y programador. Terminé de cursar <strong>Ingeniería Electromecánica</strong> en la UTN San Rafael.</p>
         <div class="salidas">
           <a class="accion" href="#dlr">Explorar proyectos {ico("down")}</a>
           <a href="https://github.com/NicoSgandurra">GitHub {ico("open")}</a>

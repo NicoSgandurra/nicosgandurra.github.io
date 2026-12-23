@@ -20,7 +20,7 @@ ROJO, AZUL, VERDE, AMBAR = "#ff7a7a", "#7cb4ff", "#4ade9b", "#fbbf24"
 TONOS = {"Sistemas eléctricos": VERDE, "Ingeniería mecánica y térmica": AMBAR, "Software y automatización": AZUL,
          "Sitios web": "#c4a1ff"}
 # Proyectos con un dibujo propio: en las tarjetas chicas se ve mejor que una captura
-ARTES = {"neutro-flotante", "motor-paso-a-paso", "pcscanner", "nexxo", "picocero",
+ARTES = {"neutro-flotante", "nexxo", "picocero",
          "rosca-transportadora", "intercambiador-de-calor"}
 SECCIONES = [("Inicio", "#inicio"), ("Proyectos", "#trabajo"), ("Sobre mí", "#sobre-mi"),
              ("Trayectoria", "#trayectoria"), ("Contacto", "#contacto")]
@@ -56,27 +56,6 @@ def arte(slug):
         for f, c in zip(fin, (ROJO, AZUL, VERDE)):
             p += [trazo([n, f], c, 3.5), circulo(*f, 6, relleno=c)]
         p.append(circulo(*n, 9, relleno=AMBAR))
-    elif slug == "motor-paso-a-paso":
-        p.append(circulo(cx, cy, 160, tenue))
-        for i in range(8):
-            a = math.radians(i * 45)
-            c = VERDE if i in (1, 5) else gris
-            for d in range(5):
-                r, b = 106 + d * 11, 0.16
-                p.append(trazo([(cx + r * math.cos(a - b), cy + r * math.sin(a - b)),
-                                (cx + r * math.cos(a + b), cy + r * math.sin(a + b))], c, 4))
-        rotor = [(cx + (84 if i % 2 else 66) * math.cos(i * math.pi / 18),
-                  cy + (84 if i % 2 else 66) * math.sin(i * math.pi / 18)) for i in range(37)]
-        p += [trazo(rotor, claro, 1.8), circulo(cx, cy, 18, claro, ancho=1.8)]
-    elif slug == "pcscanner":
-        for i in range(9):
-            q, largo = 136 + i * 16, 95 + (i * 37) % 80
-            p += [trazo([(q + 56, 120), (q + 56, 80), (q + 56 + (i - 4) * 14, 80 - abs(i - 4) * 8), (q + 56 + (i - 4) * 14, 0)], tenue),
-                  trazo([(q + 56, 280), (q + 56, 320), (q + 56 + (i - 4) * 14, 320 + abs(i - 4) * 8), (q + 56 + (i - 4) * 14, 400)], tenue),
-                  trazo([(240, q), (240 - largo, q)], tenue), trazo([(400, q), (400 + largo, q)], tenue),
-                  circulo(240 - largo, q, 3.5, relleno=gris), circulo(400 + largo, q, 3.5, relleno=gris)]
-        p += [rect(240, 120, 160, 160, panel, gris, 16),
-              trazo([(285, 170), (315, 200), (285, 230)], VERDE, 6), trazo([(327, 232), (358, 232)], claro, 6)]
     elif slug == "nexxo":
         p += [rect(70, 55, 500, 290, "#111214", tenue, 18), rect(96, 84, 48, 48, "#077451", rx=14),
               trazo([(105, 108), (113, 108), (119, 94), (126, 123), (131, 108), (136, 108)], "#fff", 3.5)]
@@ -242,7 +221,7 @@ def portada(fichas, base, vista_previa):
                     for d in extras)
     return pagina(
         "Nicolás Sgandurra · Ingeniería electromecánica y programación",
-        "Proyectos de ingeniería, software y simulación de Nicolás Sgandurra, estudiante de la UTN San Rafael y docente de Circuitos Eléctricos.",
+        "Portafolio de Nicolás Sgandurra, técnico electricista y programador de San Rafael. Proyectos de ingeniería electromecánica, simulación y desarrollo de software.",
         f"""<main id="contenido">
 {recorrido.portada()}
 {recorrido.capitulos(fichas)}
@@ -255,8 +234,8 @@ def portada(fichas, base, vista_previa):
       <h2>Hola, soy Nico.</h2>
     </div>
     <div class="aparece">
-      <p class="sobre-grande">Me recibí de técnico electricista en 2020. Actualmente curso Ingeniería Electromecánica en la UTN San Rafael.</p>
-      <p>Además programo simuladores para mis clases, herramientas de cálculo y software a medida. En el software para terceros empiezo por sentarme con quien lo va a usar, para ver cómo trabaja.</p>
+      <p class="sobre-grande">Me recibí de técnico electricista en 2020. Terminé de cursar Ingeniería Electromecánica en la UTN San Rafael y me quedan tres materias para recibirme.</p>
+      <p>Desarrollo simuladores, herramientas de cálculo y software a medida. Antes de programar, me siento con quien va a usar la herramienta para entender cómo trabaja.</p>
     </div>
   </div>
 </section>
@@ -270,7 +249,7 @@ def portada(fichas, base, vista_previa):
       <li class="aparece"><time>2020</time><div><h3>Técnico electricista</h3><p>Escuela 4-124 Reynaldo Merín.</p></div></li>
       <li class="aparece"><time>2021</time><div><h3>Ingeniería y docencia</h3><p>Entro a Ingeniería Electromecánica en la UTN San Rafael y empiezo a dar Circuitos Eléctricos 1 y 2 en la escuela donde me recibí.</p></div></li>
       <li class="aparece"><time>2022</time><div><h3>Tecnicatura Universitaria en Programación</h3><p>Cursada completa entre 2022 y 2024.</p></div></li>
-      <li class="aparece"><time>2026</time><div><h3>Software y sitios a medida</h3><p>Desarrollo un sistema de gestión para un comercio, que ya funciona en paralelo con el anterior, y sitios web para dos emprendimientos de San Rafael. Termino de cursar la carrera.</p></div></li>
+      <li class="aparece"><time>2026</time><div><h3>Software y sitios a medida</h3><p>Desarrollo un sistema de gestión para un comercio, que ya funciona en paralelo con el anterior, y sitios web para dos emprendimientos de San Rafael. Termino de cursar Ingeniería Electromecánica en la UTN.</p></div></li>
     </ol>
     <div class="herramientas aparece">
       <div class="tarjeta"><h3>Ingeniería</h3>{chips(["Mathcad", "AutoCAD", "Autodesk Inventor", "Excel"])}</div>
@@ -511,7 +490,7 @@ def enlaces(base, vista_previa=False):
   <div class="enlaces-caja">
     {icono(base)}
     <h1>Nicolás Sgandurra</h1>
-    <p class="enlaces-rol">Técnico electricista y estudiante de Ingeniería Electromecánica</p>
+    <p class="enlaces-rol">Técnico electricista y programador · Ingeniería Electromecánica, cursado completo</p>
     <p class="enlaces-pregunta">¿Adónde querés ir?</p>
     <nav class="destinos" aria-label="Enlaces">
 {filas}

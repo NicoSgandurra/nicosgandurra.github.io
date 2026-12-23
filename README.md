@@ -2,7 +2,7 @@
 
 [Portafolio](https://nicosgandurra.github.io/) · [Catálogo](catalogo/index.html) · [Enlaces del CV](enlaces/index.html)
 
-Sitio estático con cinco recorridos, una galería de siete proyectos y un catálogo técnico. La portada combina tipografía, una superficie paramétrica y movimiento controlado por el desplazamiento. Cada capítulo tiene su propia dirección y una ficha que se lee de forma independiente.
+Sitio estático con cinco recorridos, una galería de cinco proyectos y un catálogo técnico. La portada combina tipografía, una superficie paramétrica y movimiento controlado por el desplazamiento. Cada capítulo tiene su propia dirección y una ficha que se lee de forma independiente.
 
 | Capítulo | Escenas | Acceso | Ficha |
 | --- | ---: | --- | --- |

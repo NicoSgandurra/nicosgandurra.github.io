@@ -33,6 +33,8 @@ const faculty=page.locator('#facultad');
 assert.equal(await faculty.locator('.escena').count(),6);
 assert(!(await page.locator('#sobre-mi').textContent()).includes('volví a la misma escuela'));
 assert((await page.locator('#trayectoria').textContent()).includes('Ingeniería y docencia'));
+assert((await page.locator('#sobre-mi').textContent()).includes('me quedan tres materias'));
+assert.equal(await page.locator('.carrusel article').count(),5);
 for(const [i,id] of ['alvear','plan-sur','linea-132-kv'].entries()){
   for(let j=0;j<2;j++){
     await faculty.locator('.pasos-rail button').nth(i*2+j).click();
