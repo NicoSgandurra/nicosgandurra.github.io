@@ -1,9 +1,10 @@
 """Portfolio personal: la página principal de la web (index.html y proyectos/).
 
 La llama build.py con las mismas fichas de contenido/ y borradores/.
-Foto opcional: assets/img/foto.jpg. Si no está, se usa un monograma.
+La portada se compone desde recorrido.py y capitulos.json.
 """
 import html
+import recorrido
 import math
 from urllib.parse import quote
 from pathlib import Path
@@ -14,18 +15,13 @@ CORREO = "nico.sgandurra@gmail.com"
 GITHUB = "https://github.com/NicoSgandurra"
 LINKEDIN = "https://www.linkedin.com/in/nicosgandurra"
 
-# Orden de la grilla. Los borradores van siempre al final.
-ORDEN = ["nexxo", "simuladores-electricos", "atuel-motos-web", "intercambiador-de-calor", "cuackdernos",
-         "mibilletera", "oswald", "capacidad-dinamica-de-lineas", "neutro-flotante", "pcscanner", "motor-paso-a-paso"]
-GRANDES = 4
+ORDEN = list(recorrido.CHAPTERS) + recorrido.GALLERY
 ROJO, AZUL, VERDE, AMBAR = "#ff7a7a", "#7cb4ff", "#4ade9b", "#fbbf24"
 TONOS = {"Sistemas eléctricos": VERDE, "Ingeniería mecánica y térmica": AMBAR, "Software y automatización": AZUL,
          "Sitios web": "#c4a1ff"}
 # Proyectos con un dibujo propio: en las tarjetas chicas se ve mejor que una captura
 ARTES = {"neutro-flotante", "motor-paso-a-paso", "pcscanner", "nexxo", "picocero",
          "rosca-transportadora", "intercambiador-de-calor"}
-FUENTES = ("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600"
-           "&family=JetBrains+Mono:wght@400;500&display=swap")
 SECCIONES = [("Inicio", "#inicio"), ("Proyectos", "#trabajo"), ("Sobre mí", "#sobre-mi"),
              ("Trayectoria", "#trayectoria"), ("Contacto", "#contacto")]
 LUPA = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">'
@@ -123,8 +119,6 @@ def arte(slug):
 
 
 def icono(base):
-    if (RAIZ / "assets" / "img" / "foto.jpg").exists():
-        return f'<div class="icono foto"><img src="{base}assets/img/foto.jpg" alt="Nicolas Sgandurra"></div>'
     return ('<div class="icono"><svg viewBox="0 0 76 76" aria-hidden="true">'
             '<text x="38" y="47" text-anchor="middle" fill="#ededef" font-size="27" font-weight="600" '
             'letter-spacing="-1.5" font-family="Inter, Segoe UI, sans-serif">NS</text>'
@@ -135,6 +129,7 @@ def icono(base):
 def paleta(fichas, inicio, proyectos, base):
     """Ctrl K: secciones, proyectos y enlaces. Sin JS no se abre, pero nada depende de ella."""
     grupos = [("Ir a", [("#", n, "Sección", f"{inicio}{h}", "") for n, h in SECCIONES])]
+    grupos.append(("Recorridos", [("→", c["name"], "Capítulo", f"{inicio}#{c['id']}", c["label"]) for c in recorrido.BOOK]))
     grupos.append(("Proyectos", [("◆", d["titulo"], d["area"].split()[0], f"{proyectos}{d['slug']}.html",
                                   d["area"] + " " + " ".join(d["tecnologias"])) for d in visibles(fichas)]))
     grupos.append(("Enlaces", [
@@ -185,17 +180,15 @@ def pagina(titulo, descripcion, cuerpo, base, fichas, inicio="", proyectos="proy
 <meta property="og:type" content="website">
 {robots}
 <link rel="icon" href="{base}assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{E(FUENTES)}">
 <link rel="stylesheet" href="{base}assets/portfolio/portfolio.css">
+{'<link rel="stylesheet" href="assets/portfolio/recorrido.css">' if clase == "inicio" else ""}
 {js}
 </head>
 <body class="{clase}">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 {aviso}
 <header class="nav">
-  <a class="firma" href="{inicio or '#inicio'}"><img src="{base}assets/favicon.svg" alt=""><span>Nicolas Sgandurra</span></a>
+  <a class="firma" aria-label="Nicolás Sgandurra · Inicio" href="{inicio or '#inicio'}"><img src="{base}assets/favicon.svg" alt=""><span>NS</span></a>
   <nav aria-label="Principal"><ul>
     <li><a href="{inicio}#trabajo">Proyectos</a></li>
     <li class="opcional"><a href="{inicio}#sobre-mi">Sobre mí</a></li>
@@ -243,67 +236,18 @@ def chips(lista):
     return '<ul class="chips">' + "".join(f"<li>{E(t)}</li>" for t in lista) + "</ul>"
 
 
-def tarjeta_proyecto(d, base, clase):
-    chico = "chica" in clase
-    return f"""    <a class="tarjeta proyecto {clase} aparece" href="proyectos/{d['slug']}.html">
-      {marco(d, base, chico)}
-      <div class="texto">
-        <span class="area"><i style="--tono:{tono(d)}"></i>{E(d['area'])}</span>
-        <h3>{E(d['titulo'])}</h3>
-        <p>{E(d['resumen'])}</p>
-        {chips(d['tecnologias'][:3 if chico else 4])}
-      </div>
-      <span class="ir" aria-hidden="true">→</span>
-    </a>"""
-
-
-def clases(n):
-    """Cuatro grandes arriba y el resto de a tres. Las sueltas del final se estiran para no dejar huecos."""
-    c = ["grande"] * min(GRANDES, n) + ["chica"] * max(0, n - GRANDES)
-    if n == 1:
-        c[0] += " sola"
-    resto = n - GRANDES
-    if resto > 0:
-        if resto % 3 == 1:
-            c[-1] += " fin-1"
-        elif resto % 3 == 2:
-            c[-1] += " fin-2"
-            c[-2] += " fin-2"
-        if resto % 2:
-            c[-1] += " impar"
-    return c
-
-
 def portada(fichas, base, vista_previa):
-    todas = visibles(fichas)
-    grilla = "\n".join(tarjeta_proyecto(d, base, c) for d, c in zip(todas, clases(len(todas))))
+    extras = [d for d in fichas if d["slug"] not in ORDEN]
+    extra = "".join(f'<p><a href="catalogo/proyectos/{d["slug"]}.html">{E(d["titulo"])}</a>{sello(d)}</p>'
+                    for d in extras)
     return pagina(
-        "Nicolas Sgandurra | Proyectos",
-        "Técnico electricista, docente y estudiante de Ingeniería Electromecánica. Simuladores, software y sitios web a medida.",
-        f"""<section class="portada" id="inicio">
-  <h1>Nicolas Sgandurra</h1>
-  <p class="lema">Técnico electricista y docente de Circuitos Eléctricos. Estudio Ingeniería Electromecánica en la UTN San Rafael y programo simuladores, software y sitios web a medida.</p>
-  <div class="botones">
-    <a class="boton lleno" href="#trabajo">Ver proyectos</a>
-    <a class="boton" href="#contacto">Contacto</a>
-  </div>
-</section>
-
-<main id="contenido">
-<section class="bloque" id="trabajo">
-  <div class="cabeza">
-    <div>
-      <p class="etiqueta">Proyectos</p>
-      <h2>Lo que vengo haciendo</h2>
-      <p class="entrada">Cada ficha cuenta el problema, qué hice y hasta dónde llega.</p>
-    </div>
-    <a class="enlace" href="{base}catalogo/index.html">Catálogo completo</a>
-  </div>
-  <div class="proyectos">
-{grilla}
-  </div>
-</section>
-
+        "Nicolás Sgandurra · Ingeniería electromecánica y programación",
+        "Proyectos de ingeniería, software y simulación de Nicolás Sgandurra, estudiante de la UTN San Rafael y docente de Circuitos Eléctricos.",
+        f"""<main id="contenido">
+{recorrido.portada()}
+{recorrido.capitulos(fichas)}
+{recorrido.galeria(fichas, arte, tono)}
+{extra}
 <section class="bloque" id="sobre-mi">
   <div class="sobre">
     <div class="aparece">
@@ -311,7 +255,7 @@ def portada(fichas, base, vista_previa):
       <h2>Hola, soy Nico.</h2>
     </div>
     <div class="aparece">
-      <p class="sobre-grande">Me recibí de técnico electricista en 2020 y al año siguiente volví a la misma escuela, como docente de Circuitos Eléctricos. En paralelo curso Ingeniería Electromecánica en la UTN San Rafael.</p>
+      <p class="sobre-grande">Me recibí de técnico electricista en 2020. Actualmente curso Ingeniería Electromecánica en la UTN San Rafael.</p>
       <p>Además programo simuladores para mis clases, herramientas de cálculo y software a medida. En el software para terceros empiezo por sentarme con quien lo va a usar, para ver cómo trabaja.</p>
     </div>
   </div>
@@ -351,12 +295,12 @@ def portada(fichas, base, vista_previa):
 </main>
 
 {pie(base)}""",
-        base, fichas, vista_previa=vista_previa)
+        base, fichas, vista_previa=vista_previa, clase="inicio", scripts=("campo", "recorrido"))
 
 
 def pie(base, inicio=""):
     return f"""<footer class="pie">
-  <span>© 2026 Nicolas Leonel Sgandurra · San Rafael, Mendoza</span>
+  <span>© 2026 Nicolás Leonel Sgandurra · San Rafael, Mendoza</span>
   <nav aria-label="Enlaces del pie"><a href="{GITHUB}">GitHub</a><a href="{LINKEDIN}">LinkedIn</a><a href="{base}catalogo/index.html">Catálogo</a></nav>
 </footer>"""
 
@@ -447,7 +391,7 @@ def presentacion(d, base, fichas, vista_previa):
     aviso = f'<p class="pendiente">Antes de publicar: {E(d["pendiente"])}</p>' if d["borrador"] else ""
     cuerpo = f"""<main id="contenido" class="pres" style="--tono:{t}">
 <header class="pres-cabeza">
-  <a class="volver" href="../index.html#trabajo">Volver a los proyectos</a>
+  <a class="volver" href="../index.html#{recorrido.CHAPTERS.get(d['slug'], 'galeria')}">Volver al recorrido</a>
   <p class="area"><i></i>{E(d['area'])}</p>
   <h1>{E(d['titulo'])}</h1>
   <p class="pres-lema">{E(p['lema'])}</p>
@@ -468,7 +412,7 @@ def presentacion(d, base, fichas, vista_previa):
 </div>
 </main>
 {pie(base)}"""
-    return pagina(f"{d['titulo']} | Nicolas Sgandurra", d["resumen"], cuerpo, base, fichas,
+    return pagina(f"{d['titulo']} | Nicolás Sgandurra", d["resumen"], cuerpo, base, fichas,
                   inicio="../index.html", proyectos="", vista_previa=vista_previa, clase="interior")
 
 
@@ -482,10 +426,13 @@ def ficha(d, base, fichas, vista_previa):
         clase = ' class="figura"' if d.get("figura") else ""
         partes.append(f'<figure class="tarjeta aparece"><img{clase} src="{base}assets/img/{E(d["imagen"])}" alt="{E(d["pie"])}">'
                       f'<figcaption>{E(d["pie"])}</figcaption></figure>')
-    else:
+    elif d["slug"] != "facultad":
         partes.append(f'<figure class="tarjeta aparece">{arte(d["slug"])}</figure>')
-    partes += ["<h2>Problema</h2>", f"<p>{E(d['problema'])}</p>", "<h2>Qué hice</h2>",
-               "<ul>" + "".join(f"<li>{E(x)}</li>" for x in d["trabajo"]) + "</ul>"]
+    if d.get("casos"):
+        partes.append(recorrido.ficha_casos(d["casos"]))
+    else:
+        partes += ["<h2>Problema</h2>", f"<p>{E(d['problema'])}</p>", "<h2>Qué hice</h2>",
+                   "<ul>" + "".join(f"<li>{E(x)}</li>" for x in d["trabajo"]) + "</ul>"]
     if d.get("resultados"):
         filas = "".join(f'<tr><th scope="row">{E(k)}</th><td>{E(v)}</td></tr>' for k, v in d["resultados"])
         partes += ["<h2>Resultados</h2>", f"<table>{filas}</table>"]
@@ -497,11 +444,11 @@ def ficha(d, base, fichas, vista_previa):
     aviso = f'<p class="pendiente">Antes de publicar: {E(d["pendiente"])}</p>' if d["borrador"] else ""
     cuerpo = f"""<main id="contenido">
 <header class="cabecera-ficha">
-  <a class="volver" href="../index.html#trabajo">Volver a los proyectos</a>
+  <a class="volver" href="../index.html#{recorrido.CHAPTERS.get(d['slug'], 'galeria')}">Volver al recorrido</a>
   <p class="area"><i style="--tono:{tono(d)}"></i>{E(d['area'])}</p>
   <h1>{E(d['titulo'])}</h1>
   <p class="bajada">{E(d['resumen'])}</p>
-  {aviso}
+{aviso}
 </header>
 <article class="cuerpo-ficha">
   {''.join(partes)}
@@ -509,7 +456,7 @@ def ficha(d, base, fichas, vista_previa):
 </article>
 </main>
 {pie(base)}"""
-    return pagina(f"{d['titulo']} | Nicolas Sgandurra", d["resumen"], cuerpo, base, fichas,
+    return pagina(f"{d['titulo']} | Nicolás Sgandurra", d["resumen"], cuerpo, base, fichas,
                   inicio="../index.html", proyectos="", vista_previa=vista_previa, clase="interior")
 
 
@@ -552,21 +499,18 @@ def enlaces(base, vista_previa=False):
 <meta charset="utf-8">
 <script>document.documentElement.classList.replace('sin-js', 'js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nicolas Sgandurra | Enlaces</title>
-<meta name="description" content="LinkedIn, portfolio y GitHub de Nicolas Sgandurra.">
+<title>Nicolás Sgandurra | Enlaces</title>
+<meta name="description" content="LinkedIn, portfolio y GitHub de Nicolás Sgandurra.">
 <meta name="theme-color" content="#07080a">
 {robots}
 <link rel="icon" href="{base}assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{E(FUENTES)}">
 <link rel="stylesheet" href="{base}assets/portfolio/portfolio.css">
 </head>
 <body>
 <main class="enlaces">
   <div class="enlaces-caja">
     {icono(base)}
-    <h1>Nicolas Sgandurra</h1>
+    <h1>Nicolás Sgandurra</h1>
     <p class="enlaces-rol">Técnico electricista y estudiante de Ingeniería Electromecánica</p>
     <p class="enlaces-pregunta">¿Adónde querés ir?</p>
     <nav class="destinos" aria-label="Enlaces">

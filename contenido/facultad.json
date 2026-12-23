@@ -1,0 +1,122 @@
+{
+  "orden": 35,
+  "area": "Sistemas eléctricos",
+  "titulo": "Proyectos de la facultad",
+  "sigla": "UTN",
+  "tono": "#bd9aff",
+  "resumen": "Tres proyectos de la UTN San Rafael. Una red de distribución, el plan energético del sur de Mendoza y el diseño de una línea de alta tensión.",
+  "estado": "Trabajos académicos",
+  "autoria": "Trabajos académicos de la UTN San Rafael. Plan Sur 2040 y línea de 132 kV en equipo con Daniel Fendyk y Pablo Nuñez.",
+  "tecnologias": [
+    "Python",
+    "Mathcad",
+    "ETAP",
+    "CAD"
+  ],
+  "enlaces": [
+    [
+      "Plan energético del sur mendocino 2040",
+      "https://nicosgandurra.github.io/Presentations-Deploy/tp7-plan-sur-2040/"
+    ],
+    [
+      "Guía de centrales y transmisión",
+      "https://nicosgandurra.github.io/Presentations-Deploy/centrales-y-transmision/"
+    ]
+  ],
+  "casos": [
+    {
+      "id": "alvear",
+      "nombre": "Loteo Alvear",
+      "corto": "Alvear",
+      "area": "Distribución eléctrica",
+      "imagen": "parcelas",
+      "pie": "General Alvear · Esquema del loteo",
+      "objetivo": "Diseñamos la red para 100 viviendas, el alumbrado y el riego. Para dejar libres las esquinas, proyectamos cruces subterráneos según la ETO 215 de EDEMSA.",
+      "alcance": "Calculamos 86 postes para la red urbana y 52 para la rural. Estudiamos cómo coordinar el reconectador con los fusibles para aislar el tramo con falla.",
+      "fuente": "Redes urbana y rural · Cómputo de proyecto",
+      "cifras": [
+        [
+          "Postes en ambas redes",
+          "138"
+        ],
+        [
+          "Cable subterráneo rural",
+          "1.885 m"
+        ],
+        [
+          "Subestaciones",
+          "6"
+        ],
+        [
+          "Seccionadores fusibles rurales",
+          "12"
+        ]
+      ],
+      "detalle": "Los 83 apoyos urbanos incluyen tres estructuras de dos postes. En la red rural, 51 apoyos requieren 52 postes. Las seis subestaciones se reparten en partes iguales entre las dos redes.",
+      "limite": "Los 1.885 m de cable subterráneo de baja tensión corresponden al presupuesto rural, con reservas y conexiones, sin el parque fotovoltaico. En la red urbana se calcularon otros 447,1 m para los circuitos de baja tensión de las esquinas. No se incluyen la plaza ni el alumbrado en esa cifra.",
+      "nota": "Tomamos como referencias las reglamentaciones AEA 95201 y 95301 y las especificaciones de EDEMSA. El presupuesto rural incluye tres seccionadores fusibles en la entrada y nueve en las subestaciones. La coordinación definitiva depende de los equipos seleccionados."
+    },
+    {
+      "id": "plan-sur",
+      "nombre": "Plan Sur 2040",
+      "corto": "Plan Sur",
+      "area": "Planificación energética",
+      "imagen": "plan",
+      "pie": "Sur de Mendoza · Tres escenarios de demanda",
+      "objetivo": "Estudiamos qué obras necesitaría el sur de Mendoza hasta 2040. Con el criterio N−1 simulamos la salida de un componente de la red para detectar sobrecargas.",
+      "alcance": "En el escenario base, la demanda máxima pasa de 150 a 287 MW. Presenté el análisis de confiabilidad y la evaluación económica de las obras.",
+      "fuente": "Escenario base · Proyecciones a 2040",
+      "cifras": [
+        [
+          "Demanda máxima",
+          "287 MW"
+        ],
+        [
+          "Tensión de la nueva línea",
+          "220 kV"
+        ],
+        [
+          "Obras firmes",
+          "10"
+        ],
+        [
+          "Obras condicionadas",
+          "3"
+        ]
+      ],
+      "detalle": "Propusimos una línea desde Mendoza Sur hasta el Parque Industrial San Rafael y un autotransformador de 150 MVA. Ordenamos las obras firmes en tres etapas.",
+      "limite": "Comparamos tres escenarios de demanda. En las líneas radiales largas evaluamos el costo de una segunda alimentación por separado. Las tres obras condicionadas solo se justifican si se alcanzan los umbrales previstos."
+    },
+    {
+      "id": "linea-132-kv",
+      "nombre": "Línea de 132 kV",
+      "corto": "LAT 132 kV",
+      "area": "Transmisión eléctrica",
+      "imagen": "linea-132",
+      "pie": "Los Reyunos – Pedro Vargas · Perfil ilustrativo",
+      "objetivo": "Proyectamos una línea de doble terna entre Los Reyunos y Pedro Vargas. Debía transportar 100 MW más un 30 % de reserva, incluso con un circuito fuera de servicio.",
+      "alcance": "Distribuimos 33 apoyos de suspensión y 24 de retención. Contrastamos 15 resultados de Mathcad con Python y documentamos la solución en 54 láminas.",
+      "fuente": "Anteproyecto académico · Revisión B",
+      "cifras": [
+        [
+          "Longitud de la traza",
+          "16,243 km"
+        ],
+        [
+          "Potencia de diseño",
+          "130 MW"
+        ],
+        [
+          "Apoyos",
+          "57"
+        ],
+        [
+          "Vanos",
+          "56"
+        ]
+      ],
+      "detalle": "Comparamos alternativas de 132 y 220 kV. Para la opción de 132 kV analizamos el flujo de carga en operación normal y con un circuito o un transformador fuera de servicio. Verificamos la capacidad térmica y estudiamos el tendido, las estructuras, las fundaciones y la puesta a tierra.",
+      "limite": "Para calcular las acciones del viento y del hielo usamos la zona B de la AEA 95301. La revisión B corresponde a un anteproyecto. Para definir las fundaciones y la puesta a tierra faltan ensayos de suelo y mediciones de resistividad en los emplazamientos."
+    }
+  ]
+}

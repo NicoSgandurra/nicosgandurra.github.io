@@ -16,7 +16,7 @@ from pathlib import Path
 import portfolio
 
 RAIZ = Path(__file__).resolve().parent
-SITIO = "Nicolas Sgandurra"
+SITIO = "Nicolás Sgandurra"
 AREAS = ["Sistemas eléctricos", "Ingeniería mecánica y térmica", "Software y automatización", "Sitios web"]
 E = html.escape
 
@@ -49,7 +49,7 @@ def pagina(titulo, descripcion, cuerpo, base="", vista_previa=False):
 <body>
 {aviso}
 <header class="barra">
-  <a class="marca" href="{base}index.html">Nicolas <strong>Sgandurra</strong></a>
+  <a class="marca" href="{base}index.html">Nicolás <strong>Sgandurra</strong></a>
   <nav>
     <a href="https://github.com/NicoSgandurra">GitHub</a>
     <a href="https://www.linkedin.com/in/nicosgandurra">LinkedIn</a>
@@ -91,6 +91,9 @@ def portada(fichas, vista_previa):
         if items:
             tarjetas = "\n".join(tarjeta(d, "../") for d in items)
             grupos.append(f'<section>\n  <h2>{area}</h2>\n  <div class="grilla">\n{tarjetas}\n  </div>\n</section>')
+    otros = "".join(f'<li><a href="{url}">{E(nombre)}</a> · {E(resumen)}</li>'
+                    for nombre, resumen, url in portfolio.recorrido.EXTRAS)
+    grupos.append(f'<section><h2>Material y herramientas</h2><ul>{otros}</ul></section>')
     cuerpo = """<section class="intro">
   <h1>Proyectos de ingeniería</h1>
   <p>Todas las fichas en una lista, cada una con el problema, lo que hice y sus límites.
@@ -98,7 +101,7 @@ def portada(fichas, vista_previa):
 </section>
 """ + "\n".join(grupos)
     return pagina(f"{SITIO} | Proyectos de ingeniería",
-                  "Proyectos de ingeniería eléctrica, simulación y software de Nicolas Sgandurra.",
+                  "Proyectos de ingeniería eléctrica, simulación y software de Nicolás Sgandurra.",
                   cuerpo, "../", vista_previa)
 
 
@@ -115,8 +118,11 @@ def ficha(d, vista_previa):
     if d.get("imagen"):
         p.append(f'<figure><img src="../../assets/img/{E(d["imagen"])}" alt="{E(d["pie"])}">'
                  f"<figcaption>{E(d['pie'])}</figcaption></figure>")
-    p += ["<h2>Problema</h2>", f"<p>{E(d['problema'])}</p>", "<h2>Qué hice</h2>",
-          "<ul>" + "".join(f"<li>{E(x)}</li>" for x in d["trabajo"]) + "</ul>"]
+    if d.get("casos"):
+        p.append(portfolio.recorrido.ficha_casos(d["casos"]))
+    else:
+        p += ["<h2>Problema</h2>", f"<p>{E(d['problema'])}</p>", "<h2>Qué hice</h2>",
+              "<ul>" + "".join(f"<li>{E(x)}</li>" for x in d["trabajo"]) + "</ul>"]
     if d.get("resultados"):
         filas = "".join(f'<tr><th scope="row">{E(k)}</th><td>{E(v)}</td></tr>' for k, v in d["resultados"])
         p += ["<h2>Resultados</h2>", f"<table>{filas}</table>"]

@@ -1,3 +1,4 @@
+@font-face{font-family:Manrope;src:url("manrope.woff2") format("woff2");font-weight:200 800;font-display:swap}
 :root {
   color-scheme: dark;
   --fondo: #07080a;
@@ -8,11 +9,11 @@
   --texto: #ededef;
   --suave: #a1a3aa;
   --tenue: #7f828a;
-  --acento: #4ade9b;
+  --acento: #ff5761;
   --ambar: #fbbf24;
   --rojo: #ff7a7a;
   --tono: var(--acento);
-  --sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --sans: "Manrope", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", Consolas, monospace;
   --margen: max(20px, calc((100% - 1120px) / 2));
   --radio: 18px;

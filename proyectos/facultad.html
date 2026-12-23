@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es-AR" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.replace('sin-js', 'js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyectos de la facultad | Nicolás Sgandurra</title>
+<meta name="description" content="Tres proyectos de la UTN San Rafael. Una red de distribución, el plan energético del sur de Mendoza y el diseño de una línea de alta tensión.">
+<meta name="theme-color" content="#08090a">
+<meta property="og:title" content="Proyectos de la facultad | Nicolás Sgandurra">
+<meta property="og:description" content="Tres proyectos de la UTN San Rafael. Una red de distribución, el plan energético del sur de Mendoza y el diseño de una línea de alta tensión.">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/portfolio/portfolio.css">
+
+<script src="../assets/portfolio/pagina.js" defer></script>
+</head>
+<body class="interior">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="nav">
+  <a class="firma" aria-label="Nicolás Sgandurra · Inicio" href="../index.html"><img src="../assets/favicon.svg" alt=""><span>NS</span></a>
+  <nav aria-label="Principal"><ul>
+    <li><a href="../index.html#trabajo">Proyectos</a></li>
+    <li class="opcional"><a href="../index.html#sobre-mi">Sobre mí</a></li>
+    <li class="opcional"><a href="../index.html#trayectoria">Trayectoria</a></li>
+    <li><a href="../index.html#contacto">Contacto</a></li>
+  </ul></nav>
+  <button class="buscar" type="button" data-paleta aria-haspopup="dialog" aria-label="Abrir el buscador del sitio"><span class="solo-escritorio">Buscar</span><span class="solo-movil">Menú</span><kbd data-atajo>Ctrl K</kbd></button>
+</header>
+<main id="contenido">
+<header class="cabecera-ficha">
+  <a class="volver" href="../index.html#facultad">Volver al recorrido</a>
+  <p class="area"><i style="--tono:#bd9aff"></i>Sistemas eléctricos</p>
+  <h1>Proyectos de la facultad</h1>
+  <p class="bajada">Tres proyectos de la UTN San Rafael. Una red de distribución, el plan energético del sur de Mendoza y el diseño de una línea de alta tensión.</p>
+
+</header>
+<article class="cuerpo-ficha">
+  <dl class="tarjeta datos aparece"><div><dt>Estado</dt><dd>Trabajos académicos</dd></div><div><dt>Autoría</dt><dd>Trabajos académicos de la UTN San Rafael. Plan Sur 2040 y línea de 132 kV en equipo con Daniel Fendyk y Pablo Nuñez.</dd></div><div><dt>Herramientas</dt><dd>Python, Mathcad, ETAP, CAD</dd></div></dl><section id="alvear"><h2>Loteo Alvear</h2><p>Diseñamos la red para 100 viviendas, el alumbrado y el riego. Para dejar libres las esquinas, proyectamos cruces subterráneos según la ETO 215 de EDEMSA.</p><p>Calculamos 86 postes para la red urbana y 52 para la rural. Estudiamos cómo coordinar el reconectador con los fusibles para aislar el tramo con falla.</p><table aria-label="Loteo Alvear"><tr><th scope="row">Postes en ambas redes</th><td>138</td></tr><tr><th scope="row">Cable subterráneo rural</th><td>1.885 m</td></tr><tr><th scope="row">Subestaciones</th><td>6</td></tr><tr><th scope="row">Seccionadores fusibles rurales</th><td>12</td></tr></table><p>Los 83 apoyos urbanos incluyen tres estructuras de dos postes. En la red rural, 51 apoyos requieren 52 postes. Las seis subestaciones se reparten en partes iguales entre las dos redes.</p><p>Los 1.885 m de cable subterráneo de baja tensión corresponden al presupuesto rural, con reservas y conexiones, sin el parque fotovoltaico. En la red urbana se calcularon otros 447,1 m para los circuitos de baja tensión de las esquinas. No se incluyen la plaza ni el alumbrado en esa cifra.</p><p>Tomamos como referencias las reglamentaciones AEA 95201 y 95301 y las especificaciones de EDEMSA. El presupuesto rural incluye tres seccionadores fusibles en la entrada y nueve en las subestaciones. La coordinación definitiva depende de los equipos seleccionados.</p></section><section id="plan-sur"><h2>Plan Sur 2040</h2><p>Estudiamos qué obras necesitaría el sur de Mendoza hasta 2040. Con el criterio N−1 simulamos la salida de un componente de la red para detectar sobrecargas.</p><p>En el escenario base, la demanda máxima pasa de 150 a 287 MW. Presenté el análisis de confiabilidad y la evaluación económica de las obras.</p><table aria-label="Plan Sur 2040"><tr><th scope="row">Demanda máxima</th><td>287 MW</td></tr><tr><th scope="row">Tensión de la nueva línea</th><td>220 kV</td></tr><tr><th scope="row">Obras firmes</th><td>10</td></tr><tr><th scope="row">Obras condicionadas</th><td>3</td></tr></table><p>Propusimos una línea desde Mendoza Sur hasta el Parque Industrial San Rafael y un autotransformador de 150 MVA. Ordenamos las obras firmes en tres etapas.</p><p>Comparamos tres escenarios de demanda. En las líneas radiales largas evaluamos el costo de una segunda alimentación por separado. Las tres obras condicionadas solo se justifican si se alcanzan los umbrales previstos.</p></section><section id="linea-132-kv"><h2>Línea de 132 kV</h2><p>Proyectamos una línea de doble terna entre Los Reyunos y Pedro Vargas. Debía transportar 100 MW más un 30 % de reserva, incluso con un circuito fuera de servicio.</p><p>Distribuimos 33 apoyos de suspensión y 24 de retención. Contrastamos 15 resultados de Mathcad con Python y documentamos la solución en 54 láminas.</p><table aria-label="Línea de 132 kV"><tr><th scope="row">Longitud de la traza</th><td>16,243 km</td></tr><tr><th scope="row">Potencia de diseño</th><td>130 MW</td></tr><tr><th scope="row">Apoyos</th><td>57</td></tr><tr><th scope="row">Vanos</th><td>56</td></tr></table><p>Comparamos alternativas de 132 y 220 kV. Para la opción de 132 kV analizamos el flujo de carga en operación normal y con un circuito o un transformador fuera de servicio. Verificamos la capacidad térmica y estudiamos el tendido, las estructuras, las fundaciones y la puesta a tierra.</p><p>Para calcular las acciones del viento y del hielo usamos la zona B de la AEA 95301. La revisión B corresponde a un anteproyecto. Para definir las fundaciones y la puesta a tierra faltan ensayos de suelo y mediciones de resistividad en los emplazamientos.</p></section><div class="botones"><a class="boton" href="https://nicosgandurra.github.io/Presentations-Deploy/tp7-plan-sur-2040/">Plan energético del sur mendocino 2040</a><a class="boton" href="https://nicosgandurra.github.io/Presentations-Deploy/centrales-y-transmision/">Guía de centrales y transmisión</a></div>
+  <nav class="pasar" aria-label="Otros proyectos">
+  <a class="tarjeta" href="intercambiador-de-calor.html"><span>Anterior</span>Intercambiador de calor de casco y tubos</a>
+  <a class="tarjeta siguiente" href="atuel-motos-web.html"><span>Siguiente</span>Sitio web de Atuel Motos</a>
+</nav>
+</article>
+</main>
+<footer class="pie">
+  <span>© 2026 Nicolás Leonel Sgandurra · San Rafael, Mendoza</span>
+  <nav aria-label="Enlaces del pie"><a href="https://github.com/NicoSgandurra">GitHub</a><a href="https://www.linkedin.com/in/nicosgandurra">LinkedIn</a><a href="../catalogo/index.html">Catálogo</a></nav>
+</footer>
+<dialog class="paleta" id="paleta" aria-label="Buscar en el sitio">
+  <div class="paleta-buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="paleta-texto" type="text" role="combobox" aria-expanded="true" aria-controls="paleta-lista" aria-autocomplete="list" placeholder="Buscar en el sitio" autocomplete="off" spellcheck="false"></div>
+  <ul class="paleta-lista" id="paleta-lista" role="listbox">
+    <li class="paleta-grupo" role="presentation">Ir a</li>
+<li role="option" id="op-1" data-clave="inicio sección "><a href="../index.html#inicio" tabindex="-1"><span class="glifo" aria-hidden="true">#</span><span class="nombre">Inicio</span><span class="tipo">Sección</span></a></li>
+<li role="option" id="op-2" data-clave="proyectos sección "><a href="../index.html#trabajo" tabindex="-1"><span class="glifo" aria-hidden="true">#</span><span class="nombre">Proyectos</span><span class="tipo">Sección</span></a></li>
+<li role="option" id="op-3" data-clave="sobre mí sección "><a href="../index.html#sobre-mi" tabindex="-1"><span class="glifo" aria-hidden="true">#</span><span class="nombre">Sobre mí</span><span class="tipo">Sección</span></a></li>
+<li role="option" id="op-4" data-clave="trayectoria sección "><a href="../index.html#trayectoria" tabindex="-1"><span class="glifo" aria-hidden="true">#</span><span class="nombre">Trayectoria</span><span class="tipo">Sección</span></a></li>
+<li role="option" id="op-5" data-clave="contacto sección "><a href="../index.html#contacto" tabindex="-1"><span class="glifo" aria-hidden="true">#</span><span class="nombre">Contacto</span><span class="tipo">Sección</span></a></li>
+<li class="paleta-grupo" role="presentation">Recorridos</li>
+<li role="option" id="op-6" data-clave="capacidad dinámica capítulo dlr  /  132 kv"><a href="../index.html#dlr" tabindex="-1"><span class="glifo" aria-hidden="true">→</span><span class="nombre">Capacidad dinámica</span><span class="tipo">Capítulo</span></a></li>
+<li role="option" id="op-7" data-clave="nexxo capítulo software · nexxo"><a href="../index.html#nexxo" tabindex="-1"><span class="glifo" aria-hidden="true">→</span><span class="nombre">Nexxo</span><span class="tipo">Capítulo</span></a></li>
+<li role="option" id="op-8" data-clave="intercambiador capítulo térmica · python"><a href="../index.html#intercambiador" tabindex="-1"><span class="glifo" aria-hidden="true">→</span><span class="nombre">Intercambiador</span><span class="tipo">Capítulo</span></a></li>
+<li role="option" id="op-9" data-clave="facultad capítulo facultad"><a href="../index.html#facultad" tabindex="-1"><span class="glifo" aria-hidden="true">→</span><span class="nombre">Facultad</span><span class="tipo">Capítulo</span></a></li>
+<li role="option" id="op-10" data-clave="atuel motos capítulo web · atuel motos"><a href="../index.html#atuel" tabindex="-1"><span class="glifo" aria-hidden="true">→</span><span class="nombre">Atuel Motos</span><span class="tipo">Capítulo</span></a></li>
+<li class="paleta-grupo" role="presentation">Proyectos</li>
+<li role="option" id="op-11" data-clave="capacidad dinámica de una línea aérea sistemas sistemas eléctricos python numpy matplotlib era5"><a href="capacidad-dinamica-de-lineas.html" tabindex="-1"><span class="glifo" aria-hidden="true">◆</span><span class="nombre">Capacidad dinámica de una línea aérea</span><span class="tipo">Sistemas</span></a></li>
+<li role="option" id="op-12" data-clave="nexxo software software y automatización python fastapi postgresql react typescript tauri"><a href="nexxo.html" tabindex="-1"><span class="glifo" aria-hidden="true">◆</span><span class="nombre">Nexxo</span><span class="tipo">Software</span></a></li>
+<li role="option" id="op-13" data-clave="intercambiador de calor de casco y tubos ingeniería ingeniería mecánica y térmica python ht numpy scipy matplotlib"><a href="intercambiador-de-calor.html" tabindex="-1"><span class="glifo" aria-hidden="true">◆</span><span class="nombre">Intercambiador de calor de casco y tubos</span><span class="tipo">Ingeniería</span></a></li>
+<li role="option" id="op-14" data-clave="proyectos de la facultad sistemas sistemas eléctricos python mathcad etap cad"><a href="facultad.html" tabindex="-1"><span class="glifo" aria-hidden="true">◆</span><span class="nombre">Proyectos de la facultad</span><span class="tipo">Sistemas</span></a></li>
+<li role="option" id="op-15" data-clave="sitio web de atuel motos sitios sitios web astro typescript supabase cloudflare workers"><a href="atuel-motos-web.html" tabindex="-1"><span class="glifo" aria-hidden="true">◆</span><span class="nombre">Sitio web de Atuel Motos</span><span class="tipo">Sitios</span></a></li>
+<li role="option" id="op-16" data-clave="triángulo de oswald ingeniería ingeniería mecánica y térmica html javascript canvas"><a href="oswald.html" tabindex="-1"><span class="glifo" aria-hidden="true">◆</span><span class="nombre">Triángulo de Oswald</span><span class="tipo">Ingeniería</span></a></li>
+<li role="option" id="op-17" data-clave="cuackdernos sitios sitios web html javascript tailwind css firebase"><a href="cuackdernos.html" tabindex="-1"><span class="glifo" aria-hidden="true">◆</span><span class="nombre">Cuackdernos</span><span class="tipo">Sitios</span></a></li>
+<li role="option" id="op-18" data-clave="mibilletera software software y automatización javascript tailwind css chart.js firebase"><a href="mibilletera.html" tabindex="-1"><span class="glifo" aria-hidden="true">◆</span><span class="nombre">MiBilletera</span><span class="tipo">Software</span></a></li>
+<li role="option" id="op-19" data-clave="simulador de neutro flotante sistemas sistemas eléctricos javascript teorema de millman"><a href="neutro-flotante.html" tabindex="-1"><span class="glifo" aria-hidden="true">◆</span><span class="nombre">Simulador de neutro flotante</span><span class="tipo">Sistemas</span></a></li>
+<li role="option" id="op-20" data-clave="simuladores de circuitos eléctricos sistemas sistemas eléctricos html css javascript"><a href="simuladores-electricos.html" tabindex="-1"><span class="glifo" aria-hidden="true">◆</span><span class="nombre">Simuladores de circuitos eléctricos</span><span class="tipo">Sistemas</span></a></li>
+<li class="paleta-grupo" role="presentation">Enlaces</li>
+<li role="option" id="op-21" data-clave="copiar correo acción nico.sgandurra@gmail.com"><button type="button" data-copiar="nico.sgandurra@gmail.com" tabindex="-1"><span class="glifo" aria-hidden="true">@</span><span class="nombre">Copiar correo</span><span class="tipo">Acción</span></button></li>
+<li role="option" id="op-22" data-clave="linkedin enlace "><a href="https://www.linkedin.com/in/nicosgandurra" tabindex="-1"><span class="glifo" aria-hidden="true">in</span><span class="nombre">LinkedIn</span><span class="tipo">Enlace</span></a></li>
+<li role="option" id="op-23" data-clave="github enlace código repositorios"><a href="https://github.com/NicoSgandurra" tabindex="-1"><span class="glifo" aria-hidden="true">gh</span><span class="nombre">GitHub</span><span class="tipo">Enlace</span></a></li>
+<li role="option" id="op-24" data-clave="catálogo de fichas enlace lista todos"><a href="../catalogo/index.html" tabindex="-1"><span class="glifo" aria-hidden="true">≡</span><span class="nombre">Catálogo de fichas</span><span class="tipo">Enlace</span></a></li>
+  </ul>
+  <p class="paleta-vacia" hidden>Sin resultados</p>
+  <div class="paleta-pie"><span><kbd>↑</kbd><kbd>↓</kbd> moverse</span><span><kbd>Enter</kbd> abrir</span><span><kbd>Esc</kbd> cerrar</span></div>
+</dialog>
+</body>
+</html>
