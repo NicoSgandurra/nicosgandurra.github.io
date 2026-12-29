@@ -55,7 +55,7 @@ await page.keyboard.press('Control+k');
 await page.waitForSelector('#paleta[open]');
 await page.keyboard.press('Escape');
 console.log('interacciones OK');
-for(const [width,height] of [[320,568],[375,667],[390,844],[430,932],[640,360],[844,390],[768,1024],[1024,600],[1366,768],[1440,900],[1920,1080]]){
+for(const [width,height] of [[320,568],[375,667],[390,844],[430,932],[640,360],[844,390],[768,1024],[1024,600],[1366,768],[1440,900],[1920,1080],[2560,1440]]){
  await page.setViewportSize({width,height});
  await page.goto(url);
  await page.evaluate(()=>document.fonts.ready);
@@ -81,6 +81,12 @@ for(const [width,height] of [[320,568],[375,667],[390,844],[430,932],[640,360],[
          }
        }
        test('paso',!article.hidden);test('pie',foot.bottom<=innerHeight+1);
+       const heading=q('h3',article),range=new Range();
+       for(const word of heading.textContent.matchAll(/\S+/g)){
+        range.setStart(heading.firstChild,word.index);
+        range.setEnd(heading.firstChild,word.index+word[0].length);
+        test('título dividido '+word[0],range.getClientRects().length<=1);
+       }
        test('colision',rect(article).bottom<foot.top-3);
        test('cabecera',top.top>=rect(q('.nav')).bottom-2);
        if(media){
@@ -89,6 +95,13 @@ for(const [width,height] of [[320,568],[375,667],[390,844],[430,932],[640,360],[
        }
        test('leyenda',rect(q('figcaption',slot)).bottom<rect(article).top||rect(q('figcaption',slot)).right<rect(article).left);
      }
+   }
+   const gallery=q('.carrusel');
+   for(let i=0;i<gallery.querySelectorAll('article').length;i++){
+     const card=q('article[data-pos="0"]',gallery);
+     test('ficha visible en la galería',rect(q('a',card)).bottom<=rect(gallery).bottom+1);
+     q('.carrusel-nav button:last-child',gallery).click();
+     await frame();
    }
    return fails
  });

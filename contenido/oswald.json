@@ -4,22 +4,23 @@
   "titulo": "Triángulo de Oswald",
   "sigla": "CO2",
   "imagen": "oswald.jpg",
-  "pie": "Composición del combustible, datos Orsat y diagrama.",
-  "resumen": "Herramienta web para analizar una combustión con el diagrama de Oswald.",
+  "pie": "Composición del combustible, mediciones del análisis Orsat y punto de la muestra en el diagrama.",
+  "resumen": "A partir del combustible y de las mediciones de O₂ y CO₂, la herramienta ubica una muestra de gases en el triángulo de Oswald.",
   "estado": "Publicado",
-  "autoria": "Pablo Rubio y Nicolas Sgandurra.",
+  "autoria": "Pablo Rubio y Nicolás Sgandurra.",
   "tecnologias": [
     "HTML",
     "JavaScript",
     "Canvas"
   ],
-  "problema": "El diagrama de Oswald relaciona la composición de los gases de escape con la calidad de una combustión, pero dibujarlo a mano es lento.",
+  "problema": "Para interpretar una muestra hay que relacionar los porcentajes de oxígeno y dióxido de carbono medidos con la composición del combustible. Al cambiar el combustible, también cambia el triángulo de referencia.",
   "trabajo": [
-    "Desarrollo en equipo del cálculo a partir del combustible y los datos Orsat.",
-    "Representación del diagrama, con exportación e interfaz en español e inglés."
+    "Con Pablo Rubio programamos el cálculo del diagrama a partir de la composición del combustible y de las mediciones del análisis Orsat.",
+    "Representamos el punto de la muestra sobre el triángulo para compararlo con las condiciones de referencia.",
+    "Agregamos la exportación del gráfico y una interfaz en español e inglés."
   ],
   "limites": [
-    "Es una herramienta didáctica, sin validación contra ensayos."
+    "El simulador está pensado para uso didáctico. Falta contrastar los resultados con ensayos de combustión."
   ],
   "enlaces": [
     [
@@ -30,5 +31,7 @@
       "Ver el código",
       "https://github.com/NicoSgandurra/Oswald"
     ]
-  ]
+  ],
+  "pregunta": "¿Qué indican los gases de combustión?",
+  "aporte": "Del análisis Orsat al gráfico"
 }

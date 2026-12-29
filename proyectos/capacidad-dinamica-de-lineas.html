@@ -5,16 +5,17 @@
 <script>document.documentElement.classList.replace('sin-js', 'js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Capacidad dinámica de una línea aérea | Nicolás Sgandurra</title>
-<meta name="description" content="Estudio preliminar de cuánta corriente admite una línea existente según el clima de cada hora.">
+<meta name="description" content="Estimé la capacidad de una línea de 132 kV a partir de 31 años de datos meteorológicos y revisé qué equipo la limitaría primero.">
 <meta name="theme-color" content="#08090a">
 <meta property="og:title" content="Capacidad dinámica de una línea aérea | Nicolás Sgandurra">
-<meta property="og:description" content="Estudio preliminar de cuánta corriente admite una línea existente según el clima de cada hora.">
+<meta property="og:description" content="Estimé la capacidad de una línea de 132 kV a partir de 31 años de datos meteorológicos y revisé qué equipo la limitaría primero.">
 <meta property="og:type" content="website">
 
 <link rel="icon" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/portfolio/portfolio.css">
-
+<link rel="stylesheet" href="../assets/portfolio/fichas.css">
 <script src="../assets/portfolio/pagina.js" defer></script>
+<script src="../assets/portfolio/ampliar.js" defer></script>
 </head>
 <body class="interior">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -29,55 +30,46 @@
   </ul></nav>
   <button class="buscar" type="button" data-paleta aria-haspopup="dialog" aria-label="Abrir el buscador del sitio"><span class="solo-escritorio">Buscar</span><span class="solo-movil">Menú</span><kbd data-atajo>Ctrl K</kbd></button>
 </header>
-<main id="contenido" class="pres" style="--tono:#4ade9b">
-<header class="pres-cabeza">
-  <a class="volver" href="../index.html#dlr">Volver al recorrido</a>
-  <p class="area"><i></i>Sistemas eléctricos</p>
-  <h1>Capacidad dinámica de una línea aérea</h1>
-  <p class="pres-lema">Cuánta corriente puede llevar una línea según el clima de cada hora, y qué equipo la limita primero.</p>
-  
-  <div class="botones">
-    <a class="boton lleno" href="mailto:nico.sgandurra@gmail.com?subject=Capacidad%20din%C3%A1mica%20de%20una%20l%C3%ADnea%20a%C3%A9rea">Consultar por el estudio</a>
-    <a class="boton" href="#que-hace">Ver qué hace</a>
-  </div>
-</header>
-<figure class="pres-portada" data-inclinar><div class="marco con-captura" style="--tono:#4ade9b"><div class="captura"><div class="captura-barra" aria-hidden="true"><i></i><i></i><i></i></div><img class="figura" src="../assets/img/capacidad-dinamica-duracion.jpg" alt="" loading="eager"></div></div></figure>
+<main id="contenido" class="pres" data-proyecto="capacidad-dinamica-de-lineas" style="--tono:#78caff">
+<a class="volver" href="../index.html#dlr">Volver al recorrido</a>
+<div class="pres-arranque">
+  <header class="pres-cabeza">
+    <p class="area"><i></i>Sistemas eléctricos</p>
+    <h1>Capacidad dinámica de una línea aérea</h1>
+    <p class="pres-lema">Estimé cuánto margen hay por encima de los 400 A declarados en una línea de 132 kV y qué equipo lo condiciona.</p>
+
+    <div class="botones"><a class="boton lleno" href="mailto:nico.sgandurra@gmail.com?subject=Capacidad%20din%C3%A1mica%20de%20una%20l%C3%ADnea%20a%C3%A9rea">Consultar por el estudio</a><a class="boton" href="#que-hace">Ver el análisis</a></div>
+  </header>
+  <figure class="pres-portada"><a class="lamina figura" data-ampliar href="../assets/img/capacidad-dinamica-duracion.jpg" aria-label="Ampliar imagen. Curva de duración del tramo más desfavorable entre 1995 y 2025."><img src="../assets/img/capacidad-dinamica-duracion.jpg" alt="Curva de duración del tramo más desfavorable entre 1995 y 2025." loading="eager"><span class="zoom"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></a><figcaption>Curva de duración del tramo más desfavorable entre 1995 y 2025.</figcaption></figure>
+</div>
 <div class="pres-cuerpo">
-<dl class="pres-cifras"><div class="aparece"><dt>tramos de la traza</dt><dd data-cifra>69</dd></div><div class="aparece"><dt>de clima, hora por hora</dt><dd data-cifra>31 años</dd></div><div class="aparece"><dt>ganancia media estimada</dt><dd data-cifra>19,6 %</dd></div></dl>
+<dl class="pres-cifras"><div class="aparece"><dt>tramos de la traza</dt><dd data-cifra>69</dd></div><div class="aparece"><dt>de datos meteorológicos horarios</dt><dd data-cifra>31 años</dd></div><div class="aparece"><dt>ganancia media estimada</dt><dd data-cifra>19,6 %</dd></div></dl>
 <section class="pres-bloque pres-dos">
-  <h2 class="aparece">Qué es</h2>
-  <div class="aparece"><p class="pres-grande">La capacidad dinámica (DLR, por sus siglas en inglés) usa el clima real en lugar de un caso fijo. En este estudio dividí la traza de una línea existente en 69 tramos y calculé el balance térmico del conductor hora por hora, con 31 años de datos meteorológicos (1995 a 2025).</p></div>
-</section>
-<section class="pres-bloque pres-dos">
-  <h2 class="aparece">El problema</h2>
-  <div class="aparece"><p>Una línea de 132 kV tiene declarada una capacidad fija de 400 A, calculada para condiciones desfavorables. La corriente que admite el conductor cambia con el viento, el sol y la temperatura, así que buena parte del tiempo podría llevar más.</p></div>
+  <h2 class="aparece">¿Qué limita la corriente de la línea?</h2>
+  <div class="aparece"><p class="pres-grande">La línea tiene una capacidad declarada de 400 A para condiciones desfavorables. Si el viento enfría el conductor, ¿cuánta corriente adicional podría admitir antes de alcanzar el límite de otro equipo?</p><p>Para estimar la capacidad dinámica de la línea (DLR), calculé la corriente admisible en cada tramo y tomé el menor valor de cada hora. Después incorporé los límites de los equipos conectados en serie.</p></div>
 </section>
 <section class="pres-bloque" id="que-hace">
-  <h2 class="aparece">Qué hace</h2>
-  <div class="pres-funciones"><article class="tarjeta funcion aparece"><span class="funcion-num">01</span><h3>Balance térmico</h3><p>Calor que recibe el conductor por la corriente y el sol, y calor que pierde por el viento y la radiación, en cada tramo y cada hora.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">02</span><h3>Validación</h3><p>El modelo en Python se contrastó con un ejemplo numérico publicado, con una diferencia menor al 1 %.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">03</span><h3>Equipos en serie</h3><p>Transformadores de corriente, trampa de onda y otros equipos que pueden limitar antes que el conductor.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">04</span><h3>Protecciones</h3><p>Verificación de que la mayor corriente de carga no invada el alcance de la zona 3 de las protecciones de distancia.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">05</span><h3>Sensores</h3><p>Propuesta de ubicación de sensores en los tramos más desfavorables.</p></article></div>
-</section>
-<section class="pres-bloque">
-  <h2 class="aparece">Cómo se ve</h2>
-  <div class="pres-galeria"><figure class="pres-figura aparece"><div class="lamina figura"><img src="../assets/img/capacidad-dinamica-duracion.jpg" alt="Curva de duración" loading="lazy"></div><figcaption><h3>Curva de duración</h3><p>Porcentaje del tiempo en que el tramo más desfavorable admite cada corriente. Con los transformadores de corriente al 120 %, el límite pasa a 480 A y el conductor lo admite el 96,5 % de las horas.</p></figcaption></figure></div>
+  <h2 class="aparece">Del clima al límite de operación</h2>
+  <div class="pres-funciones"><article class="tarjeta funcion aparece"><span class="funcion-num">01</span><h3>Clima de la traza</h3><p>Usé el reanálisis meteorológico ERA5 para obtener el viento, la temperatura y la radiación solar de cada hora entre 1995 y 2025.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">02</span><h3>Balance térmico</h3><p>Para cada tramo calculé el calor que aportan la corriente y el sol y el que el conductor disipa por convección y radiación.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">03</span><h3>Tramo crítico</h3><p>Comparé los 69 tramos hora por hora. El de menor capacidad fija el límite térmico de la línea y puede cambiar con el clima.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">04</span><h3>Equipos en serie</h3><p>Revisé los transformadores de corriente y la trampa de onda para detectar restricciones que el cálculo del conductor por sí solo no muestra.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">05</span><h3>Protecciones de distancia</h3><p>Comprobé si un aumento de la corriente de carga podía interferir con la zona 3 de las protecciones.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">06</span><h3>Medición en campo</h3><p>Propuse ubicar sensores en los tramos más desfavorables para contrastar las estimaciones con mediciones locales.</p></article></div>
 </section>
 <section class="pres-bloque pres-dos">
-  <h2 class="aparece">Cómo lo hice</h2>
+  <h2 class="aparece">Modelo y comprobaciones</h2>
   <div>
-    <ol class="pres-pasos"><li class="aparece"><h3>Datos</h3><p>Clima horario del reanálisis ERA5 para cada tramo de la traza.</p></li><li class="aparece"><h3>Modelo</h3><p>Balance térmico del conductor programado en Python y verificado con un caso publicado.</p></li><li class="aparece"><h3>Límites</h3><p>Comparación con los equipos en serie y las protecciones para encontrar el primer límite real.</p></li></ol>
+    <ol class="pres-pasos"><li class="aparece"><h3>Comprobación del cálculo</h3><p>Reproduje en Python un ejemplo numérico publicado. La diferencia respecto del valor de referencia fue menor al 1 %.</p></li><li class="aparece"><h3>Escenario de sobrecarga</h3><p>Si los transformadores de corriente pueden operar al 120 % de su valor nominal, fijan el primer límite en 480 A. Esa condición todavía requiere verificación.</p></li><li class="aparece"><h3>Lectura de la curva</h3><p>El conductor admitiría al menos 480 A durante el 96,5 % de las horas analizadas. Al aplicar el límite de los transformadores, la ganancia media estimada respecto de los 400 A declarados es del 19,6 %.</p></li></ol>
     <div class="pres-tec aparece"><span>Herramientas</span><ul class="chips"><li>Python</li><li>NumPy</li><li>Matplotlib</li><li>ERA5</li></ul></div>
   </div>
 </section>
 <section class="pres-bloque pres-dos">
   <h2 class="aparece">Resultados</h2>
-  <div class="aparece"><table class="pres-tabla"><tr><th scope="row">Capacidad declarada</th><td>400 A</td></tr><tr><th scope="row">Capacidad térmica mediana del conductor</th><td>725 A</td></tr><tr><th scope="row">Primer límite: transformadores de corriente con sobrecarga</th><td>480 A</td></tr><tr><th scope="row">Horas en que el conductor admite 480 A o más</th><td>96,5 %</td></tr><tr><th scope="row">Ganancia media estimada</th><td>19,6 %</td></tr></table></div>
+  <div class="aparece"><table class="pres-tabla"><tr><th scope="row">Capacidad declarada</th><td>400 A</td></tr><tr><th scope="row">Capacidad térmica mediana del conductor</th><td>725 A</td></tr><tr><th scope="row">Primer límite: transformadores de corriente con sobrecarga</th><td>480 A</td></tr><tr><th scope="row">Horas en que el conductor admite 480 A o más</th><td>96,5 %</td></tr><tr><th scope="row">Ganancia media estimada</th><td>19,6 %</td></tr></table></div>
 </section>
 <section class="pres-bloque pres-dos">
   <h2 class="aparece">Estado y límites</h2>
   <div class="aparece"><dl class="pres-meta"><div><dt>Estado</dt><dd>Estudio preliminar (octubre a noviembre de 2026)</dd></div><div><dt>Autoría</dt><dd>Proyecto individual.</dd></div></dl>
-  <ul class="pres-limites"><li>Falta confirmar el conductor, la sobrecarga de los transformadores de corriente y el arranque de los relés.</li><li>No incluye estudios de red, tensión ni estabilidad.</li><li>No hay mediciones sobre la línea.</li></ul></div>
+  <ul class="pres-limites"><li>La ganancia es una estimación preliminar. Faltan mediciones en la línea y confirmar el tipo de conductor, la sobrecarga admisible de los transformadores de corriente y los ajustes de arranque de los relés.</li><li>El estudio no incluye análisis de red, tensión ni estabilidad.</li></ul></div>
 </section>
 <section class="tarjeta pres-cierre aparece">
-  <p>El informe completo y el código son privados. Si te interesa el método, escribime.</p>
+  <p>El informe y el código son privados. Si te interesa el cálculo por tramo o la interpretación de la curva de duración, escribime.</p>
   <div class="botones"><a class="boton lleno" href="mailto:nico.sgandurra@gmail.com?subject=Capacidad%20din%C3%A1mica%20de%20una%20l%C3%ADnea%20a%C3%A9rea">Escribime</a><button class="boton" type="button" data-copiar="nico.sgandurra@gmail.com" hidden>Copiar el correo</button></div>
 </section>
 <nav class="pasar" aria-label="Otros proyectos">

@@ -77,18 +77,27 @@ def balance():
     <g font-size="24" font-weight="600" text-anchor="end" fill="#91d5ff"><text x="563" y="44">Convección</text><text x="563" y="347">Radiación</text></g></svg>"""
 
 
-def ficha_casos(casos):
+def ficha_casos(casos, base):
     partes = []
     for caso in casos:
         filas = "".join(f'<tr><th scope="row">{e(k)}</th><td>{e(v)}</td></tr>'
                         for k, v in caso["cifras"])
-        partes.append(f'<section id="{e(caso["id"])}"><h2>{e(caso["nombre"])}</h2>'
-                      f'<p>{e(caso["objetivo"])}</p><p>{e(caso["alcance"])}</p>'
-                      f'<table aria-label="{e(caso["nombre"])}">{filas}</table>'
-                      f'<p>{e(caso["detalle"])}</p><p>{e(caso["limite"])}</p>')
-        if caso.get("nota"):
-            partes.append(f'<p>{e(caso["nota"])}</p>')
-        partes.append('</section>')
+        nota = f'<p>{e(caso["nota"])}</p>' if caso.get("nota") else ""
+        partes.append(f"""<section class="caso-academico" id="{e(caso['id'])}">
+  <div>
+    <small>{e(caso['area'])}</small>
+    <h2>{e(caso['nombre'])}</h2>
+    <p>{e(caso['objetivo'])}</p><p>{e(caso['alcance'])}</p>
+    <figure><img src="{base}assets/portfolio/{e(caso['imagen'])}.svg" alt="" loading="lazy">
+      <figcaption>{e(caso['pie'])}</figcaption></figure>
+  </div>
+  <div>
+    <table><caption>{e(caso['fuente'])}</caption>{filas}</table>
+    <p>{e(caso['detalle'])}</p>
+    <h3>Criterios y límites</h3>
+    <p>{e(caso['limite'])}</p>{nota}
+  </div>
+</section>""")
     return "".join(partes)
 
 

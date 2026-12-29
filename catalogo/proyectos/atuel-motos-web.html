@@ -8,6 +8,8 @@
 
 <link rel="icon" href="../../assets/favicon.svg">
 <link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="stylesheet" href="../../assets/portfolio/fichas.css">
+<script src="../../assets/portfolio/ampliar.js" defer></script>
 <script src="../../assets/tema.js" defer></script>
 </head>
 <body>
@@ -21,23 +23,23 @@
   </nav>
 </header>
 <main>
-<a class="volver" href="../index.html">Todos los proyectos</a>
+<a class="volver" href="../index.html">← Volver al catálogo</a>
 <article class="ficha">
-<h1>Sitio web de Atuel Motos</h1>
-<p class="bajada">Catálogo en línea de motos, cascos e indumentaria para un comercio de San Rafael, con simulador de cuotas.</p>
-<dl class="datos">
-<div><dt>Estado</dt><dd>Publicado en atuelmotos.com.ar</dd></div>
-<div><dt>Autoría</dt><dd>Desarrollo propio.</dd></div>
-<div><dt>Herramientas</dt><dd>Astro, TypeScript, Supabase, Cloudflare Workers</dd></div>
-</dl>
-<figure><img src="../../assets/img/atuel-motos-inicio.jpg" alt="Inicio del sitio de Atuel Motos."><figcaption>Inicio del sitio de Atuel Motos.</figcaption></figure>
-<h2>Problema</h2>
-<p>Un comercio de motos de San Rafael necesitaba mostrar su catálogo y sus precios en internet, con la información de gastos y financiación antes de que el cliente llegue al local.</p>
-<h2>Qué hice</h2>
-<ul><li>Catálogo de motos nuevas y usadas con galería, ficha técnica y desglose de gastos iniciales.</li><li>Catálogo de cascos e indumentaria con una ficha por artículo.</li><li>Simulador de financiación y actualización masiva de precios desde una planilla.</li></ul>
-<h2>Límites</h2>
-<ul><li>Los precios y las condiciones se confirman en el local antes de contratar.</li></ul>
-<p class="acciones"><a href="https://atuelmotos.com.ar/">Visitar el sitio</a></p>
+
+  <div class="pres-arranque">
+    <header>
+      <small>Sitios web</small>
+      <h1>Sitio web de Atuel Motos</h1>
+      <p class="bajada">Catálogo en línea de motos, cascos e indumentaria para un comercio de San Rafael, con simulador de cuotas.</p>
+      <div class="acciones"><a href="../../proyectos/atuel-motos-web.html">Ver presentación</a><a href="https://atuelmotos.com.ar/">Visitar el sitio</a></div>
+    </header>
+    <figure class="pres-portada"><a class="lamina" data-ampliar href="../../assets/img/atuel-motos-inicio.jpg" aria-label="Ampliar imagen. Portada de Atuel Motos. Las cantidades indicadas corresponden al catálogo en el momento de la captura."><img src="../../assets/img/atuel-motos-inicio.jpg" alt="Portada de Atuel Motos. Las cantidades indicadas corresponden al catálogo en el momento de la captura." loading="eager"><span class="zoom"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></a><figcaption>Portada de Atuel Motos. Las cantidades indicadas corresponden al catálogo en el momento de la captura.</figcaption></figure>
+  </div>
+  <dl class="datos"><div><dt>Estado</dt><dd>Publicado en atuelmotos.com.ar</dd></div><div><dt>Autoría</dt><dd>Desarrollo propio.</dd></div><div><dt>Herramientas</dt><dd>Astro, TypeScript, Supabase, Cloudflare Workers</dd></div></dl>
+  <div class="resumen-tecnico">
+  <section><h2>¿Cuánto cuesta poner la moto en la calle?</h2><p>El precio publicado de una moto es solo una parte del desembolso inicial. El cliente también necesita conocer el costo del patentamiento, el flete y las opciones de financiación antes de ir al local.</p></section>
+  <section><h2>De la ficha de la moto a la financiación</h2><ul><li>Desarrollé las fichas de motos nuevas y usadas con fotos, datos técnicos y gastos iniciales desglosados.</li><li>Implementé un simulador de financiación de 3 a 24 cuotas fijas.</li><li>Preparé un panel para editar cascos e indumentaria y una herramienta para actualizar precios desde una planilla.</li></ul><h2>Alcance y límites</h2><ul><li>Los precios y las condiciones se confirman en el local antes de contratar.</li></ul></section>
+</div>
 </article>
 </main>
 <footer>

@@ -4,8 +4,8 @@
   "titulo": "Simuladores de circuitos eléctricos",
   "sigla": "V I R",
   "imagen": "simuladores.jpg",
-  "pie": "Simulador de caída de tensión por tramos.",
-  "resumen": "Simuladores y material de estudio que se usan desde el navegador.",
+  "pie": "Cálculo de la caída de tensión a lo largo de una línea dividida en tramos.",
+  "resumen": "Desarrollé simuladores de caída de tensión por tramos, factor de potencia y transformación estrella-triángulo.",
   "estado": "Publicado",
   "autoria": "Proyecto personal, con asistencia de IA para programar.",
   "tecnologias": [
@@ -13,15 +13,14 @@
     "CSS",
     "JavaScript"
   ],
-  "problema": "Muchos temas de circuitos se entienden mejor cuando se puede cambiar un valor y ver qué pasa.",
+  "problema": "En una línea con varias cargas, la corriente puede ser distinta en cada tramo. El simulador permite modificar las distancias y las corrientes para ver qué parte de la caída de tensión corresponde a cada tramo.",
   "trabajo": [
-    "Implementación y revisión técnica de las ecuaciones.",
-    "Simuladores de factor de potencia, estrella-triángulo y caída de tensión por tramos.",
-    "Material de teoría sobre teoremas de redes, sistemas trifásicos y resonancia."
+    "Implementé y revisé las ecuaciones para calcular la caída de tensión a partir de la resistencia del conductor y la corriente de cada tramo.",
+    "Desarrollé además simuladores de factor de potencia y de transformación estrella-triángulo.",
+    "Preparé material de estudio sobre teoremas de redes, sistemas trifásicos y resonancia."
   ],
   "limites": [
-    "Son herramientas didácticas y no reemplazan un software de estudios eléctricos.",
-    "La caída de tensión usa la resistencia del conductor. No es un flujo de carga."
+    "El modelo didáctico de caída de tensión solo considera la resistencia del conductor. Para estudiar una red completa hace falta un análisis de flujo de carga."
   ],
   "enlaces": [
     [
@@ -32,5 +31,7 @@
       "Ver el código",
       "https://github.com/NicoSgandurra/SimCircuitosElectricos"
     ]
-  ]
+  ],
+  "pregunta": "¿Cuánta tensión llega al último tramo?",
+  "aporte": "Simulación y material de estudio"
 }

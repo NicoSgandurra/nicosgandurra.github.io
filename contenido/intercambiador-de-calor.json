@@ -3,9 +3,9 @@
   "area": "Ingeniería mecánica y térmica",
   "titulo": "Intercambiador de calor de casco y tubos",
   "sigla": "Q",
-  "resumen": "Ocho simuladores en Python para diseñar y revisar un intercambiador metanol-agua.",
+  "resumen": "Programé ocho simuladores para estudiar cómo influyen el caudal y la geometría en el enfriamiento de metanol con agua.",
   "estado": "Proyecto académico (2026)",
-  "autoria": "Usa la biblioteca ht, de Caleb Bell.",
+  "autoria": "Desarrollé los simuladores con la biblioteca ht, de Caleb Bell.",
   "tecnologias": [
     "Python",
     "ht",
@@ -13,11 +13,11 @@
     "SciPy",
     "Matplotlib"
   ],
-  "problema": "La memoria de cálculo de un intercambiador se hace una vez y con valores fijos. Cambiar un caudal o la geometría obliga a rehacerla entera.",
+  "problema": "La memoria de cálculo ocupa 20 páginas. Para evaluar otro caudal de agua o una geometría distinta había que repetir los cálculos de transferencia de calor y pérdida de presión.",
   "trabajo": [
-    "Réplica de la memoria de cálculo de 20 páginas: calor intercambiado, DMLT, coeficiente global y caídas de presión.",
-    "Comparación de cuatro métodos para el lado de la carcasa.",
-    "Optimización de geometría, análisis de sensibilidad, análisis económico y Monte Carlo."
+    "Reproduje en Python el balance térmico, la diferencia media logarítmica de temperatura (DMLT), el coeficiente global y las caídas de presión.",
+    "Comparé cuatro métodos de cálculo del lado de la carcasa y evalué 3.600 configuraciones geométricas.",
+    "Estudié la sensibilidad del diseño y los costos. Usé Monte Carlo para analizar el efecto conjunto de las incertidumbres."
   ],
   "resultados": [
     [
@@ -42,12 +42,12 @@
     ]
   ],
   "limites": [
-    "No está validado contra un equipo real.",
-    "Las propiedades de los fluidos salen de tablas interpoladas."
+    "Los resultados corresponden al modelo de cálculo. Falta contrastarlos con mediciones de un equipo real.",
+    "Calculé las propiedades de los fluidos por interpolación de datos tabulados."
   ],
   "presentacion": {
-    "lema": "La memoria de cálculo de un intercambiador, convertida en herramientas para probar escenarios.",
-    "intro": "El punto de partida fue la memoria de cálculo de un intercambiador TEMA BEM de 48 tubos y 4 pasos que enfría metanol con agua. La pasé a Python con la biblioteca ht y la extendí en ocho simuladores independientes. Cada uno responde una pregunta distinta sobre el mismo equipo.",
+    "lema": "Modelé un equipo que enfría metanol con agua. Con ocho simuladores comparé su rendimiento térmico, las pérdidas de presión y el costo de distintas geometrías.",
+    "intro": "Partí de un intercambiador TEMA BEM de 48 tubos y cuatro pasos. Programé el cálculo en Python para comparar cada variante con el diseño original y comprobar si cumple los límites de presión.",
     "cifras": [
       [
         "56,3 kW",
@@ -65,11 +65,11 @@
     "funciones": [
       [
         "Diseño térmico",
-        "Rehace la memoria completa: calor, DMLT, coeficiente global, caídas de presión y verificaciones TEMA."
+        "Calcula la potencia térmica, la diferencia media logarítmica de temperatura (DMLT), el coeficiente global y las caídas de presión. Incluye verificaciones TEMA."
       ],
       [
         "Escenarios",
-        "Cambia temperaturas, caudales o geometría y recalcula al momento."
+        "Permite variar temperaturas, caudales o dimensiones y comparar la respuesta con el caso de referencia."
       ],
       [
         "Optimización",
@@ -77,52 +77,58 @@
       ],
       [
         "Métodos de carcasa",
-        "Compara Kern, Bell-Delaware, ESDU 73031 y Zukauskas."
+        "Compara el efecto de usar Kern, Bell-Delaware, ESDU 73031 o Zukauskas para calcular la transferencia de calor."
       ],
       [
         "Propiedades",
-        "Densidad, calor específico, conductividad y viscosidad en función de la temperatura."
+        "Interpola la densidad, el calor específico, la conductividad y la viscosidad a la temperatura de trabajo."
       ],
       [
         "Sensibilidad",
         "Mueve un parámetro por vez y mide cuánto cambian el calor, el coeficiente global, la caída de presión y la superficie."
       ],
       [
-        "Económico",
-        "Costo del equipo, instalación, operación y mantenimiento, con VAN y repago."
+        "Evaluación económica",
+        "Estima los costos de compra, instalación, operación y mantenimiento. Calcula el valor actual neto (VAN) y el plazo de recuperación."
       ],
       [
         "Monte Carlo",
-        "Propaga la incertidumbre de propiedades y geometría para ver qué tan confiable es el diseño."
+        "Combina variaciones de las propiedades de los fluidos y de la geometría para estimar la dispersión de los resultados."
       ]
     ],
     "galeria": [
       [
         "intercambiador-metodos.jpg",
-        "Cuatro métodos, cuatro respuestas",
+        "Coeficiente global por método",
         "Para la misma carcasa, el coeficiente global va de menos de 500 W/m²K con Bell-Delaware a casi 1.200 con Zukauskas. La línea punteada es el valor adoptado en la memoria."
       ],
       [
         "intercambiador-monte-carlo.jpg",
         "Incertidumbre",
-        "Distribución del calor, el coeficiente global y las caídas de presión cuando varían las propiedades y la geometría."
+        "La simulación de Monte Carlo muestra cuánto se dispersan la potencia térmica, el coeficiente global y las caídas de presión."
       ]
     ],
     "pasos": [
       [
-        "Réplica",
-        "Reproducir la memoria original y comparar cada resultado con el de la hoja de cálculo."
+        "Caso de referencia",
+        "Reproduje el cálculo original con la biblioteca ht y contrasté cada resultado con los de la planilla."
       ],
       [
-        "Extensión",
-        "Un simulador por pregunta: qué pasa si cambia un dato, cuál es la mejor geometría, cuánto cuesta y qué tan seguro es el diseño."
+        "Comparación de variantes",
+        "Separé los cálculos en ocho simuladores para cambiar los parámetros de operación, comparar geometrías y evaluar costos e incertidumbre por separado."
       ],
       [
-        "Reporte",
-        "Un script corre todos los simuladores y arma un reporte consolidado, con gráficos y exportación a Excel."
+        "Informe consolidado",
+        "Programé un script que ejecuta los ocho simuladores, reúne los gráficos y exporta los resultados a Excel."
       ]
     ],
-    "cierre": "El código es privado. Si querés ver los simuladores o los resultados completos, escribime."
+    "cierre": "El código es privado. Si querés ver los simuladores o los resultados completos, escribime.",
+    "accion": "Ver simuladores",
+    "seccion": "Ocho simuladores para un mismo equipo",
+    "vistas": "Comparación de métodos e incertidumbre",
+    "metodo": "De la memoria al informe"
   },
-  "boton": "Pedir los resultados"
+  "boton": "Pedir los resultados",
+  "pregunta": "¿Cómo cambia el diseño si varía el caudal?",
+  "aporte": "Desarrollo de los simuladores"
 }

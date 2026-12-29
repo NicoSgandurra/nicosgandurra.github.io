@@ -7,17 +7,17 @@
     "color": "#78caff",
     "scenes": [
       {
-        "tag": "Punto de partida",
+        "tag": "Estudio preliminar",
         "title": "¿Cuánto admite la línea?",
-        "text": "Una línea de alta tensión tiene un límite declarado de {base}. Estudié cuánto cambia la corriente admisible con el viento, la radiación solar y la temperatura.",
+        "text": "La línea de 132 kV tiene un límite declarado de {base}. Estudié cómo varía la corriente admisible con el viento, la radiación solar y la temperatura.",
         "visual": "red",
         "caption": "Esquema de la línea aérea",
         "params": []
       },
       {
-        "tag": "El método",
-        "title": "Leer el clima",
-        "text": "Para estudiar la capacidad dinámica de la línea, o DLR, usé datos horarios de viento, temperatura y radiación solar de ERA5.",
+        "tag": "Datos meteorológicos",
+        "title": "El clima hora a hora",
+        "text": "Para estimar la capacidad dinámica de la línea (DLR), usé los datos horarios de viento, temperatura y radiación solar del reanálisis ERA5.",
         "visual": "dato",
         "caption": "Reanálisis meteorológico · ERA5",
         "params": [
@@ -26,7 +26,7 @@
         ]
       },
       {
-        "tag": "La traza",
+        "tag": "Perfil de la línea",
         "title": "Tramo por tramo",
         "text": "Dividí el recorrido en 69 tramos. En cada hora, el tramo que menos corriente admite puede limitar toda la línea.",
         "visual": "ruta",
@@ -34,7 +34,7 @@
         "params": []
       },
       {
-        "tag": "El modelo",
+        "tag": "Modelo en Python",
         "title": "El balance térmico",
         "text": "En Python calculé el calor que aportan la corriente y el sol, y el que el conductor pierde por convección y radiación.",
         "visual": "balance",
@@ -42,8 +42,8 @@
         "params": []
       },
       {
-        "tag": "La comprobación",
-        "title": "Poner el modelo a prueba",
+        "tag": "Caso de referencia",
+        "title": "Prueba del modelo",
         "text": "Repetí un ejemplo numérico publicado y comparé los resultados. La diferencia fue menor al 1 %.",
         "visual": "dato",
         "caption": "Contraste numérico · Sin medición en campo",
@@ -53,16 +53,16 @@
         ]
       },
       {
-        "tag": "El límite",
+        "tag": "Equipos en serie",
         "title": "¿Qué limita primero?",
-        "text": "El conductor tiene una mediana térmica de {mediana}. En el escenario de sobrecarga al 120 %, los transformadores de corriente fijan el primer límite en {limite}.",
+        "text": "La capacidad térmica mediana del conductor es de {mediana}. Si los transformadores de corriente operan al 120 % de su valor nominal, fijan el límite en {limite}.",
         "visual": "limite",
         "caption": "Límites y mediana · Estudio preliminar",
         "params": []
       },
       {
-        "tag": "La condición",
-        "title": "Sostener {limite}",
+        "tag": "Disponibilidad térmica",
+        "title": "Horas con margen",
         "text": "El conductor admitiría {limite} o más durante el {horas} de las horas analizadas. La sobrecarga de los transformadores todavía requiere verificación.",
         "visual": "dato",
         "caption": "Escenario de cálculo · 480 A",
@@ -72,9 +72,9 @@
         ]
       },
       {
-        "tag": "El resultado",
-        "title": "Margen estimado",
-        "text": "La mejora media estimada fue del {mejora}. Queda por medir en campo y confirmar el conductor, los equipos y las protecciones.",
+        "tag": "Comparación con 400 A",
+        "title": "Ganancia estimada",
+        "text": "Frente a los {base} declarados, la mejora media estimada fue del {mejora}. Falta medir en campo y verificar el conductor, los equipos y las protecciones.",
         "visual": "dato",
         "caption": "Estudio preliminar · Sin mediciones",
         "params": [
@@ -92,7 +92,7 @@
     "color": "#53d29b",
     "scenes": [
       {
-        "tag": "El punto de partida",
+        "tag": "Gestión comercial",
         "title": "Nexxo",
         "text": "Antes de escribir código, observé cómo atendían en un local de motos y repuestos. Diseñé un sistema que reúne ventas, stock, caja y encargos en un mismo puesto.",
         "visual": "marca",
@@ -100,8 +100,8 @@
         "params": []
       },
       {
-        "tag": "La entrada",
-        "title": "Cada persona, su acceso",
+        "tag": "Puestos compartidos",
+        "title": "Acceso por vendedor",
         "text": "Para cambiar de vendedor en el mismo puesto, cada persona elige su usuario y entra con su PIN. Los permisos dependen de su función.",
         "visual": "foto",
         "caption": "Acceso · Datos de ejemplo",
@@ -110,9 +110,9 @@
         ]
       },
       {
-        "tag": "La venta",
-        "title": "Todo a mano",
-        "text": "En el mostrador se puede buscar por nombre, escribir el código o usar el lector. El comprobante y las cuotas quedan a la vista.",
+        "tag": "Mostrador",
+        "title": "Venta con lector",
+        "text": "El vendedor busca el artículo por nombre, escribe el código o lo escanea. El comprobante, el total y las cuotas quedan a la vista.",
         "visual": "foto",
         "caption": "Ventas · Datos de ejemplo",
         "params": [
@@ -120,9 +120,9 @@
         ]
       },
       {
-        "tag": "El inventario",
-        "title": "Un producto, dos lugares",
-        "text": "La ficha muestra los precios y separa el stock del local y del depósito. Los filtros ayudan a encontrar cada variante.",
+        "tag": "Inventario",
+        "title": "Stock por ubicación",
+        "text": "Cada ficha muestra el precio y las unidades disponibles en el local y en el depósito. Los filtros distinguen marcas, talles y variantes.",
         "visual": "foto",
         "caption": "Catálogo · Datos de ejemplo",
         "params": [
@@ -130,8 +130,8 @@
         ]
       },
       {
-        "tag": "Proveedores",
-        "title": "Actualizar precios",
+        "tag": "Importación de listas",
+        "title": "Precios por proveedor",
         "text": "Las listas de los proveedores llegan en distintos formatos. El importador permite actualizar el catálogo sin cargar cada artículo a mano.",
         "visual": "flujo",
         "caption": "Esquema del proceso",
@@ -142,8 +142,8 @@
         ]
       },
       {
-        "tag": "Los encargos",
-        "title": "Seguir un pedido",
+        "tag": "Seguimiento de pedidos",
+        "title": "Encargos y señas",
         "text": "Cada encargo reúne el artículo, la seña y el estado del pedido. El equipo puede retomar la operación cuando vuelve el cliente.",
         "visual": "flujo",
         "caption": "Datos que acompañan al encargo",
@@ -154,9 +154,9 @@
         ]
       },
       {
-        "tag": "La gestión",
-        "title": "Ver el día",
-        "text": "El tablero reúne la actividad del comercio. Al cierre, el detalle de caja permite distinguir los distintos medios de pago.",
+        "tag": "Medios de pago",
+        "title": "Cierre de caja",
+        "text": "El tablero resume las ventas del día. Al cerrar la caja, el personal puede revisar cuánto cobró con cada medio de pago.",
         "visual": "foto",
         "caption": "Tablero · Datos de ejemplo",
         "params": [
@@ -165,8 +165,8 @@
       },
       {
         "tag": "Puesta en marcha",
-        "title": "El cambio, por etapas",
-        "text": "Desarrollé la aplicación de escritorio y el servidor. La transición se hizo en paralelo con el sistema anterior para mantener la atención al público.",
+        "title": "Migración gradual",
+        "text": "Conecté los puestos de venta a una base de datos en la red del local. Nexxo funciona en paralelo con el sistema anterior mientras se completa la migración.",
         "visual": "flujo",
         "caption": "Aplicación · Servidor · Base de datos",
         "params": [
@@ -185,7 +185,7 @@
     "color": "#ffb047",
     "scenes": [
       {
-        "tag": "El equipo",
+        "tag": "Metanol y agua",
         "title": "Intercambiador de calor",
         "text": "Un equipo enfría metanol con agua. Convertí su memoria de cálculo en simuladores para estudiar qué ocurre al cambiar el caudal y la geometría.",
         "visual": "equipo",
@@ -193,7 +193,7 @@
         "params": []
       },
       {
-        "tag": "La geometría",
+        "tag": "Diseño TEMA BEM",
         "title": "Dentro del casco",
         "text": "El equipo tiene 48 tubos y cuatro pasos. Reproduje la memoria en Python y comparé los resultados con la planilla original.",
         "visual": "corte",
@@ -201,9 +201,9 @@
         "params": []
       },
       {
-        "tag": "La herramienta",
+        "tag": "Modelo en Python",
         "title": "Ocho simuladores",
-        "text": "Separé las preguntas de diseño, operación, costo e incertidumbre. Cada simulador explora un aspecto distinto del mismo equipo.",
+        "text": "Separé el cálculo en ocho herramientas para comparar diseños, probar condiciones de operación y estimar el costo y la incertidumbre.",
         "visual": "dato",
         "caption": "Python · ht · NumPy · SciPy",
         "params": [
@@ -212,9 +212,9 @@
         ]
       },
       {
-        "tag": "La comparación",
-        "title": "Cuatro métodos",
-        "text": "Para la misma carcasa, el coeficiente global cambia según el método elegido. Comparé las cuatro respuestas con el valor de la memoria.",
+        "tag": "Transferencia térmica",
+        "title": "Métodos de cálculo",
+        "text": "Para la misma carcasa, el coeficiente global cambia según el método. Comparé Kern, Bell-Delaware, ESDU 73031 y Zukauskas con el valor de la memoria.",
         "visual": "lista",
         "caption": "Métodos de cálculo",
         "params": [
@@ -225,9 +225,9 @@
         ]
       },
       {
-        "tag": "La búsqueda",
-        "title": "Miles de variantes",
-        "text": "Uno de los simuladores recorre distintas geometrías y las ordena por puntaje para comparar los diseños candidatos.",
+        "tag": "Optimización",
+        "title": "Geometrías posibles",
+        "text": "El simulador compara distintas configuraciones de tubos y las ordena por puntaje. Así puedo evaluar las alternativas frente al diseño de referencia.",
         "visual": "dato",
         "caption": "Optimización geométrica",
         "params": [
@@ -236,9 +236,9 @@
         ]
       },
       {
-        "tag": "La incertidumbre",
-        "title": "Mover más de una variable",
-        "text": "Con Monte Carlo estudié cómo cambia la respuesta cuando varían juntas las propiedades de los fluidos y la geometría.",
+        "tag": "Monte Carlo",
+        "title": "Incertidumbre",
+        "text": "Usé el método de Monte Carlo para ver cómo varían el calor intercambiado y las pérdidas de presión al cambiar la geometría y las propiedades de los fluidos.",
         "visual": "flujo",
         "caption": "Análisis de incertidumbre",
         "params": [
@@ -248,7 +248,7 @@
         ]
       },
       {
-        "tag": "El resultado",
+        "tag": "Resultado calculado",
         "title": "Calor intercambiado",
         "text": "El cálculo dio {calor}. Las caídas de presión quedaron dentro del límite de diseño. Falta contrastar el modelo con un equipo real.",
         "visual": "dato",
@@ -280,15 +280,15 @@
     "color": "#ff6176",
     "scenes": [
       {
-        "tag": "El comercio",
+        "tag": "Catálogo web",
         "title": "Atuel Motos",
-        "text": "Con Nexxo trabajé del lado del mostrador. Para la web partí de otra pregunta. ¿Qué necesita saber quien está por elegir una moto?",
+        "text": "Quien elige una moto necesita saber cuánto cuesta ponerla en la calle. Diseñé el sitio de Atuel Motos para consultar precios, gastos y cuotas antes de ir al local.",
         "visual": "moto",
         "caption": "San Rafael · Mendoza",
         "params": []
       },
       {
-        "tag": "El catálogo",
+        "tag": "Motos nuevas y usadas",
         "title": "Elegir una moto",
         "text": "Reuní las motos nuevas y usadas en un catálogo. Cada ficha combina fotos del salón, cilindrada, descripción y precio.",
         "visual": "foto",
@@ -298,17 +298,17 @@
         ]
       },
       {
-        "tag": "El desglose",
-        "title": "¿Qué incluye el precio?",
-        "text": "Separé el precio de la moto de los gastos iniciales. Así se puede ver qué corresponde a la unidad, qué se paga por registrarla y qué cuesta el traslado.",
+        "tag": "Patentamiento y flete",
+        "title": "Gastos iniciales",
+        "text": "Separé el precio de la moto de los gastos de patentamiento y flete para que el cliente pueda estimar el desembolso inicial.",
         "visual": "costo",
         "caption": "Gastos iniciales · Vista explicativa",
         "params": []
       },
       {
         "tag": "Financiación",
-        "title": "Explorar las cuotas",
-        "text": "El sitio permite simular la financiación de la moto elegida. La captura muestra una versión del sitio. El comercio confirma las condiciones vigentes.",
+        "title": "Simular cuotas",
+        "text": "El cliente puede comparar planes de 3 a 24 cuotas fijas para la moto elegida. La simulación es orientativa y el local confirma las condiciones vigentes.",
         "visual": "foto",
         "caption": "Financiación · Captura de referencia",
         "params": [
@@ -316,9 +316,9 @@
         ]
       },
       {
-        "tag": "La gestión",
-        "title": "Precios al día",
-        "text": "Para actualizar el equipamiento, el local puede revisar los cambios de la planilla antes de aplicarlos. También puede editar cada artículo desde un panel.",
+        "tag": "Cascos e indumentaria",
+        "title": "Actualizar precios",
+        "text": "El comercio puede revisar los precios de cascos e indumentaria antes de importar los cambios desde una planilla. También puede editar cada artículo en el panel.",
         "visual": "flujo",
         "caption": "Actualización del catálogo",
         "params": [
@@ -328,7 +328,7 @@
         ]
       },
       {
-        "tag": "La publicación",
+        "tag": "Publicación",
         "title": "Del local a la web",
         "text": "Desarrollé el sitio con Astro y TypeScript, guardé los productos en Supabase y lo publiqué en Cloudflare. Optimicé las fotos para que el catálogo cargue rápido.",
         "visual": "cierre",

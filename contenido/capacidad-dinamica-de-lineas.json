@@ -5,8 +5,8 @@
   "sigla": "DLR",
   "imagen": "capacidad-dinamica-duracion.jpg",
   "figura": true,
-  "pie": "Curva de duración de la capacidad del tramo más desfavorable, 1995 a 2025.",
-  "resumen": "Estudio preliminar de cuánta corriente admite una línea existente según el clima de cada hora.",
+  "pie": "Curva de duración del tramo más desfavorable entre 1995 y 2025.",
+  "resumen": "Estimé la capacidad de una línea de 132 kV a partir de 31 años de datos meteorológicos y revisé qué equipo la limitaría primero.",
   "estado": "Estudio preliminar (octubre a noviembre de 2026)",
   "autoria": "Proyecto individual.",
   "tecnologias": [
@@ -15,11 +15,11 @@
     "Matplotlib",
     "ERA5"
   ],
-  "problema": "Una línea de 132 kV tiene declarada una capacidad fija de 400 A, calculada para condiciones desfavorables. La corriente que admite el conductor cambia con el viento, el sol y la temperatura, así que buena parte del tiempo podría llevar más.",
+  "problema": "La línea tiene una capacidad declarada de 400 A para condiciones desfavorables. Si el viento enfría el conductor, ¿cuánta corriente adicional podría admitir antes de alcanzar el límite de otro equipo?",
   "trabajo": [
-    "División de la traza en 69 tramos y balance térmico hora por hora con 31 años de clima.",
-    "Revisión de los equipos en serie y del alcance de las protecciones de distancia.",
-    "Propuesta de ubicación de sensores en los tramos críticos."
+    "Dividí la traza en 69 tramos y calculé el balance térmico de cada uno con datos horarios de ERA5 de 1995 a 2025.",
+    "Comparé la capacidad del conductor con los límites de los equipos en serie y revisé el alcance de las protecciones de distancia.",
+    "Propuse dónde instalar sensores para medir las condiciones de los tramos críticos."
   ],
   "resultados": [
     [
@@ -44,13 +44,12 @@
     ]
   ],
   "limites": [
-    "Falta confirmar el conductor, la sobrecarga de los transformadores de corriente y el arranque de los relés.",
-    "No incluye estudios de red, tensión ni estabilidad.",
-    "No hay mediciones sobre la línea."
+    "La ganancia es una estimación preliminar. Faltan mediciones en la línea y confirmar el tipo de conductor, la sobrecarga admisible de los transformadores de corriente y los ajustes de arranque de los relés.",
+    "El estudio no incluye análisis de red, tensión ni estabilidad."
   ],
   "presentacion": {
-    "lema": "Cuánta corriente puede llevar una línea según el clima de cada hora, y qué equipo la limita primero.",
-    "intro": "La capacidad dinámica (DLR, por sus siglas en inglés) usa el clima real en lugar de un caso fijo. En este estudio dividí la traza de una línea existente en 69 tramos y calculé el balance térmico del conductor hora por hora, con 31 años de datos meteorológicos (1995 a 2025).",
+    "lema": "Estimé cuánto margen hay por encima de los 400 A declarados en una línea de 132 kV y qué equipo lo condiciona.",
+    "intro": "Para estimar la capacidad dinámica de la línea (DLR), calculé la corriente admisible en cada tramo y tomé el menor valor de cada hora. Después incorporé los límites de los equipos conectados en serie.",
     "cifras": [
       [
         "69",
@@ -58,7 +57,7 @@
       ],
       [
         "31 años",
-        "de clima, hora por hora"
+        "de datos meteorológicos horarios"
       ],
       [
         "19,6 %",
@@ -67,48 +66,49 @@
     ],
     "funciones": [
       [
-        "Balance térmico",
-        "Calor que recibe el conductor por la corriente y el sol, y calor que pierde por el viento y la radiación, en cada tramo y cada hora."
+        "Clima de la traza",
+        "Usé el reanálisis meteorológico ERA5 para obtener el viento, la temperatura y la radiación solar de cada hora entre 1995 y 2025."
       ],
       [
-        "Validación",
-        "El modelo en Python se contrastó con un ejemplo numérico publicado, con una diferencia menor al 1 %."
+        "Balance térmico",
+        "Para cada tramo calculé el calor que aportan la corriente y el sol y el que el conductor disipa por convección y radiación."
+      ],
+      [
+        "Tramo crítico",
+        "Comparé los 69 tramos hora por hora. El de menor capacidad fija el límite térmico de la línea y puede cambiar con el clima."
       ],
       [
         "Equipos en serie",
-        "Transformadores de corriente, trampa de onda y otros equipos que pueden limitar antes que el conductor."
+        "Revisé los transformadores de corriente y la trampa de onda para detectar restricciones que el cálculo del conductor por sí solo no muestra."
       ],
       [
-        "Protecciones",
-        "Verificación de que la mayor corriente de carga no invada el alcance de la zona 3 de las protecciones de distancia."
+        "Protecciones de distancia",
+        "Comprobé si un aumento de la corriente de carga podía interferir con la zona 3 de las protecciones."
       ],
       [
-        "Sensores",
-        "Propuesta de ubicación de sensores en los tramos más desfavorables."
-      ]
-    ],
-    "galeria": [
-      [
-        "capacidad-dinamica-duracion.jpg",
-        "Curva de duración",
-        "Porcentaje del tiempo en que el tramo más desfavorable admite cada corriente. Con los transformadores de corriente al 120 %, el límite pasa a 480 A y el conductor lo admite el 96,5 % de las horas."
+        "Medición en campo",
+        "Propuse ubicar sensores en los tramos más desfavorables para contrastar las estimaciones con mediciones locales."
       ]
     ],
     "pasos": [
       [
-        "Datos",
-        "Clima horario del reanálisis ERA5 para cada tramo de la traza."
+        "Comprobación del cálculo",
+        "Reproduje en Python un ejemplo numérico publicado. La diferencia respecto del valor de referencia fue menor al 1 %."
       ],
       [
-        "Modelo",
-        "Balance térmico del conductor programado en Python y verificado con un caso publicado."
+        "Escenario de sobrecarga",
+        "Si los transformadores de corriente pueden operar al 120 % de su valor nominal, fijan el primer límite en 480 A. Esa condición todavía requiere verificación."
       ],
       [
-        "Límites",
-        "Comparación con los equipos en serie y las protecciones para encontrar el primer límite real."
+        "Lectura de la curva",
+        "El conductor admitiría al menos 480 A durante el 96,5 % de las horas analizadas. Al aplicar el límite de los transformadores, la ganancia media estimada respecto de los 400 A declarados es del 19,6 %."
       ]
     ],
-    "cierre": "El informe completo y el código son privados. Si te interesa el método, escribime."
+    "cierre": "El informe y el código son privados. Si te interesa el cálculo por tramo o la interpretación de la curva de duración, escribime.",
+    "accion": "Ver el análisis",
+    "metodo": "Modelo y comprobaciones"
   },
-  "boton": "Consultar por el estudio"
+  "boton": "Consultar por el estudio",
+  "pregunta": "¿Qué limita la corriente de la línea?",
+  "aporte": "Del clima al límite de operación"
 }

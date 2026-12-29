@@ -32,27 +32,6 @@
     });
   }
 
-  /* ---------- Ventanas que se enderezan al bajar (portada de cada proyecto) */
-  var inclinables = Array.prototype.slice.call(document.querySelectorAll('[data-inclinar] .marco'));
-  if (!reducido && inclinables.length) {
-    var pendiente = false;
-    var inclinar = function () {
-      pendiente = false;
-      var alto = window.innerHeight;
-      inclinables.forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        /* 1 cuando el borde de arriba está abajo de la pantalla, 0 cuando llegó al 45 % */
-        var k = (r.top - alto * 0.45) / (alto * 0.5);
-        el.style.setProperty('--inclinacion', Math.max(0, Math.min(1, k)).toFixed(3));
-      });
-    };
-    window.addEventListener('scroll', function () {
-      if (!pendiente) { pendiente = true; requestAnimationFrame(inclinar); }
-    }, { passive: true });
-    window.addEventListener('resize', inclinar);
-    inclinar();
-  }
-
   /* ---------- Cifras que cuentan hasta su valor la primera vez que se ven */
   var cifras = Array.prototype.slice.call(document.querySelectorAll('[data-cifra]'));
   if (!reducido && cifras.length && 'IntersectionObserver' in window) {

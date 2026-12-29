@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MiBilletera | Nicolás Sgandurra</title>
-<meta name="description" content="Aplicación web de finanzas personales, con movimientos, tarjetas en cuotas, gastos fijos y ahorro.">
+<meta name="description" content="Aplicación web para registrar gastos y saber qué cuotas y pagos fijos vencen cada mes.">
 
 <link rel="icon" href="../../assets/favicon.svg">
 <link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="stylesheet" href="../../assets/portfolio/fichas.css">
+<script src="../../assets/portfolio/ampliar.js" defer></script>
 <script src="../../assets/tema.js" defer></script>
 </head>
 <body>
@@ -21,22 +23,23 @@
   </nav>
 </header>
 <main>
-<a class="volver" href="../index.html">Todos los proyectos</a>
+<a class="volver" href="../index.html">← Volver al catálogo</a>
 <article class="ficha">
-<h1>MiBilletera</h1>
-<p class="bajada">Aplicación web de finanzas personales, con movimientos, tarjetas en cuotas, gastos fijos y ahorro.</p>
-<dl class="datos">
-<div><dt>Estado</dt><dd>Proyecto personal</dd></div>
-<div><dt>Autoría</dt><dd>Desarrollo propio, con asistencia de IA para programar.</dd></div>
-<div><dt>Herramientas</dt><dd>JavaScript, Tailwind CSS, Chart.js, Firebase</dd></div>
-</dl>
-<figure><img src="../../assets/img/mibilletera-resumen.jpg" alt="Resumen general, con datos de ejemplo."><figcaption>Resumen general, con datos de ejemplo.</figcaption></figure>
-<h2>Problema</h2>
-<p>Llevar las finanzas personales con tarjetas de crédito obliga a seguir cuotas, fechas de cierre y vencimientos, y una planilla simple no lo resuelve.</p>
-<h2>Qué hice</h2>
-<ul><li>Resumen con saldo, ingresos, egresos, vencimientos y evolución del saldo.</li><li>Tarjetas de crédito con límite disponible, cuotas y cálculo de la fecha de cierre.</li><li>Gastos fijos, metas de ahorro con interés compuesto e inversiones, sincronizados con Firebase.</li></ul>
-<h2>Límites</h2>
-<ul><li>Necesita una cuenta de Google para sincronizar los datos.</li></ul>
+
+  <div class="pres-arranque">
+    <header>
+      <small>Software y automatización</small>
+      <h1>MiBilletera</h1>
+      <p class="bajada">Aplicación web para registrar gastos y saber qué cuotas y pagos fijos vencen cada mes.</p>
+      <div class="acciones"><a href="../../proyectos/mibilletera.html">Ver presentación</a></div>
+    </header>
+    <figure class="pres-portada"><a class="lamina" data-ampliar href="../../assets/img/mibilletera-resumen.jpg" aria-label="Ampliar imagen. Resumen mensual con saldos y movimientos de ejemplo."><img src="../../assets/img/mibilletera-resumen.jpg" alt="Resumen mensual con saldos y movimientos de ejemplo." loading="eager"><span class="zoom"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></a><figcaption>Resumen mensual con saldos y movimientos de ejemplo.</figcaption></figure>
+  </div>
+  <dl class="datos"><div><dt>Estado</dt><dd>Proyecto personal</dd></div><div><dt>Autoría</dt><dd>Desarrollo propio, con asistencia de IA para programar.</dd></div><div><dt>Herramientas</dt><dd>JavaScript, Tailwind CSS, Chart.js, Firebase</dd></div></dl>
+  <div class="resumen-tecnico">
+  <section><h2>¿En qué resumen entra la primera cuota?</h2><p>Una compra hecha cerca del cierre de la tarjeta puede aparecer en el próximo resumen o en el siguiente. Para prever cuánto pagar cada mes hay que ubicar la primera cuota y sumar las que siguen pendientes.</p></section>
+  <section><h2>Del movimiento al presupuesto mensual</h2><ul><li>Organicé el saldo, los ingresos, los gastos y los próximos vencimientos en un resumen mensual.</li><li>Programé el cálculo de la primera cuota según la fecha de cierre de cada tarjeta y el seguimiento del límite disponible.</li><li>Integré gastos recurrentes, metas de ahorro e inversiones y sincronicé los movimientos con Firebase.</li></ul><h2>Alcance y límites</h2><ul><li>Necesita una cuenta de Google para sincronizar los datos.</li></ul></section>
+</div>
 </article>
 </main>
 <footer>

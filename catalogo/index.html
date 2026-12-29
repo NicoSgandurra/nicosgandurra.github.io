@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nicolás Sgandurra | Proyectos de ingeniería</title>
+<title>Nicolás Sgandurra | Catálogo de proyectos</title>
 <meta name="description" content="Proyectos de ingeniería eléctrica, simulación y software de Nicolás Sgandurra.">
 
 <link rel="icon" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/estilo.css">
+<link rel="stylesheet" href="../assets/portfolio/fichas.css">
+<script src="../assets/portfolio/ampliar.js" defer></script>
 <script src="../assets/tema.js" defer></script>
 </head>
 <body>
@@ -22,9 +24,8 @@
 </header>
 <main>
 <section class="intro">
-  <h1>Proyectos de ingeniería</h1>
-  <p>Todas las fichas en una lista, cada una con el problema, lo que hice y sus límites.
-  La presentación está en la <a href="../index.html">página principal</a>.</p>
+  <h1>Catálogo de proyectos</h1>
+  <p>Elegí una ficha para consultar los cálculos, las herramientas y el alcance de cada trabajo. También podés <a href="../index.html#trabajo">recorrer los proyectos por escenas</a>.</p>
 </section>
 <section>
   <h2>Sistemas eléctricos</h2>
@@ -33,7 +34,7 @@
       <div class="miniatura"><img src="../assets/img/neutro-flotante.jpg" alt="" loading="lazy"></div>
       <div class="texto">
         <h3>Simulador de neutro flotante</h3>
-        <p>Muestra qué tensiones aparecen cuando se corta el neutro con cargas desequilibradas.</p>
+        <p>Simulé cómo se redistribuyen las tensiones de una red trifásica al desconectar el neutro con cargas desiguales.</p>
         <p class="tec">JavaScript, Teorema de Millman</p>
       </div>
     </a>
@@ -41,15 +42,15 @@
       <div class="miniatura"><img src="../assets/img/simuladores.jpg" alt="" loading="lazy"></div>
       <div class="texto">
         <h3>Simuladores de circuitos eléctricos</h3>
-        <p>Simuladores y material de estudio que se usan desde el navegador.</p>
+        <p>Desarrollé simuladores de caída de tensión por tramos, factor de potencia y transformación estrella-triángulo.</p>
         <p class="tec">HTML, CSS, JavaScript</p>
       </div>
     </a>
     <a class="tarjeta" href="proyectos/facultad.html">
-      <div class="miniatura"><span class="sigla" aria-hidden="true">UTN</span></div>
+      <div class="miniatura"><img class="plano" src="../assets/portfolio/linea-132.svg" alt="" loading="lazy"></div>
       <div class="texto">
         <h3>Proyectos de la facultad</h3>
-        <p>Tres proyectos de la UTN San Rafael. Una red de distribución, el plan energético del sur de Mendoza y el diseño de una línea de alta tensión.</p>
+        <p>En la UTN San Rafael trabajé en la red de un loteo en General Alvear, el plan energético del sur de Mendoza a 2040 y una línea de 132 kV entre Los Reyunos y Pedro Vargas.</p>
         <p class="tec">Python, Mathcad, ETAP, CAD</p>
       </div>
     </a>
@@ -57,7 +58,7 @@
       <div class="miniatura"><img src="../assets/img/capacidad-dinamica-duracion.jpg" alt="" loading="lazy"></div>
       <div class="texto">
         <h3>Capacidad dinámica de una línea aérea</h3>
-        <p>Estudio preliminar de cuánta corriente admite una línea existente según el clima de cada hora.</p>
+        <p>Estimé la capacidad de una línea de 132 kV a partir de 31 años de datos meteorológicos y revisé qué equipo la limitaría primero.</p>
         <p class="tec">Python, NumPy, Matplotlib, ERA5</p>
       </div>
     </a>
@@ -70,15 +71,15 @@
       <div class="miniatura"><img src="../assets/img/oswald.jpg" alt="" loading="lazy"></div>
       <div class="texto">
         <h3>Triángulo de Oswald</h3>
-        <p>Herramienta web para analizar una combustión con el diagrama de Oswald.</p>
+        <p>A partir del combustible y de las mediciones de O₂ y CO₂, la herramienta ubica una muestra de gases en el triángulo de Oswald.</p>
         <p class="tec">HTML, JavaScript, Canvas</p>
       </div>
     </a>
     <a class="tarjeta" href="proyectos/intercambiador-de-calor.html">
-      <div class="miniatura"><span class="sigla" aria-hidden="true">Q</span></div>
+      <div class="miniatura"><img src="../assets/portfolio/corte.webp" alt="" loading="lazy"></div>
       <div class="texto">
         <h3>Intercambiador de calor de casco y tubos</h3>
-        <p>Ocho simuladores en Python para diseñar y revisar un intercambiador metanol-agua.</p>
+        <p>Programé ocho simuladores para estudiar cómo influyen el caudal y la geometría en el enfriamiento de metanol con agua.</p>
         <p class="tec">Python, ht, NumPy, SciPy, Matplotlib</p>
       </div>
     </a>
@@ -99,7 +100,7 @@
       <div class="miniatura"><img src="../assets/img/mibilletera-resumen.jpg" alt="" loading="lazy"></div>
       <div class="texto">
         <h3>MiBilletera</h3>
-        <p>Aplicación web de finanzas personales, con movimientos, tarjetas en cuotas, gastos fijos y ahorro.</p>
+        <p>Aplicación web para registrar gastos y saber qué cuotas y pagos fijos vencen cada mes.</p>
         <p class="tec">JavaScript, Tailwind CSS, Chart.js, Firebase</p>
       </div>
     </a>

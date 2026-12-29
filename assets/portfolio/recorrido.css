@@ -95,7 +95,7 @@ html {scroll-padding-top:0;scroll-behavior:auto}
 .sector{margin:0 0 clamp(22px,4.2vh,56px);color:var(--t);display:flex;gap:12px;align-items:center}
 .sector:before{content:"";width:36px;height:1px;background:currentColor}
 .escena small,.cap figcaption{color:#a5a7ae}
-.escena h3{font-size:clamp(38px,min(5.2vw,9vh),94px);letter-spacing:-.065em;line-height:1.035;font-weight:720;margin:12px 0 24px;color:#fafafc;overflow-wrap:anywhere}
+.escena h3{font-size:clamp(38px,min(5.1vw,9vh),86px);letter-spacing:-.065em;line-height:1.035;font-weight:720;margin:12px 0 24px;color:#fafafc;overflow-wrap:anywhere}
 .escena p{font-size:clamp(16px,1.35vw,23px);letter-spacing:-.02em;line-height:1.55;max-width:38ch;color:#c4c5ce;margin:0}
 .escenario{position:relative;min-width:0;height:100%;min-height:0}
 .escenario:before{content:"";position:absolute;inset:7% 0;background:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse,#000 15%,transparent 72%)}
@@ -177,9 +177,9 @@ body:has(dialog[open]){overflow:hidden}
 .archivo{padding:120px var(--margen) 74px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--t,#8ff) 10%,transparent),transparent 68%)}
 .archivo-tit h2{font-size:clamp(36px,5vw,82px);letter-spacing:-.065em;margin:0}
 .carrusel{position:relative;perspective:1300px;margin-top:62px;text-align:center;touch-action:pan-y pinch-zoom}
-.carrusel.en-linea{height:calc(clamp(240px,28vw,445px) + 205px);mask-image:linear-gradient(to right,transparent,#000 13%,#000 87%,transparent)}
+.carrusel.en-linea{display:grid;grid-template-columns:minmax(0,1fr);mask-image:linear-gradient(to right,transparent,#000 13%,#000 87%,transparent)}
 .carrusel article{width:50%;margin:auto;transition:transform .6s cubic-bezier(.23,.8,.22,1),opacity .5s}
-.en-linea article{position:absolute;left:25%;opacity:0;pointer-events:none;transform:translateX(calc(var(--pos)*94%)) scale(.68)}
+.en-linea article{grid-area:1/1;margin:0 auto;opacity:0;pointer-events:none;transform:translateX(calc(var(--pos)*94%)) scale(.68)}
 .carrusel article button{width:100%;border:1px solid #ffffff20;border-radius:18px;background:#12141b;height:clamp(240px,28vw,445px);padding:0;overflow:hidden}
 .carrusel article button>*{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .carrusel img{object-position:top center}
@@ -222,8 +222,8 @@ body:has(dialog[open]){overflow:hidden}
  .archivo{padding:80px var(--margen) 25px}
  .archivo-tit{flex-wrap:wrap}.archivo-tit h2{width:100%}
  .carrusel{margin:34px -6vw 0}
- .carrusel.en-linea{height:calc(50vw + 262px);mask-image:none}
- .carrusel article{width:76%}.en-linea article{left:12%}
+ .carrusel.en-linea{mask-image:none}
+ .carrusel article{width:76%}
  .carrusel article button{height:50vw}
  .carrusel-nav{inset:calc(25vw - 23px) 5vw auto}
  .carrusel p{font-size:14px}.carrusel small{font-size:10px}

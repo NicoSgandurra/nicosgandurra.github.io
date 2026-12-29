@@ -5,8 +5,8 @@
   "sigla": "$",
   "tono": "#f87192",
   "imagen": "mibilletera-resumen.jpg",
-  "pie": "Resumen general, con datos de ejemplo.",
-  "resumen": "Aplicación web de finanzas personales, con movimientos, tarjetas en cuotas, gastos fijos y ahorro.",
+  "pie": "Resumen mensual con saldos y movimientos de ejemplo.",
+  "resumen": "Aplicación web para registrar gastos y saber qué cuotas y pagos fijos vencen cada mes.",
   "estado": "Proyecto personal",
   "autoria": "Desarrollo propio, con asistencia de IA para programar.",
   "tecnologias": [
@@ -15,18 +15,18 @@
     "Chart.js",
     "Firebase"
   ],
-  "problema": "Llevar las finanzas personales con tarjetas de crédito obliga a seguir cuotas, fechas de cierre y vencimientos, y una planilla simple no lo resuelve.",
+  "problema": "Una compra hecha cerca del cierre de la tarjeta puede aparecer en el próximo resumen o en el siguiente. Para prever cuánto pagar cada mes hay que ubicar la primera cuota y sumar las que siguen pendientes.",
   "trabajo": [
-    "Resumen con saldo, ingresos, egresos, vencimientos y evolución del saldo.",
-    "Tarjetas de crédito con límite disponible, cuotas y cálculo de la fecha de cierre.",
-    "Gastos fijos, metas de ahorro con interés compuesto e inversiones, sincronizados con Firebase."
+    "Organicé el saldo, los ingresos, los gastos y los próximos vencimientos en un resumen mensual.",
+    "Programé el cálculo de la primera cuota según la fecha de cierre de cada tarjeta y el seguimiento del límite disponible.",
+    "Integré gastos recurrentes, metas de ahorro e inversiones y sincronicé los movimientos con Firebase."
   ],
   "limites": [
     "Necesita una cuenta de Google para sincronizar los datos."
   ],
   "presentacion": {
-    "lema": "Ingresos, gastos, tarjetas y ahorros en una sola aplicación, en la computadora o en el celular.",
-    "intro": "MiBilletera es una aplicación web de finanzas personales. Tomé como referencia la app Cashew y le di la estética de cuaderno de Cuackdernos. Guarda los datos en la nube con Firebase y se puede instalar en el celular.",
+    "lema": "Creé una aplicación para registrar gastos, consultar vencimientos y ver cuánto del ingreso mensual queda disponible para ahorrar.",
+    "intro": "La aplicación usa la fecha de cierre de cada tarjeta para asignar la primera cuota al vencimiento correspondiente. En el resumen mensual se puede consultar ese importe junto con los gastos fijos.",
     "cifras": [
       [
         "6",
@@ -44,23 +44,23 @@
     "funciones": [
       [
         "Resumen",
-        "Saldo total, ingresos y egresos del mes, próximos vencimientos y la evolución del saldo."
+        "Reúne el saldo, los ingresos y egresos del mes, la evolución del dinero disponible y los próximos vencimientos."
       ],
       [
         "Movimientos",
-        "Lista por fecha con filtros por mes y año. En el celular, un movimiento se borra deslizándolo."
+        "Agrupa las operaciones por fecha. Se pueden filtrar por mes y año y, en el celular, borrar con un gesto."
       ],
       [
         "Tarjetas de crédito",
-        "Límite disponible, monto a pagar y compras en cuotas. Según la fecha de cierre, ubica la primera cuota en el vencimiento que corresponde."
+        "Muestra el límite disponible, las compras en cuotas y cuánto corresponde pagar en el próximo vencimiento."
       ],
       [
         "Gastos fijos",
-        "Suscripciones y pagos mensuales con su día de cobro, para saber qué falta pagar."
+        "Cada suscripción o pago mensual muestra el día de cobro para identificar lo que queda por pagar."
       ],
       [
         "Ahorro e inversiones",
-        "Metas de ahorro con interés compuesto y seguimiento de inversiones."
+        "Permite seguir las inversiones y estimar el avance de las metas de ahorro con interés compuesto."
       ],
       [
         "Flujo del dinero",
@@ -76,7 +76,7 @@
       [
         "mibilletera-cuotas.jpg",
         "Cuotas",
-        "La aplicación calcula qué cuota toca según el cierre de la tarjeta y permite adelantarlas."
+        "Cada compra muestra qué cuota corresponde al período. También se pueden adelantar cuotas."
       ],
       [
         "mibilletera-programados.jpg",
@@ -92,17 +92,22 @@
     "pasos": [
       [
         "Diseño",
-        "Estética de cuaderno, con fondo punteado, tarjetas redondeadas y una paleta pastel en claro y oscuro."
+        "Tomé como referencia la aplicación Cashew y adapté la estética de cuaderno de Cuackdernos, con fondo punteado y temas claro y oscuro."
       ],
       [
-        "Datos",
-        "Firebase guarda los movimientos en la nube y el navegador los mantiene en caché para abrir rápido."
+        "Sincronización",
+        "Usé Firebase para guardar los movimientos de la cuenta y una caché en el navegador para agilizar la carga."
       ],
       [
-        "Celular",
-        "En la computadora hay una barra lateral. En el celular, la navegación pasa abajo y un botón flotante carga un gasto."
+        "Navegación adaptable",
+        "En escritorio usé una barra lateral. En la versión instalable para celular, los accesos quedan abajo y un botón flotante permite registrar gastos."
       ]
     ],
-    "cierre": "Las imágenes usan datos de ejemplo y el código es privado. Si querés probar la aplicación, escribime."
-  }
+    "cierre": "Las imágenes usan datos de ejemplo y el código es privado. Si querés probar la aplicación, escribime.",
+    "accion": "Ver las secciones",
+    "vistas": "Un mes con datos de ejemplo",
+    "metodo": "Una aplicación para escritorio y celular"
+  },
+  "pregunta": "¿En qué resumen entra la primera cuota?",
+  "aporte": "Del movimiento al presupuesto mensual"
 }

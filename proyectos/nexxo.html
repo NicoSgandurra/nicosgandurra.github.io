@@ -13,8 +13,9 @@
 
 <link rel="icon" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/portfolio/portfolio.css">
-
+<link rel="stylesheet" href="../assets/portfolio/fichas.css">
 <script src="../assets/portfolio/pagina.js" defer></script>
+<script src="../assets/portfolio/ampliar.js" defer></script>
 </head>
 <body class="interior">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -29,41 +30,36 @@
   </ul></nav>
   <button class="buscar" type="button" data-paleta aria-haspopup="dialog" aria-label="Abrir el buscador del sitio"><span class="solo-escritorio">Buscar</span><span class="solo-movil">Menú</span><kbd data-atajo>Ctrl K</kbd></button>
 </header>
-<main id="contenido" class="pres" style="--tono:#34c589">
-<header class="pres-cabeza">
-  <a class="volver" href="../index.html#nexxo">Volver al recorrido</a>
-  <p class="area"><i></i>Software y automatización</p>
-  <h1>Nexxo</h1>
-  <p class="pres-lema">Ventas, stock, caja y encargos de un comercio, en un mismo programa.</p>
-  
-  <div class="botones">
-    <a class="boton lleno" href="mailto:nico.sgandurra@gmail.com?subject=Nexxo">Pedir una demostración</a>
-    <a class="boton" href="#que-hace">Ver qué hace</a>
-  </div>
-</header>
-<figure class="pres-portada" data-inclinar><div class="marco con-captura" style="--tono:#34c589"><div class="captura"><div class="captura-barra" aria-hidden="true"><i></i><i></i><i></i></div><img src="../assets/img/nexxo-tablero.jpg" alt="" loading="eager"></div></div></figure>
+<main id="contenido" class="pres" data-proyecto="nexxo" style="--tono:#53d29b">
+<a class="volver" href="../index.html#nexxo">Volver al recorrido</a>
+<div class="pres-arranque">
+  <header class="pres-cabeza">
+    <p class="area"><i></i>Software y automatización</p>
+    <h1>Nexxo</h1>
+    <p class="pres-lema">Desarrollé un sistema de escritorio para vender repuestos, consultar el stock del local y del depósito y cerrar la caja por medio de pago.</p>
+
+    <div class="botones"><a class="boton lleno" href="mailto:nico.sgandurra@gmail.com?subject=Nexxo">Pedir una demostración</a><a class="boton" href="#que-hace">Ver los módulos</a></div>
+  </header>
+  <figure class="pres-portada"><a class="lamina" data-ampliar href="../assets/img/nexxo-tablero.jpg" aria-label="Ampliar imagen. Tablero de ventas, caja, stock y encargos con datos de ejemplo."><img src="../assets/img/nexxo-tablero.jpg" alt="Tablero de ventas, caja, stock y encargos con datos de ejemplo." loading="eager"><span class="zoom"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></a><figcaption>Tablero de ventas, caja, stock y encargos con datos de ejemplo.</figcaption></figure>
+</div>
 <div class="pres-cuerpo">
-<dl class="pres-cifras"><div class="aparece"><dt>artículos en el catálogo</dt><dd data-cifra>70.000</dd></div><div class="aparece"><dt>módulos, de ventas a respaldos</dt><dd data-cifra>10</dd></div><div class="aparece"><dt>año en que entró en uso</dt><dd data-cifra>2026</dd></div></dl>
+<dl class="pres-cifras"><div class="aparece"><dt>artículos en el catálogo</dt><dd data-cifra>70.000</dd></div><div class="aparece"><dt>módulos de gestión</dt><dd data-cifra>10</dd></div><div class="aparece"><dt>inicio de uso en el local</dt><dd data-cifra>2026</dd></div></dl>
 <section class="pres-bloque pres-dos">
-  <h2 class="aparece">Qué es</h2>
-  <div class="aparece"><p class="pres-grande">Nexxo es un sistema de gestión que hice a medida para un local de motos y repuestos. Antes de programar, relevé con el cliente cómo se vende en el mostrador, cómo se cobra y cómo llegan las listas de precios de los proveedores. Hoy funciona en el local en paralelo con el sistema anterior, mientras se completa el cambio.</p></div>
-</section>
-<section class="pres-bloque pres-dos">
-  <h2 class="aparece">El problema</h2>
-  <div class="aparece"><p>Un comercio de motos, cascos, indumentaria y repuestos trabajaba con un sistema que no se adaptaba a su mostrador. Había que reemplazarlo sin frenar las ventas del día.</p></div>
+  <h2 class="aparece">¿Cómo cambiar de sistema sin parar las ventas?</h2>
+  <div class="aparece"><p class="pres-grande">En un comercio de motos y repuestos, varios vendedores comparten los puestos de trabajo. Necesitan consultar existencias, cobrar y retomar encargos mientras el local sigue atendiendo.</p><p>Diseñé Nexxo para que cada vendedor pueda entrar con su PIN y usar el teclado o el lector de códigos. Durante la migración, el comercio usa ambos sistemas en paralelo y conserva el historial de operaciones.</p></div>
 </section>
 <section class="pres-bloque" id="que-hace">
-  <h2 class="aparece">Qué hace</h2>
-  <div class="pres-funciones"><article class="tarjeta funcion aparece"><span class="funcion-num">01</span><h3>Ventas y caja</h3><p>Venta con lector de códigos y atajos de teclado, ticket o factura, devoluciones y cierre de caja con el detalle de cada medio de pago.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">02</span><h3>Catálogo y stock</h3><p>Cada artículo tiene precios de lista, contado y cuotas, y stock separado por local y depósito. El sistema avisa cuando algo baja del mínimo.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">03</span><h3>Listas de proveedores</h3><p>Importa las listas de precios que mandan los proveedores y actualiza el catálogo sin cargar artículo por artículo.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">04</span><h3>Encargos</h3><p>Registra lo que encarga cada cliente, la seña y el estado del pedido.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">05</span><h3>Etiquetas</h3><p>Imprime etiquetas con código de barras para la mercadería nueva o con precio cambiado.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">06</span><h3>Usuarios y reportes</h3><p>Cada persona entra con su PIN y sus permisos. Los reportes resumen las ventas y la asistencia del equipo.</p></article></div>
+  <h2 class="aparece">Del mostrador al cierre de caja</h2>
+  <div class="pres-funciones"><article class="tarjeta funcion aparece"><span class="funcion-num">01</span><h3>Ventas y caja</h3><p>El vendedor registra artículos con el lector o el teclado, emite el comprobante y gestiona devoluciones. Al cierre, la caja discrimina cada medio de pago.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">02</span><h3>Catálogo y stock</h3><p>Cada ficha distingue el precio de lista, de contado y en cuotas. Muestra cuántas unidades quedan en cada ubicación y avisa si el stock cae por debajo del mínimo.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">03</span><h3>Listas de proveedores</h3><p>El importador procesa las listas que envían los proveedores y actualiza los precios del catálogo en lote.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">04</span><h3>Encargos</h3><p>Registra lo que encarga cada cliente, la seña y el estado del pedido.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">05</span><h3>Etiquetas</h3><p>Imprime etiquetas con código de barras para la mercadería nueva o con precio cambiado.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">06</span><h3>Usuarios y reportes</h3><p>Cada persona entra con su PIN y sus permisos. Los reportes resumen las ventas y la asistencia del equipo.</p></article></div>
 </section>
 <section class="pres-bloque">
-  <h2 class="aparece">Cómo se ve</h2>
-  <div class="pres-galeria"><figure class="pres-figura aparece"><div class="lamina"><img src="../assets/img/nexxo-ventas.jpg" alt="Pantalla de venta" loading="lazy"></div><figcaption><h3>Pantalla de venta</h3><p>El buscador acepta nombre, código o lector. El comprobante en curso queda a la derecha, con el total y las cuotas.</p></figcaption></figure><figure class="pres-figura aparece"><div class="lamina"><img src="../assets/img/nexxo-productos.jpg" alt="Catálogo" loading="lazy"></div><figcaption><h3>Catálogo</h3><p>Filtros por rubro, marca, talle y proveedor, con la ficha del artículo al costado.</p></figcaption></figure><figure class="pres-figura aparece"><div class="lamina"><img src="../assets/img/nexxo-acceso.jpg" alt="Acceso con PIN" loading="lazy"></div><figcaption><h3>Acceso con PIN</h3><p>Cada persona elige su usuario y entra con un PIN de cuatro dígitos.</p></figcaption></figure></div>
+  <h2 class="aparece">Nexxo en el mostrador</h2>
+  <div class="pres-galeria"><figure class="pres-figura aparece"><a class="lamina" data-ampliar href="../assets/img/nexxo-ventas.jpg" aria-label="Ampliar imagen. Pantalla de venta"><img src="../assets/img/nexxo-ventas.jpg" alt="Pantalla de venta" loading="lazy"><span class="zoom"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></a><figcaption><h3>Pantalla de venta</h3><p>El buscador acepta nombre, código o lector. El comprobante en curso queda a la derecha, con el total y las cuotas.</p></figcaption></figure><figure class="pres-figura aparece"><a class="lamina" data-ampliar href="../assets/img/nexxo-productos.jpg" aria-label="Ampliar imagen. Catálogo"><img src="../assets/img/nexxo-productos.jpg" alt="Catálogo" loading="lazy"><span class="zoom"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></a><figcaption><h3>Catálogo</h3><p>Se puede filtrar por rubro, marca, talle y proveedor sin perder de vista los precios y las existencias de la variante elegida.</p></figcaption></figure><figure class="pres-figura aparece"><a class="lamina" data-ampliar href="../assets/img/nexxo-acceso.jpg" aria-label="Ampliar imagen. Acceso con PIN"><img src="../assets/img/nexxo-acceso.jpg" alt="Acceso con PIN" loading="lazy"><span class="zoom"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></a><figcaption><h3>Acceso con PIN</h3><p>Cada persona elige su usuario y entra con un PIN de cuatro dígitos.</p></figcaption></figure></div>
 </section>
 <section class="pres-bloque pres-dos">
-  <h2 class="aparece">Cómo lo hice</h2>
+  <h2 class="aparece">Diseño y puesta en marcha</h2>
   <div>
-    <ol class="pres-pasos"><li class="aparece"><h3>Relevamiento</h3><p>Charlas con el dueño y los vendedores sobre el mostrador, el stock, la caja y las listas de proveedores.</p></li><li class="aparece"><h3>Diseño</h3><p>Una identidad propia, con nombre, símbolo y colores, y pantallas pensadas para trabajar con teclado y lector.</p></li><li class="aparece"><h3>Desarrollo</h3><p>Servidor en Python con FastAPI y base de datos PostgreSQL. La aplicación de escritorio está hecha en React y TypeScript.</p></li><li class="aparece"><h3>Puesta en marcha</h3><p>Convive con el sistema anterior, del que trae el historial, hasta que el cambio esté completo.</p></li></ol>
+    <ol class="pres-pasos"><li class="aparece"><h3>Relevamiento en el local</h3><p>Con el dueño y los vendedores revisé el circuito de una venta, desde la consulta del precio hasta el cierre de caja.</p></li><li class="aparece"><h3>Interfaz de escritorio</h3><p>Diseñé la identidad de Nexxo y organicé la pantalla para que la búsqueda de productos y el comprobante queden visibles a la vez.</p></li><li class="aparece"><h3>Red del comercio</h3><p>Construí el cliente de escritorio con Tauri, React y TypeScript. Los puestos se conectan por la red local a un servidor en Python con FastAPI y PostgreSQL.</p></li><li class="aparece"><h3>Migración del historial</h3><p>Incorporé el historial del sistema anterior para que el personal pueda consultar operaciones previas durante el cambio.</p></li></ol>
     <div class="pres-tec aparece"><span>Herramientas</span><ul class="chips"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li><li>Tauri</li></ul></div>
   </div>
 </section>

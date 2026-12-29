@@ -15,11 +15,11 @@
     "Tailwind CSS",
     "Firebase"
   ],
-  "problema": "Un emprendimiento de cuadernos de discos armaba cada pedido por mensaje, preguntando tamaño, hojas, portada y colores uno por uno.",
+  "problema": "Para encargar un cuaderno, el emprendimiento tenía que preguntar por mensaje el tamaño, el tipo de hojas, la portada y el color de cada disco. Una elección pendiente obligaba a retomar la conversación.",
   "trabajo": [
-    "Configurador en seis pasos: tamaño, sujeción, discos, interior, portada y colores.",
-    "Vista previa de portada y contraportada que cambia con cada elección.",
-    "Costo estimado y pedido por WhatsApp con el resumen del cuaderno."
+    "Organicé las opciones en seis pasos, desde el tamaño del cuaderno hasta el color de cada disco.",
+    "Programé una vista previa de la portada y la contraportada que se actualiza con cada elección.",
+    "Integré la estimación del costo y el envío de la configuración por WhatsApp."
   ],
   "limites": [
     "El costo es una estimación y el pedido se confirma por WhatsApp."
@@ -35,8 +35,8 @@
     ]
   ],
   "presentacion": {
-    "lema": "Un cuaderno a medida, elegido paso a paso, con la vista previa y el precio al lado.",
-    "intro": "Cuackdernos vende cuadernos de discos personalizados. El sitio reemplaza el ida y vuelta de mensajes por un configurador: la persona elige cada parte, ve cómo queda y manda el pedido armado por WhatsApp.",
+    "lema": "Diseñé un configurador para armar un cuaderno de discos, ver la portada y enviar el pedido completo por WhatsApp.",
+    "intro": "Agrupé esas preguntas en seis pasos. Al terminar, el cliente puede revisar el diseño y el costo estimado. El sitio prepara un mensaje con todas las elecciones para que el emprendimiento confirme el pedido.",
     "cifras": [
       [
         "6",
@@ -44,7 +44,7 @@
       ],
       [
         "29",
-        "diseños de portada, más uno propio"
+        "portadas prediseñadas"
       ],
       [
         "4",
@@ -53,28 +53,28 @@
     ],
     "funciones": [
       [
-        "Tamaño y sujeción",
-        "A4, A5, A6 o ficha N3, con los discos a la izquierda o arriba."
+        "Tamaño",
+        "Elegí entre A4, A5, A6 y ficha N.º 3."
+      ],
+      [
+        "Sujeción",
+        "Ubicá la encuadernación a la izquierda o en el borde superior."
       ],
       [
         "Discos",
-        "Discos de 24 o 32 mm, según la cantidad de hojas."
+        "Elegí discos de 24 o 32 mm según la cantidad de hojas."
       ],
       [
         "Interior",
-        "Notas o planner perpetuo, con hojas rayadas, lisas, cuadriculadas o punteadas."
+        "Podés elegir un cuaderno de notas o una agenda perpetua, con hojas rayadas, lisas, cuadriculadas o punteadas."
       ],
       [
         "Portada",
-        "Una galería de diseños y la opción de usar uno propio."
+        "Elegí uno de los 29 diseños de portada o usá uno propio."
       ],
       [
         "Colores de los discos",
-        "Un color para todos o uno distinto para cada disco, tocándolo en la vista previa."
-      ],
-      [
-        "Pedido",
-        "Calcula un costo estimado y arma el mensaje de WhatsApp con todo lo elegido."
+        "Aplicá un color a todos los discos o tocá cada uno en la vista previa para personalizarlo."
       ]
     ],
     "galeria": [
@@ -86,18 +86,24 @@
     ],
     "pasos": [
       [
-        "Relevamiento",
-        "Las opciones que ofrece el emprendimiento y las preguntas que se repetían en cada pedido."
+        "Opciones del catálogo",
+        "Revisé qué combinaciones ofrecía el emprendimiento y qué preguntas se repetían en cada pedido."
       ],
       [
-        "Diseño",
-        "Una estética de cuaderno, cálida y con modo oscuro, pensada primero para el celular."
+        "Interfaz para elegir colores",
+        "Diseñé la vista previa para que se pueda tocar cada disco y cambiar su color desde el celular. También incorporé un modo oscuro."
       ],
       [
-        "Publicación",
-        "Sitio estático en Firebase Hosting, con el pedido resuelto por WhatsApp."
+        "Entrega del pedido",
+        "Publiqué el sitio estático en Firebase Hosting e integré el resumen del pedido con WhatsApp."
       ]
     ],
-    "cierre": "El sitio está publicado y el código es público. Si querés algo parecido para tu emprendimiento, escribime."
-  }
+    "cierre": "El sitio está publicado y el código es público. Si querés algo parecido para tu emprendimiento, escribime.",
+    "accion": "Ver los pasos",
+    "seccion": "Seis pasos para armar el cuaderno",
+    "vistas": "Vista previa del cuaderno",
+    "metodo": "Del pedido por mensaje al configurador"
+  },
+  "pregunta": "¿Cómo tomar un pedido personalizado?",
+  "aporte": "Diseño del configurador"
 }

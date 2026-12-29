@@ -5,16 +5,17 @@
 <script>document.documentElement.classList.replace('sin-js', 'js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Triángulo de Oswald | Nicolás Sgandurra</title>
-<meta name="description" content="Herramienta web para analizar una combustión con el diagrama de Oswald.">
+<meta name="description" content="A partir del combustible y de las mediciones de O₂ y CO₂, la herramienta ubica una muestra de gases en el triángulo de Oswald.">
 <meta name="theme-color" content="#08090a">
 <meta property="og:title" content="Triángulo de Oswald | Nicolás Sgandurra">
-<meta property="og:description" content="Herramienta web para analizar una combustión con el diagrama de Oswald.">
+<meta property="og:description" content="A partir del combustible y de las mediciones de O₂ y CO₂, la herramienta ubica una muestra de gases en el triángulo de Oswald.">
 <meta property="og:type" content="website">
 
 <link rel="icon" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/portfolio/portfolio.css">
-
+<link rel="stylesheet" href="../assets/portfolio/fichas.css">
 <script src="../assets/portfolio/pagina.js" defer></script>
+<script src="../assets/portfolio/ampliar.js" defer></script>
 </head>
 <body class="interior">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -29,21 +30,27 @@
   </ul></nav>
   <button class="buscar" type="button" data-paleta aria-haspopup="dialog" aria-label="Abrir el buscador del sitio"><span class="solo-escritorio">Buscar</span><span class="solo-movil">Menú</span><kbd data-atajo>Ctrl K</kbd></button>
 </header>
-<main id="contenido">
-<header class="cabecera-ficha">
-  <a class="volver" href="../index.html#galeria">Volver al recorrido</a>
-  <p class="area"><i style="--tono:#fbbf24"></i>Ingeniería mecánica y térmica</p>
-  <h1>Triángulo de Oswald</h1>
-  <p class="bajada">Herramienta web para analizar una combustión con el diagrama de Oswald.</p>
+<main id="contenido" class="pres" style="--tono:#fbbf24">
+<a class="volver" href="../index.html#galeria">Volver al recorrido</a>
+<div class="pres-arranque">
+  <header class="pres-cabeza">
+    <p class="area"><i></i>Ingeniería mecánica y térmica</p>
+    <h1>Triángulo de Oswald</h1>
+    <p class="pres-lema">A partir del combustible y de las mediciones de O₂ y CO₂, la herramienta ubica una muestra de gases en el triángulo de Oswald.</p>
 
-</header>
-<article class="cuerpo-ficha">
-  <dl class="tarjeta datos aparece"><div><dt>Estado</dt><dd>Publicado</dd></div><div><dt>Autoría</dt><dd>Pablo Rubio y Nicolas Sgandurra.</dd></div><div><dt>Herramientas</dt><dd>HTML, JavaScript, Canvas</dd></div></dl><figure class="tarjeta aparece"><img src="../assets/img/oswald.jpg" alt="Composición del combustible, datos Orsat y diagrama."><figcaption>Composición del combustible, datos Orsat y diagrama.</figcaption></figure><h2>Problema</h2><p>El diagrama de Oswald relaciona la composición de los gases de escape con la calidad de una combustión, pero dibujarlo a mano es lento.</p><h2>Qué hice</h2><ul><li>Desarrollo en equipo del cálculo a partir del combustible y los datos Orsat.</li><li>Representación del diagrama, con exportación e interfaz en español e inglés.</li></ul><h2>Límites</h2><ul><li>Es una herramienta didáctica, sin validación contra ensayos.</li></ul><div class="botones"><a class="boton" href="https://nicosgandurra.github.io/SimCircuitosElectricos/M%C3%A1quinas%20T%C3%A9rmicas/oswald.html">Abrir la herramienta</a><a class="boton" href="https://github.com/NicoSgandurra/Oswald">Ver el código</a></div>
-  <nav class="pasar" aria-label="Otros proyectos">
+    <div class="botones"><a class="boton" href="https://nicosgandurra.github.io/SimCircuitosElectricos/M%C3%A1quinas%20T%C3%A9rmicas/oswald.html">Abrir la herramienta</a><a class="boton" href="https://github.com/NicoSgandurra/Oswald">Ver el código</a></div>
+  </header>
+  <figure class="pres-portada"><a class="lamina" data-ampliar href="../assets/img/oswald.jpg" aria-label="Ampliar imagen. Composición del combustible, mediciones del análisis Orsat y punto de la muestra en el diagrama."><img src="../assets/img/oswald.jpg" alt="Composición del combustible, mediciones del análisis Orsat y punto de la muestra en el diagrama." loading="eager"><span class="zoom"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></a><figcaption>Composición del combustible, mediciones del análisis Orsat y punto de la muestra en el diagrama.</figcaption></figure>
+</div>
+<dl class="datos"><div><dt>Estado</dt><dd>Publicado</dd></div><div><dt>Autoría</dt><dd>Pablo Rubio y Nicolás Sgandurra.</dd></div><div><dt>Herramientas</dt><dd>HTML, JavaScript, Canvas</dd></div></dl>
+<div class="resumen-tecnico">
+  <section><h2>¿Qué indican los gases de combustión?</h2><p>Para interpretar una muestra hay que relacionar los porcentajes de oxígeno y dióxido de carbono medidos con la composición del combustible. Al cambiar el combustible, también cambia el triángulo de referencia.</p></section>
+  <section><h2>Del análisis Orsat al gráfico</h2><ul><li>Con Pablo Rubio programamos el cálculo del diagrama a partir de la composición del combustible y de las mediciones del análisis Orsat.</li><li>Representamos el punto de la muestra sobre el triángulo para compararlo con las condiciones de referencia.</li><li>Agregamos la exportación del gráfico y una interfaz en español e inglés.</li></ul><h2>Alcance y límites</h2><ul><li>El simulador está pensado para uso didáctico. Falta contrastar los resultados con ensayos de combustión.</li></ul></section>
+</div>
+<nav class="pasar" aria-label="Otros proyectos">
   <a class="tarjeta" href="atuel-motos-web.html"><span>Anterior</span>Sitio web de Atuel Motos</a>
   <a class="tarjeta siguiente" href="cuackdernos.html"><span>Siguiente</span>Cuackdernos</a>
 </nav>
-</article>
 </main>
 <footer class="pie">
   <span>© 2026 Nicolás Leonel Sgandurra · San Rafael, Mendoza</span>

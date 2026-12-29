@@ -73,28 +73,28 @@
     <g font-size="24" font-weight="600" fill="#ffbe83"><text x="37" y="44">Sol</text><text x="37" y="347">Efecto Joule</text></g>
     <g font-size="24" font-weight="600" text-anchor="end" fill="#91d5ff"><text x="563" y="44">Convección</text><text x="563" y="347">Radiación</text></g></svg></div><figcaption>Sección del conductor · Esquema</figcaption></figure><figure><div class="grafico"><div class="medida"><strong>&lt; 1 %</strong>de diferencia</div></div><figcaption>Contraste numérico · Sin medición en campo</figcaption></figure><figure><div class="grafico"><div class="corrientes"><div style="--ancho:55.17%">Capacidad declarada<b>400 A</b></div><div style="--ancho:66.21%">Transformadores al 120 %<b>480 A</b></div><div style="--ancho:100.00%">Mediana del conductor<b>725 A</b></div></div></div><figcaption>Límites y mediana · Estudio preliminar</figcaption></figure><figure><div class="grafico"><div class="medida"><strong>96,5 %</strong>de las horas estudiadas</div></div><figcaption>Escenario de cálculo · 480 A</figcaption></figure><figure><div class="grafico"><button type="button" class="pantalla" data-foto="assets/img/capacidad-dinamica-duracion.jpg" aria-label="Ampliar Curva de duración estimada del conductor"><img loading="lazy" fetchpriority="low" src="assets/img/capacidad-dinamica-duracion.jpg" alt="Curva de duración estimada del conductor"><span><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></button></div><figcaption>Estudio preliminar · Sin mediciones</figcaption></figure></div>
           <div class="guion"><div class="sector">DLR  /  132 kV</div><article class="escena" data-tipo="red" data-modelo>
-          <small>Punto de partida</small><h3>¿Cuánto admite la línea?</h3><p>Una línea de alta tensión tiene un límite declarado de 400 A. Estudié cuánto cambia la corriente admisible con el viento, la radiación solar y la temperatura.</p>
+          <small>Estudio preliminar</small><h3>¿Cuánto admite la línea?</h3><p>La línea de 132 kV tiene un límite declarado de 400 A. Estudié cómo varía la corriente admisible con el viento, la radiación solar y la temperatura.</p>
         </article><article class="escena" data-tipo="dato">
-          <small>El método</small><h3>Leer el clima</h3><p>Para estudiar la capacidad dinámica de la línea, o DLR, usé datos horarios de viento, temperatura y radiación solar de ERA5.</p>
+          <small>Datos meteorológicos</small><h3>El clima hora a hora</h3><p>Para estimar la capacidad dinámica de la línea (DLR), usé los datos horarios de viento, temperatura y radiación solar del reanálisis ERA5.</p>
         </article><article class="escena" data-tipo="ruta">
-          <small>La traza</small><h3>Tramo por tramo</h3><p>Dividí el recorrido en 69 tramos. En cada hora, el tramo que menos corriente admite puede limitar toda la línea.</p>
+          <small>Perfil de la línea</small><h3>Tramo por tramo</h3><p>Dividí el recorrido en 69 tramos. En cada hora, el tramo que menos corriente admite puede limitar toda la línea.</p>
         </article><article class="escena" data-tipo="balance">
-          <small>El modelo</small><h3>El balance térmico</h3><p>En Python calculé el calor que aportan la corriente y el sol, y el que el conductor pierde por convección y radiación.</p>
+          <small>Modelo en Python</small><h3>El balance térmico</h3><p>En Python calculé el calor que aportan la corriente y el sol, y el que el conductor pierde por convección y radiación.</p>
         </article><article class="escena" data-tipo="dato">
-          <small>La comprobación</small><h3>Poner el modelo a prueba</h3><p>Repetí un ejemplo numérico publicado y comparé los resultados. La diferencia fue menor al 1 %.</p>
+          <small>Caso de referencia</small><h3>Prueba del modelo</h3><p>Repetí un ejemplo numérico publicado y comparé los resultados. La diferencia fue menor al 1 %.</p>
         </article><article class="escena" data-tipo="limite">
-          <small>El límite</small><h3>¿Qué limita primero?</h3><p>El conductor tiene una mediana térmica de 725 A. En el escenario de sobrecarga al 120 %, los transformadores de corriente fijan el primer límite en 480 A.</p>
+          <small>Equipos en serie</small><h3>¿Qué limita primero?</h3><p>La capacidad térmica mediana del conductor es de 725 A. Si los transformadores de corriente operan al 120 % de su valor nominal, fijan el límite en 480 A.</p>
         </article><article class="escena" data-tipo="dato">
-          <small>La condición</small><h3>Sostener 480 A</h3><p>El conductor admitiría 480 A o más durante el 96,5 % de las horas analizadas. La sobrecarga de los transformadores todavía requiere verificación.</p>
+          <small>Disponibilidad térmica</small><h3>Horas con margen</h3><p>El conductor admitiría 480 A o más durante el 96,5 % de las horas analizadas. La sobrecarga de los transformadores todavía requiere verificación.</p>
         </article><article class="escena" data-tipo="dato">
-          <small>El resultado</small><h3>Margen estimado</h3><p>La mejora media estimada fue del 19,6 %. Queda por medir en campo y confirmar el conductor, los equipos y las protecciones.</p>
+          <small>Comparación con 400 A</small><h3>Ganancia estimada</h3><p>Frente a los 400 A declarados, la mejora media estimada fue del 19,6 %. Falta medir en campo y verificar el conductor, los equipos y las protecciones.</p>
         </article></div>
         </div>
         <footer class="pasos">
           <button aria-label="Escena anterior"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
           <output aria-live="polite">01 / 08</output>
           <button aria-label="Escena siguiente"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-          <div class="pasos-rail"><button aria-label="Escena 1. ¿Cuánto admite la línea?"></button><button aria-label="Escena 2. Leer el clima"></button><button aria-label="Escena 3. Tramo por tramo"></button><button aria-label="Escena 4. El balance térmico"></button><button aria-label="Escena 5. Poner el modelo a prueba"></button><button aria-label="Escena 6. ¿Qué limita primero?"></button><button aria-label="Escena 7. Sostener 480 A"></button><button aria-label="Escena 8. Margen estimado"></button></div>
+          <div class="pasos-rail"><button aria-label="Escena 1. ¿Cuánto admite la línea?"></button><button aria-label="Escena 2. El clima hora a hora"></button><button aria-label="Escena 3. Tramo por tramo"></button><button aria-label="Escena 4. El balance térmico"></button><button aria-label="Escena 5. Prueba del modelo"></button><button aria-label="Escena 6. ¿Qué limita primero?"></button><button aria-label="Escena 7. Horas con margen"></button><button aria-label="Escena 8. Ganancia estimada"></button></div>
           <a class="siguiente-cap" href="#nexxo">Siguiente proyecto <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
         </footer>
       </div>
@@ -107,28 +107,28 @@
         <div class="nucleo">
           <div class="escenario"><figure><div class="grafico"><div class="nexxo"><img src="assets/portfolio/nexxo.svg" width="100" height="100" alt="">Nexxo</div></div><figcaption>Nexxo · Símbolo sobre fondo oscuro</figcaption></figure><figure><div class="grafico"><button type="button" class="pantalla" data-foto="assets/img/nexxo-acceso.jpg" aria-label="Ampliar Acceso · Datos de ejemplo"><img loading="lazy" fetchpriority="low" src="assets/img/nexxo-acceso.jpg" alt="Acceso · Datos de ejemplo"><span><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></button></div><figcaption>Acceso · Datos de ejemplo</figcaption></figure><figure><div class="grafico"><button type="button" class="pantalla" data-foto="assets/img/nexxo-ventas.jpg" aria-label="Ampliar Ventas · Datos de ejemplo"><img loading="lazy" fetchpriority="low" src="assets/img/nexxo-ventas.jpg" alt="Ventas · Datos de ejemplo"><span><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></button></div><figcaption>Ventas · Datos de ejemplo</figcaption></figure><figure><div class="grafico"><button type="button" class="pantalla" data-foto="assets/img/nexxo-productos.jpg" aria-label="Ampliar Catálogo · Datos de ejemplo"><img loading="lazy" fetchpriority="low" src="assets/img/nexxo-productos.jpg" alt="Catálogo · Datos de ejemplo"><span><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></button></div><figcaption>Catálogo · Datos de ejemplo</figcaption></figure><figure><div class="grafico"><ol class="flujo"><li><small>01</small>Listas</li><li><small>02</small>Importador</li><li><small>03</small>Catálogo</li></ol></div><figcaption>Esquema del proceso</figcaption></figure><figure><div class="grafico"><ol class="flujo"><li><small>01</small>Artículo</li><li><small>02</small>Seña</li><li><small>03</small>Estado</li></ol></div><figcaption>Datos que acompañan al encargo</figcaption></figure><figure><div class="grafico"><button type="button" class="pantalla" data-foto="assets/img/nexxo-tablero.jpg" aria-label="Ampliar Tablero · Datos de ejemplo"><img loading="lazy" fetchpriority="low" src="assets/img/nexxo-tablero.jpg" alt="Tablero · Datos de ejemplo"><span><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></button></div><figcaption>Tablero · Datos de ejemplo</figcaption></figure><figure><div class="grafico"><ol class="flujo"><li><small>01</small>React + Tauri</li><li><small>02</small>FastAPI</li><li><small>03</small>PostgreSQL</li></ol></div><figcaption>Aplicación · Servidor · Base de datos</figcaption></figure></div>
           <div class="guion"><div class="sector">SOFTWARE · NEXXO</div><article class="escena" data-tipo="marca">
-          <small>El punto de partida</small><h3>Nexxo</h3><p>Antes de escribir código, observé cómo atendían en un local de motos y repuestos. Diseñé un sistema que reúne ventas, stock, caja y encargos en un mismo puesto.</p>
+          <small>Gestión comercial</small><h3>Nexxo</h3><p>Antes de escribir código, observé cómo atendían en un local de motos y repuestos. Diseñé un sistema que reúne ventas, stock, caja y encargos en un mismo puesto.</p>
         </article><article class="escena" data-tipo="foto">
-          <small>La entrada</small><h3>Cada persona, su acceso</h3><p>Para cambiar de vendedor en el mismo puesto, cada persona elige su usuario y entra con su PIN. Los permisos dependen de su función.</p>
+          <small>Puestos compartidos</small><h3>Acceso por vendedor</h3><p>Para cambiar de vendedor en el mismo puesto, cada persona elige su usuario y entra con su PIN. Los permisos dependen de su función.</p>
         </article><article class="escena" data-tipo="foto">
-          <small>La venta</small><h3>Todo a mano</h3><p>En el mostrador se puede buscar por nombre, escribir el código o usar el lector. El comprobante y las cuotas quedan a la vista.</p>
+          <small>Mostrador</small><h3>Venta con lector</h3><p>El vendedor busca el artículo por nombre, escribe el código o lo escanea. El comprobante, el total y las cuotas quedan a la vista.</p>
         </article><article class="escena" data-tipo="foto">
-          <small>El inventario</small><h3>Un producto, dos lugares</h3><p>La ficha muestra los precios y separa el stock del local y del depósito. Los filtros ayudan a encontrar cada variante.</p>
+          <small>Inventario</small><h3>Stock por ubicación</h3><p>Cada ficha muestra el precio y las unidades disponibles en el local y en el depósito. Los filtros distinguen marcas, talles y variantes.</p>
         </article><article class="escena" data-tipo="flujo">
-          <small>Proveedores</small><h3>Actualizar precios</h3><p>Las listas de los proveedores llegan en distintos formatos. El importador permite actualizar el catálogo sin cargar cada artículo a mano.</p>
+          <small>Importación de listas</small><h3>Precios por proveedor</h3><p>Las listas de los proveedores llegan en distintos formatos. El importador permite actualizar el catálogo sin cargar cada artículo a mano.</p>
         </article><article class="escena" data-tipo="flujo">
-          <small>Los encargos</small><h3>Seguir un pedido</h3><p>Cada encargo reúne el artículo, la seña y el estado del pedido. El equipo puede retomar la operación cuando vuelve el cliente.</p>
+          <small>Seguimiento de pedidos</small><h3>Encargos y señas</h3><p>Cada encargo reúne el artículo, la seña y el estado del pedido. El equipo puede retomar la operación cuando vuelve el cliente.</p>
         </article><article class="escena" data-tipo="foto">
-          <small>La gestión</small><h3>Ver el día</h3><p>El tablero reúne la actividad del comercio. Al cierre, el detalle de caja permite distinguir los distintos medios de pago.</p>
+          <small>Medios de pago</small><h3>Cierre de caja</h3><p>El tablero resume las ventas del día. Al cerrar la caja, el personal puede revisar cuánto cobró con cada medio de pago.</p>
         </article><article class="escena" data-tipo="flujo">
-          <small>Puesta en marcha</small><h3>El cambio, por etapas</h3><p>Desarrollé la aplicación de escritorio y el servidor. La transición se hizo en paralelo con el sistema anterior para mantener la atención al público.</p>
+          <small>Puesta en marcha</small><h3>Migración gradual</h3><p>Conecté los puestos de venta a una base de datos en la red del local. Nexxo funciona en paralelo con el sistema anterior mientras se completa la migración.</p>
         </article></div>
         </div>
         <footer class="pasos">
           <button aria-label="Escena anterior"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
           <output aria-live="polite">01 / 08</output>
           <button aria-label="Escena siguiente"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-          <div class="pasos-rail"><button aria-label="Escena 1. Nexxo"></button><button aria-label="Escena 2. Cada persona, su acceso"></button><button aria-label="Escena 3. Todo a mano"></button><button aria-label="Escena 4. Un producto, dos lugares"></button><button aria-label="Escena 5. Actualizar precios"></button><button aria-label="Escena 6. Seguir un pedido"></button><button aria-label="Escena 7. Ver el día"></button><button aria-label="Escena 8. El cambio, por etapas"></button></div>
+          <div class="pasos-rail"><button aria-label="Escena 1. Nexxo"></button><button aria-label="Escena 2. Acceso por vendedor"></button><button aria-label="Escena 3. Venta con lector"></button><button aria-label="Escena 4. Stock por ubicación"></button><button aria-label="Escena 5. Precios por proveedor"></button><button aria-label="Escena 6. Encargos y señas"></button><button aria-label="Escena 7. Cierre de caja"></button><button aria-label="Escena 8. Migración gradual"></button></div>
           <a class="siguiente-cap" href="#intercambiador">Siguiente proyecto <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
         </footer>
       </div>
@@ -145,26 +145,26 @@
           <input type="range" aria-label="Pasar de plano a exterior y corte" min="0" max="100" value="0">
         </div><figure><div class="grafico"></div><figcaption>TEMA BEM · Modelo ilustrativo</figcaption></figure><figure><div class="grafico"></div><figcaption>Corte esquemático · Sin escala</figcaption></figure><figure><div class="grafico"><div class="medida"><strong>08</strong>simuladores independientes</div></div><figcaption>Python · ht · NumPy · SciPy</figcaption></figure><figure><div class="grafico"><button type="button" class="pantalla" data-foto="assets/img/intercambiador-metodos.jpg" aria-label="Ampliar Métodos de cálculo"><img loading="lazy" fetchpriority="low" src="assets/img/intercambiador-metodos.jpg" alt="Métodos de cálculo"><span><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></button></div><figcaption>Métodos de cálculo</figcaption></figure><figure><div class="grafico"><div class="medida"><strong>3.600</strong>configuraciones evaluadas</div></div><figcaption>Optimización geométrica</figcaption></figure><figure><div class="grafico"><button type="button" class="pantalla" data-foto="assets/img/intercambiador-monte-carlo.jpg" aria-label="Ampliar Análisis de incertidumbre"><img loading="lazy" fetchpriority="low" src="assets/img/intercambiador-monte-carlo.jpg" alt="Análisis de incertidumbre"><span><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></button></div><figcaption>Análisis de incertidumbre</figcaption></figure><figure><div class="grafico"><div class="medida"><strong>56,3 kW</strong>de intercambio térmico</div></div><figcaption>Proyecto académico · Resultado calculado</figcaption></figure></div>
           <div class="guion"><div class="sector">TÉRMICA · PYTHON</div><article class="escena" data-tipo="equipo" data-modelo>
-          <small>El equipo</small><h3>Intercambiador de calor</h3><p>Un equipo enfría metanol con agua. Convertí su memoria de cálculo en simuladores para estudiar qué ocurre al cambiar el caudal y la geometría.</p>
+          <small>Metanol y agua</small><h3>Intercambiador de calor</h3><p>Un equipo enfría metanol con agua. Convertí su memoria de cálculo en simuladores para estudiar qué ocurre al cambiar el caudal y la geometría.</p>
         </article><article class="escena" data-tipo="corte" data-modelo>
-          <small>La geometría</small><h3>Dentro del casco</h3><p>El equipo tiene 48 tubos y cuatro pasos. Reproduje la memoria en Python y comparé los resultados con la planilla original.</p>
+          <small>Diseño TEMA BEM</small><h3>Dentro del casco</h3><p>El equipo tiene 48 tubos y cuatro pasos. Reproduje la memoria en Python y comparé los resultados con la planilla original.</p>
         </article><article class="escena" data-tipo="dato">
-          <small>La herramienta</small><h3>Ocho simuladores</h3><p>Separé las preguntas de diseño, operación, costo e incertidumbre. Cada simulador explora un aspecto distinto del mismo equipo.</p>
+          <small>Modelo en Python</small><h3>Ocho simuladores</h3><p>Separé el cálculo en ocho herramientas para comparar diseños, probar condiciones de operación y estimar el costo y la incertidumbre.</p>
         </article><article class="escena" data-tipo="lista">
-          <small>La comparación</small><h3>Cuatro métodos</h3><p>Para la misma carcasa, el coeficiente global cambia según el método elegido. Comparé las cuatro respuestas con el valor de la memoria.</p>
+          <small>Transferencia térmica</small><h3>Métodos de cálculo</h3><p>Para la misma carcasa, el coeficiente global cambia según el método. Comparé Kern, Bell-Delaware, ESDU 73031 y Zukauskas con el valor de la memoria.</p>
         </article><article class="escena" data-tipo="dato">
-          <small>La búsqueda</small><h3>Miles de variantes</h3><p>Uno de los simuladores recorre distintas geometrías y las ordena por puntaje para comparar los diseños candidatos.</p>
+          <small>Optimización</small><h3>Geometrías posibles</h3><p>El simulador compara distintas configuraciones de tubos y las ordena por puntaje. Así puedo evaluar las alternativas frente al diseño de referencia.</p>
         </article><article class="escena" data-tipo="flujo">
-          <small>La incertidumbre</small><h3>Mover más de una variable</h3><p>Con Monte Carlo estudié cómo cambia la respuesta cuando varían juntas las propiedades de los fluidos y la geometría.</p>
+          <small>Monte Carlo</small><h3>Incertidumbre</h3><p>Usé el método de Monte Carlo para ver cómo varían el calor intercambiado y las pérdidas de presión al cambiar la geometría y las propiedades de los fluidos.</p>
         </article><article class="escena" data-tipo="dato">
-          <small>El resultado</small><h3>Calor intercambiado</h3><p>El cálculo dio 56,3 kW. Las caídas de presión quedaron dentro del límite de diseño. Falta contrastar el modelo con un equipo real.</p>
+          <small>Resultado calculado</small><h3>Calor intercambiado</h3><p>El cálculo dio 56,3 kW. Las caídas de presión quedaron dentro del límite de diseño. Falta contrastar el modelo con un equipo real.</p>
         </article></div>
         </div>
         <footer class="pasos">
           <button aria-label="Escena anterior"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
           <output aria-live="polite">01 / 07</output>
           <button aria-label="Escena siguiente"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-          <div class="pasos-rail"><button aria-label="Escena 1. Intercambiador de calor"></button><button aria-label="Escena 2. Dentro del casco"></button><button aria-label="Escena 3. Ocho simuladores"></button><button aria-label="Escena 4. Cuatro métodos"></button><button aria-label="Escena 5. Miles de variantes"></button><button aria-label="Escena 6. Mover más de una variable"></button><button aria-label="Escena 7. Calor intercambiado"></button></div>
+          <div class="pasos-rail"><button aria-label="Escena 1. Intercambiador de calor"></button><button aria-label="Escena 2. Dentro del casco"></button><button aria-label="Escena 3. Ocho simuladores"></button><button aria-label="Escena 4. Métodos de cálculo"></button><button aria-label="Escena 5. Geometrías posibles"></button><button aria-label="Escena 6. Incertidumbre"></button><button aria-label="Escena 7. Calor intercambiado"></button></div>
           <a class="siguiente-cap" href="#facultad">Siguiente proyecto <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
         </footer>
       </div>
@@ -211,24 +211,24 @@
         <label>Flete<input type="number" min="0" max="999999999" value="40000" step="1000"></label>
         <div>Total <output aria-live="polite">$ 2.660.000</output></div></div></div><figcaption>Gastos iniciales · Vista explicativa</figcaption></figure><figure><div class="grafico"><button type="button" class="pantalla" data-foto="assets/img/atuel-motos-financiacion.jpg" aria-label="Ampliar Financiación · Captura de referencia"><img loading="lazy" fetchpriority="low" src="assets/img/atuel-motos-financiacion.jpg" alt="Financiación · Captura de referencia"><span><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></button></div><figcaption>Financiación · Captura de referencia</figcaption></figure><figure><div class="grafico"><ol class="flujo"><li><small>01</small>Planilla</li><li><small>02</small>Vista previa</li><li><small>03</small>Publicación</li></ol></div><figcaption>Actualización del catálogo</figcaption></figure><figure><div class="grafico"><a class="sitio-atuel" href="https://atuelmotos.com.ar/" target="_blank" rel="noopener">Visitar Atuel Motos <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><figcaption>atuelmotos.com.ar</figcaption></figure></div>
           <div class="guion"><div class="sector">WEB · ATUEL MOTOS</div><article class="escena" data-tipo="moto">
-          <small>El comercio</small><h3>Atuel Motos</h3><p>Con Nexxo trabajé del lado del mostrador. Para la web partí de otra pregunta. ¿Qué necesita saber quien está por elegir una moto?</p>
+          <small>Catálogo web</small><h3>Atuel Motos</h3><p>Quien elige una moto necesita saber cuánto cuesta ponerla en la calle. Diseñé el sitio de Atuel Motos para consultar precios, gastos y cuotas antes de ir al local.</p>
         </article><article class="escena" data-tipo="foto">
-          <small>El catálogo</small><h3>Elegir una moto</h3><p>Reuní las motos nuevas y usadas en un catálogo. Cada ficha combina fotos del salón, cilindrada, descripción y precio.</p>
+          <small>Motos nuevas y usadas</small><h3>Elegir una moto</h3><p>Reuní las motos nuevas y usadas en un catálogo. Cada ficha combina fotos del salón, cilindrada, descripción y precio.</p>
         </article><article class="escena" data-tipo="costo">
-          <small>El desglose</small><h3>¿Qué incluye el precio?</h3><p>Separé el precio de la moto de los gastos iniciales. Así se puede ver qué corresponde a la unidad, qué se paga por registrarla y qué cuesta el traslado.</p>
+          <small>Patentamiento y flete</small><h3>Gastos iniciales</h3><p>Separé el precio de la moto de los gastos de patentamiento y flete para que el cliente pueda estimar el desembolso inicial.</p>
         </article><article class="escena" data-tipo="foto">
-          <small>Financiación</small><h3>Explorar las cuotas</h3><p>El sitio permite simular la financiación de la moto elegida. La captura muestra una versión del sitio. El comercio confirma las condiciones vigentes.</p>
+          <small>Financiación</small><h3>Simular cuotas</h3><p>El cliente puede comparar planes de 3 a 24 cuotas fijas para la moto elegida. La simulación es orientativa y el local confirma las condiciones vigentes.</p>
         </article><article class="escena" data-tipo="flujo">
-          <small>La gestión</small><h3>Precios al día</h3><p>Para actualizar el equipamiento, el local puede revisar los cambios de la planilla antes de aplicarlos. También puede editar cada artículo desde un panel.</p>
+          <small>Cascos e indumentaria</small><h3>Actualizar precios</h3><p>El comercio puede revisar los precios de cascos e indumentaria antes de importar los cambios desde una planilla. También puede editar cada artículo en el panel.</p>
         </article><article class="escena" data-tipo="cierre">
-          <small>La publicación</small><h3>Del local a la web</h3><p>Desarrollé el sitio con Astro y TypeScript, guardé los productos en Supabase y lo publiqué en Cloudflare. Optimicé las fotos para que el catálogo cargue rápido.</p>
+          <small>Publicación</small><h3>Del local a la web</h3><p>Desarrollé el sitio con Astro y TypeScript, guardé los productos en Supabase y lo publiqué en Cloudflare. Optimicé las fotos para que el catálogo cargue rápido.</p>
         </article></div>
         </div>
         <footer class="pasos">
           <button aria-label="Escena anterior"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
           <output aria-live="polite">01 / 06</output>
           <button aria-label="Escena siguiente"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-          <div class="pasos-rail"><button aria-label="Escena 1. Atuel Motos"></button><button aria-label="Escena 2. Elegir una moto"></button><button aria-label="Escena 3. ¿Qué incluye el precio?"></button><button aria-label="Escena 4. Explorar las cuotas"></button><button aria-label="Escena 5. Precios al día"></button><button aria-label="Escena 6. Del local a la web"></button></div>
+          <div class="pasos-rail"><button aria-label="Escena 1. Atuel Motos"></button><button aria-label="Escena 2. Elegir una moto"></button><button aria-label="Escena 3. Gastos iniciales"></button><button aria-label="Escena 4. Simular cuotas"></button><button aria-label="Escena 5. Actualizar precios"></button><button aria-label="Escena 6. Del local a la web"></button></div>
           <a class="siguiente-cap" href="#galeria">Ver galería <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
         </footer>
       </div>
@@ -242,15 +242,15 @@
     <a href="catalogo/index.html">Catálogo completo <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
     <div class="carrusel"><article style="--t:#fbbf24"><button type="button" aria-label="Ver Triángulo de Oswald"><img loading="lazy" alt="" src="assets/img/oswald.jpg"></button>
          <div><small>01 / 05 · Ingeniería mecánica y térmica</small><h3>Triángulo de Oswald</h3>
-         <p>Herramienta web para analizar una combustión con el diagrama de Oswald.</p><a href="proyectos/oswald.html">Ver ficha <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article><article style="--t:#fb7185"><button type="button" aria-label="Ver Cuackdernos"><img loading="lazy" alt="" src="assets/img/cuackdernos-inicio.jpg"></button>
+         <p>A partir del combustible y de las mediciones de O₂ y CO₂, la herramienta ubica una muestra de gases en el triángulo de Oswald.</p><a href="proyectos/oswald.html">Ver ficha <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article><article style="--t:#fb7185"><button type="button" aria-label="Ver Cuackdernos"><img loading="lazy" alt="" src="assets/img/cuackdernos-inicio.jpg"></button>
          <div><small>02 / 05 · Sitios web</small><h3>Cuackdernos</h3>
          <p>Configurador web para diseñar un cuaderno de discos personalizado, ver cómo queda y encargarlo por WhatsApp.</p><a href="proyectos/cuackdernos.html">Ver ficha <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article><article style="--t:#f87192"><button type="button" aria-label="Ver MiBilletera"><img loading="lazy" alt="" src="assets/img/mibilletera-resumen.jpg"></button>
          <div><small>03 / 05 · Software y automatización</small><h3>MiBilletera</h3>
-         <p>Aplicación web de finanzas personales, con movimientos, tarjetas en cuotas, gastos fijos y ahorro.</p><a href="proyectos/mibilletera.html">Ver ficha <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article><article style="--t:#4ade9b"><button type="button" aria-label="Ver Simulador de neutro flotante"><img loading="lazy" alt="" src="assets/img/neutro-flotante.jpg"></button>
+         <p>Aplicación web para registrar gastos y saber qué cuotas y pagos fijos vencen cada mes.</p><a href="proyectos/mibilletera.html">Ver ficha <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article><article style="--t:#4ade9b"><button type="button" aria-label="Ver Simulador de neutro flotante"><img loading="lazy" alt="" src="assets/img/neutro-flotante.jpg"></button>
          <div><small>04 / 05 · Sistemas eléctricos</small><h3>Simulador de neutro flotante</h3>
-         <p>Muestra qué tensiones aparecen cuando se corta el neutro con cargas desequilibradas.</p><a href="proyectos/neutro-flotante.html">Ver ficha <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article><article style="--t:#4ade9b"><button type="button" aria-label="Ver Simuladores de circuitos eléctricos"><img loading="lazy" alt="" src="assets/img/simuladores.jpg"></button>
+         <p>Simulé cómo se redistribuyen las tensiones de una red trifásica al desconectar el neutro con cargas desiguales.</p><a href="proyectos/neutro-flotante.html">Ver ficha <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article><article style="--t:#4ade9b"><button type="button" aria-label="Ver Simuladores de circuitos eléctricos"><img loading="lazy" alt="" src="assets/img/simuladores.jpg"></button>
          <div><small>05 / 05 · Sistemas eléctricos</small><h3>Simuladores de circuitos eléctricos</h3>
-         <p>Simuladores y material de estudio que se usan desde el navegador.</p><a href="proyectos/simuladores-electricos.html">Ver ficha <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article><div class="carrusel-nav"><button aria-label="Proyecto anterior"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+         <p>Desarrollé simuladores de caída de tensión por tramos, factor de potencia y transformación estrella-triángulo.</p><a href="proyectos/simuladores-electricos.html">Ver ficha <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article><div class="carrusel-nav"><button aria-label="Proyecto anterior"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
     <button aria-label="Proyecto siguiente"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div></section>
 
 <section class="bloque" id="sobre-mi">
@@ -260,22 +260,22 @@
       <h2>Hola, soy Nico.</h2>
     </div>
     <div class="aparece">
-      <p class="sobre-grande">Me recibí de técnico electricista en 2020. Terminé de cursar Ingeniería Electromecánica en la UTN San Rafael y me quedan tres materias para recibirme.</p>
-      <p>Desarrollo simuladores, herramientas de cálculo y software a medida. Antes de programar, me siento con quien va a usar la herramienta para entender cómo trabaja.</p>
+      <p class="sobre-grande">Soy técnico electricista desde 2020. Terminé de cursar Ingeniería Electromecánica en la UTN San Rafael y me quedan tres materias para recibirme.</p>
+      <p>Desarrollo simuladores y software a medida. Para diseñar Nexxo, por ejemplo, empecé por entender cómo se registra una venta, dónde se guarda cada artículo y qué necesita revisar el comercio al cerrar la caja.</p>
     </div>
   </div>
 </section>
 
 <section class="bloque" id="trayectoria">
   <p class="etiqueta">Trayectoria</p>
-  <h2>El recorrido</h2>
+  <h2>Formación y experiencia</h2>
   <div class="recorrido">
     <ol class="camino">
-      <li class="aparece"><time>2017</time><div><h3>Tec.Nito</h3><p>Empiezo a trabajar por mi cuenta en reparación de equipos, redes y armado de workstations. Lo sigo haciendo.</p></div></li>
+      <li class="aparece"><time>2017</time><div><h3>Tec.Nito</h3><p>Desde 2017 reparo equipos, instalo redes y armo estaciones de trabajo por cuenta propia.</p></div></li>
       <li class="aparece"><time>2020</time><div><h3>Técnico electricista</h3><p>Escuela 4-124 Reynaldo Merín.</p></div></li>
       <li class="aparece"><time>2021</time><div><h3>Ingeniería y docencia</h3><p>Entro a Ingeniería Electromecánica en la UTN San Rafael y empiezo a dar Circuitos Eléctricos 1 y 2 en la escuela donde me recibí.</p></div></li>
-      <li class="aparece"><time>2022</time><div><h3>Tecnicatura Universitaria en Programación</h3><p>Cursada completa entre 2022 y 2024.</p></div></li>
-      <li class="aparece"><time>2026</time><div><h3>Software y sitios a medida</h3><p>Desarrollo un sistema de gestión para un comercio, que ya funciona en paralelo con el anterior, y sitios web para dos emprendimientos de San Rafael. Termino de cursar Ingeniería Electromecánica en la UTN.</p></div></li>
+      <li class="aparece"><time>2022</time><div><h3>Tecnicatura Universitaria en Programación</h3><p>Completé el cursado entre 2022 y 2024.</p></div></li>
+      <li class="aparece"><time>2026</time><div><h3>Software y sitios a medida</h3><p>Desarrollo Nexxo para la gestión de un comercio y los sitios de Atuel Motos y Cuackdernos en San Rafael. Termino de cursar Ingeniería Electromecánica en la UTN.</p></div></li>
     </ol>
     <div class="herramientas aparece">
       <div class="tarjeta"><h3>Ingeniería</h3><ul class="chips"><li>Mathcad</li><li>AutoCAD</li><li>Autodesk Inventor</li><li>Excel</li></ul></div>
@@ -287,14 +287,18 @@
 
 <section class="bloque contacto" id="contacto">
   <div class="tarjeta llamado aparece">
-    <p class="etiqueta">Contacto</p>
-    <h2>Hablemos</h2>
-    <p>Si querés saber más de algún proyecto o tenés una propuesta, escribime.</p>
-    <div class="botones">
-      <a class="boton lleno correo" href="mailto:nico.sgandurra@gmail.com">nico.sgandurra@gmail.com</a>
-      <button class="boton" type="button" data-copiar="nico.sgandurra@gmail.com" hidden>Copiar</button>
+    <div>
+      <p class="etiqueta">Contacto</p>
+      <h2>Hablemos</h2>
+      <p>Si querés ver una demostración o tenés una propuesta de ingeniería o software, escribime.</p>
     </div>
-    <div class="redes"><a href="https://www.linkedin.com/in/nicosgandurra">LinkedIn</a><a href="https://github.com/NicoSgandurra">GitHub</a></div>
+    <div>
+      <div class="botones">
+        <a class="boton lleno correo" href="mailto:nico.sgandurra@gmail.com">nico.sgandurra@gmail.com</a>
+        <button class="boton" type="button" data-copiar="nico.sgandurra@gmail.com" hidden>Copiar</button>
+      </div>
+      <div class="redes"><a href="https://www.linkedin.com/in/nicosgandurra">LinkedIn</a><a href="https://github.com/NicoSgandurra">GitHub</a></div>
+    </div>
   </div>
 </section>
 </main>

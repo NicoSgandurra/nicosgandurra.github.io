@@ -6,6 +6,7 @@ La portada se compone desde recorrido.py y capitulos.json.
 import html
 import recorrido
 import math
+import re
 from urllib.parse import quote
 from pathlib import Path
 
@@ -160,7 +161,7 @@ def pagina(titulo, descripcion, cuerpo, base, fichas, inicio="", proyectos="proy
 {robots}
 <link rel="icon" href="{base}assets/favicon.svg">
 <link rel="stylesheet" href="{base}assets/portfolio/portfolio.css">
-{'<link rel="stylesheet" href="assets/portfolio/recorrido.css">' if clase == "inicio" else ""}
+<link rel="stylesheet" href="{base}assets/portfolio/{'recorrido' if clase == 'inicio' else 'fichas'}.css">
 {js}
 </head>
 <body class="{clase}">
@@ -184,7 +185,7 @@ def pagina(titulo, descripcion, cuerpo, base, fichas, inicio="", proyectos="proy
 
 
 def tono(d):
-    return d.get("tono") or TONOS.get(d["area"], "#b49cff")
+    return next((c["color"] for c in recorrido.BOOK if c["slug"] == d["slug"]), None) or d.get("tono") or TONOS.get(d["area"], "#b49cff")
 
 
 def ordenar(fichas):
@@ -234,22 +235,22 @@ def portada(fichas, base, vista_previa):
       <h2>Hola, soy Nico.</h2>
     </div>
     <div class="aparece">
-      <p class="sobre-grande">Me recibí de técnico electricista en 2020. Terminé de cursar Ingeniería Electromecánica en la UTN San Rafael y me quedan tres materias para recibirme.</p>
-      <p>Desarrollo simuladores, herramientas de cálculo y software a medida. Antes de programar, me siento con quien va a usar la herramienta para entender cómo trabaja.</p>
+      <p class="sobre-grande">Soy técnico electricista desde 2020. Terminé de cursar Ingeniería Electromecánica en la UTN San Rafael y me quedan tres materias para recibirme.</p>
+      <p>Desarrollo simuladores y software a medida. Para diseñar Nexxo, por ejemplo, empecé por entender cómo se registra una venta, dónde se guarda cada artículo y qué necesita revisar el comercio al cerrar la caja.</p>
     </div>
   </div>
 </section>
 
 <section class="bloque" id="trayectoria">
   <p class="etiqueta">Trayectoria</p>
-  <h2>El recorrido</h2>
+  <h2>Formación y experiencia</h2>
   <div class="recorrido">
     <ol class="camino">
-      <li class="aparece"><time>2017</time><div><h3>Tec.Nito</h3><p>Empiezo a trabajar por mi cuenta en reparación de equipos, redes y armado de workstations. Lo sigo haciendo.</p></div></li>
+      <li class="aparece"><time>2017</time><div><h3>Tec.Nito</h3><p>Desde 2017 reparo equipos, instalo redes y armo estaciones de trabajo por cuenta propia.</p></div></li>
       <li class="aparece"><time>2020</time><div><h3>Técnico electricista</h3><p>Escuela 4-124 Reynaldo Merín.</p></div></li>
       <li class="aparece"><time>2021</time><div><h3>Ingeniería y docencia</h3><p>Entro a Ingeniería Electromecánica en la UTN San Rafael y empiezo a dar Circuitos Eléctricos 1 y 2 en la escuela donde me recibí.</p></div></li>
-      <li class="aparece"><time>2022</time><div><h3>Tecnicatura Universitaria en Programación</h3><p>Cursada completa entre 2022 y 2024.</p></div></li>
-      <li class="aparece"><time>2026</time><div><h3>Software y sitios a medida</h3><p>Desarrollo un sistema de gestión para un comercio, que ya funciona en paralelo con el anterior, y sitios web para dos emprendimientos de San Rafael. Termino de cursar Ingeniería Electromecánica en la UTN.</p></div></li>
+      <li class="aparece"><time>2022</time><div><h3>Tecnicatura Universitaria en Programación</h3><p>Completé el cursado entre 2022 y 2024.</p></div></li>
+      <li class="aparece"><time>2026</time><div><h3>Software y sitios a medida</h3><p>Desarrollo Nexxo para la gestión de un comercio y los sitios de Atuel Motos y Cuackdernos en San Rafael. Termino de cursar Ingeniería Electromecánica en la UTN.</p></div></li>
     </ol>
     <div class="herramientas aparece">
       <div class="tarjeta"><h3>Ingeniería</h3>{chips(["Mathcad", "AutoCAD", "Autodesk Inventor", "Excel"])}</div>
@@ -261,14 +262,18 @@ def portada(fichas, base, vista_previa):
 
 <section class="bloque contacto" id="contacto">
   <div class="tarjeta llamado aparece">
-    <p class="etiqueta">Contacto</p>
-    <h2>Hablemos</h2>
-    <p>Si querés saber más de algún proyecto o tenés una propuesta, escribime.</p>
-    <div class="botones">
-      <a class="boton lleno correo" href="mailto:{CORREO}">{CORREO}</a>
-      <button class="boton" type="button" data-copiar="{CORREO}" hidden>Copiar</button>
+    <div>
+      <p class="etiqueta">Contacto</p>
+      <h2>Hablemos</h2>
+      <p>Si querés ver una demostración o tenés una propuesta de ingeniería o software, escribime.</p>
     </div>
-    <div class="redes"><a href="{LINKEDIN}">LinkedIn</a><a href="{GITHUB}">GitHub</a></div>
+    <div>
+      <div class="botones">
+        <a class="boton lleno correo" href="mailto:{CORREO}">{CORREO}</a>
+        <button class="boton" type="button" data-copiar="{CORREO}" hidden>Copiar</button>
+      </div>
+      <div class="redes"><a href="{LINKEDIN}">LinkedIn</a><a href="{GITHUB}">GitHub</a></div>
+    </div>
   </div>
 </section>
 </main>
@@ -303,9 +308,73 @@ def navegacion(d, fichas):
 </nav>"""
 
 
-def lamina(base, img, alt, figura=False):
+def lamina(src, alt, figura=False, carga="lazy"):
     clase = " figura" if figura else ""
-    return f'<div class="lamina{clase}"><img src="{base}assets/img/{E(img)}" alt="{E(alt)}" loading="lazy"></div>'
+    return (f'<a class="lamina{clase}" data-ampliar href="{E(src)}" aria-label="Ampliar imagen. {E(alt)}">'
+            f'<img src="{E(src)}" alt="{E(alt)}" loading="{carga}">'
+            f'<span class="zoom">{recorrido.ico("zoom")}</span></a>')
+
+
+def ilustracion(d, base):
+    if d.get("casos"):
+        indice = "".join(f'<a href="#{E(c["id"])}"><small>{i:02}</small><span>{E(c["nombre"])}'
+                         f'<em>{E(c["area"])}</em></span>{recorrido.ico("down")}</a>'
+                         for i, c in enumerate(d["casos"], 1))
+        return f'<nav class="indice-casos" aria-label="Trabajos de la facultad">{indice}</nav>'
+    if d.get("imagen"):
+        src, pie = base + "assets/img/" + d["imagen"], d["pie"]
+    elif d["slug"] == "intercambiador-de-calor":
+        src, pie = base + "assets/portfolio/corte.webp", "Corte ilustrativo del intercambiador de casco y tubos."
+    else:
+        return f'<div class="marco">{arte(d["slug"])}</div>'
+    return (f'<figure class="pres-portada">{lamina(src, pie, d.get("figura"), "eager")}'
+            f'<figcaption>{E(pie)}</figcaption></figure>')
+
+
+def cabecera(d, base, botones):
+    aviso = f'<p class="pendiente">Antes de publicar: {E(d["pendiente"])}</p>' if d["borrador"] else ""
+    lema = d.get("presentacion", {}).get("lema", d["resumen"])
+    destino = recorrido.CHAPTERS.get(d["slug"], "galeria")
+    return f"""<a class="volver" href="../index.html#{destino}">Volver al recorrido</a>
+<div class="pres-arranque">
+  <header class="pres-cabeza">
+    <p class="area"><i></i>{E(d['area'])}</p>
+    <h1>{E(d['titulo'])}</h1>
+    <p class="pres-lema">{E(lema)}</p>
+{aviso}
+    <div class="botones">{botones}</div>
+  </header>
+  {ilustracion(d, base)}
+</div>"""
+
+
+def datos(d):
+    items = [("Estado", d["estado"]), ("Autoría", d["autoria"]), ("Herramientas", ", ".join(d["tecnologias"]))]
+    return '<dl class="datos">' + "".join(f"<div><dt>{k}</dt><dd>{E(v)}</dd></div>" for k, v in items) + "</dl>"
+
+
+def tabla_resultados(d):
+    def medida(texto):
+        return re.sub(r"(?<=\d) (?=(?:A|V|%|Ω|kPa|kW|W/m²K)(?!\w))", "\u00a0", E(texto))
+
+    filas = "".join(f'<tr><th scope="row">{medida(k)}</th><td>{medida(v)}</td></tr>' for k, v in d["resultados"])
+    return f'<table class="pres-tabla">{filas}</table>'
+
+
+def resumen_tecnico(d, base):
+    def lista(campo):
+        return "<ul>" + "".join(f"<li>{E(x)}</li>" for x in d[campo]) + "</ul>"
+
+    if d.get("casos"):
+        return recorrido.ficha_casos(d["casos"], base)
+    resultados = ""
+    if d.get("resultados"):
+        resultados = f"<h2>Resultados</h2>{tabla_resultados(d)}"
+    limites = "<h2>Alcance y límites</h2>" + lista("limites") if d.get("limites") else ""
+    return f"""<div class="resumen-tecnico">
+  <section><h2>{E(d.get("pregunta", "Objetivo"))}</h2><p>{E(d['problema'])}</p>{resultados}</section>
+  <section><h2>{E(d.get("aporte", "Desarrollo"))}</h2>{lista("trabajo")}{limites}</section>
+</div>"""
 
 
 def presentacion(d, base, fichas, vista_previa):
@@ -318,48 +387,43 @@ def presentacion(d, base, fichas, vista_previa):
                             for i, (n, u) in enumerate(d["enlaces"]))
     else:
         principal = f'<a class="boton lleno" href="mailto:{CORREO}?subject={asunto}">{E(d.get("boton", "Pedir una demostración"))}</a>'
-    portada_visual = marco(d, base, carga="eager") if d.get("imagen") else f'<div class="marco">{arte(d["slug"])}</div>'
+    principal += f'<a class="boton" href="#que-hace">{E(p.get("accion", "Ver detalles"))}</a>'
     partes = []
     if p.get("cifras"):
         celdas = "".join(f'<div class="aparece"><dt>{E(e)}</dt><dd data-cifra>{E(v)}</dd></div>' for v, e in p["cifras"])
         partes.append(f'<dl class="pres-cifras">{celdas}</dl>')
     partes.append(f"""<section class="pres-bloque pres-dos">
-  <h2 class="aparece">Qué es</h2>
-  <div class="aparece"><p class="pres-grande">{E(p['intro'])}</p></div>
-</section>
-<section class="pres-bloque pres-dos">
-  <h2 class="aparece">El problema</h2>
-  <div class="aparece"><p>{E(d['problema'])}</p></div>
+  <h2 class="aparece">{E(d.get("pregunta", "Objetivo"))}</h2>
+  <div class="aparece"><p class="pres-grande">{E(d['problema'])}</p><p>{E(p['intro'])}</p></div>
 </section>""")
     tarjetas = "".join(f'<article class="tarjeta funcion aparece"><span class="funcion-num">{i:02d}</span>'
                        f'<h3>{E(a)}</h3><p>{E(b)}</p></article>'
                        for i, (a, b) in enumerate(p["funciones"], 1))
     partes.append(f"""<section class="pres-bloque" id="que-hace">
-  <h2 class="aparece">Qué hace</h2>
+  <h2 class="aparece">{E(p.get("seccion", d.get("aporte", "Desarrollo")))}</h2>
   <div class="pres-funciones">{tarjetas}</div>
 </section>""")
     if p.get("galeria"):
         figuras = "".join(
-            f'<figure class="pres-figura aparece">{lamina(base, img, tit, d.get("figura"))}'
+            f'<figure class="pres-figura aparece">{lamina(base + "assets/img/" + img, tit, d.get("figura"))}'
             f'<figcaption><h3>{E(tit)}</h3><p>{E(txt)}</p></figcaption></figure>'
             for img, tit, txt in p["galeria"])
         partes.append(f"""<section class="pres-bloque">
-  <h2 class="aparece">Cómo se ve</h2>
+  <h2 class="aparece">{E(p.get("vistas", "Capturas"))}</h2>
   <div class="pres-galeria">{figuras}</div>
 </section>""")
     pasos = "".join(f'<li class="aparece"><h3>{E(a)}</h3><p>{E(b)}</p></li>' for a, b in p["pasos"])
     partes.append(f"""<section class="pres-bloque pres-dos">
-  <h2 class="aparece">Cómo lo hice</h2>
+  <h2 class="aparece">{E(p.get("metodo", "Implementación"))}</h2>
   <div>
     <ol class="pres-pasos">{pasos}</ol>
     <div class="pres-tec aparece"><span>Herramientas</span>{chips(d['tecnologias'])}</div>
   </div>
 </section>""")
     if d.get("resultados"):
-        filas = "".join(f'<tr><th scope="row">{E(k)}</th><td>{E(v)}</td></tr>' for k, v in d["resultados"])
         partes.append(f"""<section class="pres-bloque pres-dos">
   <h2 class="aparece">Resultados</h2>
-  <div class="aparece"><table class="pres-tabla">{filas}</table></div>
+  <div class="aparece">{tabla_resultados(d)}</div>
 </section>""")
     if d.get("limites"):
         partes.append(f"""<section class="pres-bloque pres-dos">
@@ -367,20 +431,8 @@ def presentacion(d, base, fichas, vista_previa):
   <div class="aparece"><dl class="pres-meta"><div><dt>Estado</dt><dd>{E(d['estado'])}</dd></div><div><dt>Autoría</dt><dd>{E(d['autoria'])}</dd></div></dl>
   <ul class="pres-limites">{''.join(f'<li>{E(x)}</li>' for x in d['limites'])}</ul></div>
 </section>""")
-    aviso = f'<p class="pendiente">Antes de publicar: {E(d["pendiente"])}</p>' if d["borrador"] else ""
-    cuerpo = f"""<main id="contenido" class="pres" style="--tono:{t}">
-<header class="pres-cabeza">
-  <a class="volver" href="../index.html#{recorrido.CHAPTERS.get(d['slug'], 'galeria')}">Volver al recorrido</a>
-  <p class="area"><i></i>{E(d['area'])}</p>
-  <h1>{E(d['titulo'])}</h1>
-  <p class="pres-lema">{E(p['lema'])}</p>
-  {aviso}
-  <div class="botones">
-    {principal}
-    <a class="boton" href="#que-hace">Ver qué hace</a>
-  </div>
-</header>
-<figure class="pres-portada" data-inclinar>{portada_visual}</figure>
+    cuerpo = f"""<main id="contenido" class="pres" data-proyecto="{E(d['slug'])}" style="--tono:{t}">
+{cabecera(d, base, principal)}
 <div class="pres-cuerpo">
 {chr(10).join(partes)}
 <section class="tarjeta pres-cierre aparece">
@@ -392,51 +444,22 @@ def presentacion(d, base, fichas, vista_previa):
 </main>
 {pie(base)}"""
     return pagina(f"{d['titulo']} | Nicolás Sgandurra", d["resumen"], cuerpo, base, fichas,
-                  inicio="../index.html", proyectos="", vista_previa=vista_previa, clase="interior")
+                  inicio="../index.html", proyectos="", vista_previa=vista_previa, clase="interior", scripts=("ampliar",))
 
 
 def ficha(d, base, fichas, vista_previa):
     if d.get("presentacion"):
         return presentacion(d, base, fichas, vista_previa)
-    datos = [("Estado", d["estado"]), ("Autoría", d["autoria"]), ("Herramientas", ", ".join(d["tecnologias"]))]
-    meta = "".join(f"<div><dt>{k}</dt><dd>{E(v)}</dd></div>" for k, v in datos)
-    partes = [f'<dl class="tarjeta datos aparece">{meta}</dl>']
-    if d.get("imagen"):
-        clase = ' class="figura"' if d.get("figura") else ""
-        partes.append(f'<figure class="tarjeta aparece"><img{clase} src="{base}assets/img/{E(d["imagen"])}" alt="{E(d["pie"])}">'
-                      f'<figcaption>{E(d["pie"])}</figcaption></figure>')
-    elif d["slug"] != "facultad":
-        partes.append(f'<figure class="tarjeta aparece">{arte(d["slug"])}</figure>')
-    if d.get("casos"):
-        partes.append(recorrido.ficha_casos(d["casos"]))
-    else:
-        partes += ["<h2>Problema</h2>", f"<p>{E(d['problema'])}</p>", "<h2>Qué hice</h2>",
-                   "<ul>" + "".join(f"<li>{E(x)}</li>" for x in d["trabajo"]) + "</ul>"]
-    if d.get("resultados"):
-        filas = "".join(f'<tr><th scope="row">{E(k)}</th><td>{E(v)}</td></tr>' for k, v in d["resultados"])
-        partes += ["<h2>Resultados</h2>", f"<table>{filas}</table>"]
-    if d.get("limites"):
-        partes += ["<h2>Límites</h2>", "<ul>" + "".join(f"<li>{E(x)}</li>" for x in d["limites"]) + "</ul>"]
-    if d.get("enlaces"):
-        botones = "".join(f'<a class="boton" href="{E(u)}">{E(t)}</a>' for t, u in d["enlaces"])
-        partes.append(f'<div class="botones">{botones}</div>')
-    aviso = f'<p class="pendiente">Antes de publicar: {E(d["pendiente"])}</p>' if d["borrador"] else ""
-    cuerpo = f"""<main id="contenido">
-<header class="cabecera-ficha">
-  <a class="volver" href="../index.html#{recorrido.CHAPTERS.get(d['slug'], 'galeria')}">Volver al recorrido</a>
-  <p class="area"><i style="--tono:{tono(d)}"></i>{E(d['area'])}</p>
-  <h1>{E(d['titulo'])}</h1>
-  <p class="bajada">{E(d['resumen'])}</p>
-{aviso}
-</header>
-<article class="cuerpo-ficha">
-  {''.join(partes)}
-  {navegacion(d, fichas)}
-</article>
+    botones = "".join(f'<a class="boton" href="{E(u)}">{E(t)}</a>' for t, u in d.get("enlaces", []))
+    cuerpo = f"""<main id="contenido" class="pres" style="--tono:{tono(d)}">
+{cabecera(d, base, botones)}
+{datos(d)}
+{resumen_tecnico(d, base)}
+{navegacion(d, fichas)}
 </main>
 {pie(base)}"""
     return pagina(f"{d['titulo']} | Nicolás Sgandurra", d["resumen"], cuerpo, base, fichas,
-                  inicio="../index.html", proyectos="", vista_previa=vista_previa, clase="interior")
+                  inicio="../index.html", proyectos="", vista_previa=vista_previa, clase="interior", scripts=("ampliar",))
 
 
 def generar(destino, fichas, vista_previa=False):
@@ -463,7 +486,7 @@ ICONOS = {
 def enlaces(base, vista_previa=False):
     opciones = [
         ("linkedin", "LinkedIn", "Experiencia, formación y contacto", LINKEDIN, "#7cb4ff"),
-        ("portfolio", "Portfolio", "Proyectos con capturas y simuladores", f"{base}index.html", VERDE),
+        ("portfolio", "Portafolio", "Proyectos de ingeniería y software", f"{base}index.html", VERDE),
         ("github", "GitHub", "Código y repositorios públicos", GITHUB, "#c4a1ff"),
     ]
     filas = "\n".join(
@@ -488,14 +511,15 @@ def enlaces(base, vista_previa=False):
 <body>
 <main class="enlaces">
   <div class="enlaces-caja">
-    {icono(base)}
-    <h1>Nicolás Sgandurra</h1>
-    <p class="enlaces-rol">Técnico electricista y programador · Ingeniería Electromecánica, cursado completo</p>
-    <p class="enlaces-pregunta">¿Adónde querés ir?</p>
+    <header>
+      {icono(base)}
+      <h1>Nicolás Sgandurra</h1>
+      <p class="enlaces-rol">Técnico electricista y programador en San Rafael, Mendoza. Terminé de cursar Ingeniería Electromecánica en la UTN.</p>
+      <a class="enlaces-correo" href="mailto:{CORREO}">{CORREO}</a>
+    </header>
     <nav class="destinos" aria-label="Enlaces">
 {filas}
     </nav>
-    <a class="enlaces-correo" href="mailto:{CORREO}">{CORREO}</a>
   </div>
 </main>
 </body>

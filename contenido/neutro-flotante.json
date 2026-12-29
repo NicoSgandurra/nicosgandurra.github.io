@@ -4,19 +4,19 @@
   "titulo": "Simulador de neutro flotante",
   "sigla": "N",
   "imagen": "neutro-flotante.jpg",
-  "pie": "Cargas de 10, 20 y 40 Ω con el neutro desconectado.",
-  "resumen": "Muestra qué tensiones aparecen cuando se corta el neutro con cargas desequilibradas.",
+  "pie": "Ejemplo con el neutro abierto y cargas resistivas de 10, 20 y 40 Ω.",
+  "resumen": "Simulé cómo se redistribuyen las tensiones de una red trifásica al desconectar el neutro con cargas desiguales.",
   "estado": "Publicado",
   "autoria": "Proyecto personal, con asistencia de IA para programar.",
   "tecnologias": [
     "JavaScript",
     "Teorema de Millman"
   ],
-  "problema": "En una instalación trifásica desequilibrada, un neutro cortado sobretensiona unas fases y deja otras con tensión baja.",
+  "problema": "Con el neutro desconectado, las tres cargas dejan de tener un punto común de potencial fijo. En el ejemplo, la carga de 40 Ω recibe 288 V y la de 10 Ω recibe 144 V, aunque la fuente entrega 220 V por fase.",
   "trabajo": [
-    "Cálculo del desplazamiento del neutro con admitancias complejas.",
-    "Diagrama fasorial que responde a la magnitud y el ángulo de cada carga.",
-    "Comparación con el teorema de Millman en tres casos desequilibrados."
+    "Calculé el desplazamiento del punto neutro a partir de las admitancias complejas de las tres cargas.",
+    "Programé un diagrama fasorial que se actualiza al modificar la magnitud o el ángulo de cada impedancia.",
+    "Contrasté los resultados con el teorema de Millman en tres casos de carga desequilibrada."
   ],
   "resultados": [
     [
@@ -48,5 +48,7 @@
       "Ver el código",
       "https://github.com/NicoSgandurra/SimCircuitosElectricos"
     ]
-  ]
+  ],
+  "pregunta": "¿Por qué una carga recibe 288 V?",
+  "aporte": "Cómo calculé las tensiones"
 }

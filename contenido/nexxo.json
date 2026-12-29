@@ -5,7 +5,7 @@
   "sigla": "Nx",
   "tono": "#34c589",
   "imagen": "nexxo-tablero.jpg",
-  "pie": "Inicio del sistema, con datos de ejemplo.",
+  "pie": "Tablero de ventas, caja, stock y encargos con datos de ejemplo.",
   "resumen": "Sistema de gestión para un comercio de motos y repuestos, con ventas, stock, caja y encargos en un mismo programa.",
   "estado": "En uso, en paralelo con el sistema anterior",
   "autoria": "Desarrollo propio.",
@@ -17,19 +17,19 @@
     "TypeScript",
     "Tauri"
   ],
-  "problema": "Un comercio de motos, cascos, indumentaria y repuestos trabajaba con un sistema que no se adaptaba a su mostrador. Había que reemplazarlo sin frenar las ventas del día.",
+  "problema": "En un comercio de motos y repuestos, varios vendedores comparten los puestos de trabajo. Necesitan consultar existencias, cobrar y retomar encargos mientras el local sigue atendiendo.",
   "trabajo": [
-    "Relevamiento con el cliente del trabajo en mostrador, stock, caja y listas de proveedores.",
-    "Módulos de ventas, caja, encargos, catálogo, stock, etiquetas, importación de precios, reportes, permisos y respaldos.",
-    "Aplicación de escritorio para varias computadoras del local conectadas a la misma base de datos."
+    "Relevé con el dueño y los vendedores cómo atienden en el mostrador, controlan el stock y reciben las listas de precios.",
+    "Desarrollé diez módulos para ventas, caja, encargos, catálogo, stock, etiquetas, importación de precios, reportes, permisos y respaldos.",
+    "Conecté los puestos de escritorio a una base de datos común en la red local."
   ],
   "limites": [
     "La facturación electrónica está preparada en el entorno de pruebas de ARCA y todavía no se usa en producción.",
     "Las compras a proveedores y la publicación de precios en la web quedaron para una etapa siguiente."
   ],
   "presentacion": {
-    "lema": "Ventas, stock, caja y encargos de un comercio, en un mismo programa.",
-    "intro": "Nexxo es un sistema de gestión que hice a medida para un local de motos y repuestos. Antes de programar, relevé con el cliente cómo se vende en el mostrador, cómo se cobra y cómo llegan las listas de precios de los proveedores. Hoy funciona en el local en paralelo con el sistema anterior, mientras se completa el cambio.",
+    "lema": "Desarrollé un sistema de escritorio para vender repuestos, consultar el stock del local y del depósito y cerrar la caja por medio de pago.",
+    "intro": "Diseñé Nexxo para que cada vendedor pueda entrar con su PIN y usar el teclado o el lector de códigos. Durante la migración, el comercio usa ambos sistemas en paralelo y conserva el historial de operaciones.",
     "cifras": [
       [
         "70.000",
@@ -37,25 +37,25 @@
       ],
       [
         "10",
-        "módulos, de ventas a respaldos"
+        "módulos de gestión"
       ],
       [
         "2026",
-        "año en que entró en uso"
+        "inicio de uso en el local"
       ]
     ],
     "funciones": [
       [
         "Ventas y caja",
-        "Venta con lector de códigos y atajos de teclado, ticket o factura, devoluciones y cierre de caja con el detalle de cada medio de pago."
+        "El vendedor registra artículos con el lector o el teclado, emite el comprobante y gestiona devoluciones. Al cierre, la caja discrimina cada medio de pago."
       ],
       [
         "Catálogo y stock",
-        "Cada artículo tiene precios de lista, contado y cuotas, y stock separado por local y depósito. El sistema avisa cuando algo baja del mínimo."
+        "Cada ficha distingue el precio de lista, de contado y en cuotas. Muestra cuántas unidades quedan en cada ubicación y avisa si el stock cae por debajo del mínimo."
       ],
       [
         "Listas de proveedores",
-        "Importa las listas de precios que mandan los proveedores y actualiza el catálogo sin cargar artículo por artículo."
+        "El importador procesa las listas que envían los proveedores y actualiza los precios del catálogo en lote."
       ],
       [
         "Encargos",
@@ -79,7 +79,7 @@
       [
         "nexxo-productos.jpg",
         "Catálogo",
-        "Filtros por rubro, marca, talle y proveedor, con la ficha del artículo al costado."
+        "Se puede filtrar por rubro, marca, talle y proveedor sin perder de vista los precios y las existencias de la variante elegida."
       ],
       [
         "nexxo-acceso.jpg",
@@ -89,22 +89,27 @@
     ],
     "pasos": [
       [
-        "Relevamiento",
-        "Charlas con el dueño y los vendedores sobre el mostrador, el stock, la caja y las listas de proveedores."
+        "Relevamiento en el local",
+        "Con el dueño y los vendedores revisé el circuito de una venta, desde la consulta del precio hasta el cierre de caja."
       ],
       [
-        "Diseño",
-        "Una identidad propia, con nombre, símbolo y colores, y pantallas pensadas para trabajar con teclado y lector."
+        "Interfaz de escritorio",
+        "Diseñé la identidad de Nexxo y organicé la pantalla para que la búsqueda de productos y el comprobante queden visibles a la vez."
       ],
       [
-        "Desarrollo",
-        "Servidor en Python con FastAPI y base de datos PostgreSQL. La aplicación de escritorio está hecha en React y TypeScript."
+        "Red del comercio",
+        "Construí el cliente de escritorio con Tauri, React y TypeScript. Los puestos se conectan por la red local a un servidor en Python con FastAPI y PostgreSQL."
       ],
       [
-        "Puesta en marcha",
-        "Convive con el sistema anterior, del que trae el historial, hasta que el cambio esté completo."
+        "Migración del historial",
+        "Incorporé el historial del sistema anterior para que el personal pueda consultar operaciones previas durante el cambio."
       ]
     ],
-    "cierre": "Las capturas usan datos de ejemplo y el código es privado. Si querés ver el sistema funcionando, escribime y coordinamos una demostración."
-  }
+    "cierre": "Las capturas usan datos de ejemplo y el código es privado. Si querés ver el sistema funcionando, escribime y coordinamos una demostración.",
+    "accion": "Ver los módulos",
+    "vistas": "Nexxo en el mostrador",
+    "metodo": "Diseño y puesta en marcha"
+  },
+  "pregunta": "¿Cómo cambiar de sistema sin parar las ventas?",
+  "aporte": "Del mostrador al cierre de caja"
 }

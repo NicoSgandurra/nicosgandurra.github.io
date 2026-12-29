@@ -44,6 +44,8 @@ def pagina(titulo, descripcion, cuerpo, base="", vista_previa=False):
 {robots}
 <link rel="icon" href="{base}assets/favicon.svg">
 <link rel="stylesheet" href="{base}assets/estilo.css">
+<link rel="stylesheet" href="{base}assets/portfolio/fichas.css">
+<script src="{base}assets/portfolio/ampliar.js" defer></script>
 <script src="{base}assets/tema.js" defer></script>
 </head>
 <body>
@@ -71,6 +73,10 @@ def pagina(titulo, descripcion, cuerpo, base="", vista_previa=False):
 def tarjeta(d, base):
     if d.get("imagen"):
         vista = f'<img src="{base}assets/img/{E(d["imagen"])}" alt="" loading="lazy">'
+    elif d.get("casos"):
+        vista = f'<img class="plano" src="{base}assets/portfolio/linea-132.svg" alt="" loading="lazy">'
+    elif d["slug"] == "intercambiador-de-calor":
+        vista = f'<img src="{base}assets/portfolio/corte.webp" alt="" loading="lazy">'
     else:
         vista = f'<span class="sigla" aria-hidden="true">{E(d["sigla"])}</span>'
     marca = '<span class="borrador">Borrador</span>' if d["borrador"] else ""
@@ -95,43 +101,38 @@ def portada(fichas, vista_previa):
                     for nombre, resumen, url in portfolio.recorrido.EXTRAS)
     grupos.append(f'<section><h2>Material y herramientas</h2><ul>{otros}</ul></section>')
     cuerpo = """<section class="intro">
-  <h1>Proyectos de ingeniería</h1>
-  <p>Todas las fichas en una lista, cada una con el problema, lo que hice y sus límites.
-  La presentación está en la <a href="../index.html">página principal</a>.</p>
+  <h1>Catálogo de proyectos</h1>
+  <p>Elegí una ficha para consultar los cálculos, las herramientas y el alcance de cada trabajo. También podés <a href="../index.html#trabajo">recorrer los proyectos por escenas</a>.</p>
 </section>
 """ + "\n".join(grupos)
-    return pagina(f"{SITIO} | Proyectos de ingeniería",
+    return pagina(f"{SITIO} | Catálogo de proyectos",
                   "Proyectos de ingeniería eléctrica, simulación y software de Nicolás Sgandurra.",
                   cuerpo, "../", vista_previa)
 
 
 def ficha(d, vista_previa):
-    p = [f'<a class="volver" href="../index.html">Todos los proyectos</a>', '<article class="ficha">']
-    if d["borrador"]:
-        p.append(f'<p class="pendiente">Antes de publicar: {E(d["pendiente"])}</p>')
-    p += [f"<h1>{E(d['titulo'])}</h1>",
-          f'<p class="bajada">{E(d["resumen"])}</p>',
-          '<dl class="datos">']
-    for k, v in [("Estado", d["estado"]), ("Autoría", d["autoria"]), ("Herramientas", ", ".join(d["tecnologias"]))]:
-        p.append(f"<div><dt>{k}</dt><dd>{E(v)}</dd></div>")
-    p.append("</dl>")
-    if d.get("imagen"):
-        p.append(f'<figure><img src="../../assets/img/{E(d["imagen"])}" alt="{E(d["pie"])}">'
-                 f"<figcaption>{E(d['pie'])}</figcaption></figure>")
-    if d.get("casos"):
-        p.append(portfolio.recorrido.ficha_casos(d["casos"]))
-    else:
-        p += ["<h2>Problema</h2>", f"<p>{E(d['problema'])}</p>", "<h2>Qué hice</h2>",
-              "<ul>" + "".join(f"<li>{E(x)}</li>" for x in d["trabajo"]) + "</ul>"]
-    if d.get("resultados"):
-        filas = "".join(f'<tr><th scope="row">{E(k)}</th><td>{E(v)}</td></tr>' for k, v in d["resultados"])
-        p += ["<h2>Resultados</h2>", f"<table>{filas}</table>"]
-    if d.get("limites"):
-        p += ["<h2>Límites</h2>", "<ul>" + "".join(f"<li>{E(x)}</li>" for x in d["limites"]) + "</ul>"]
-    if d.get("enlaces"):
-        p.append('<p class="acciones">' + "".join(f'<a href="{E(u)}">{E(t)}</a>' for t, u in d["enlaces"]) + "</p>")
-    p.append("</article>")
-    return pagina(f"{d['titulo']} | {SITIO}", d["resumen"], "\n".join(p), "../../", vista_previa)
+    base = "../../"
+    aviso = f'<p class="pendiente">Antes de publicar: {E(d["pendiente"])}</p>' if d["borrador"] else ""
+    enlaces = list(d.get("enlaces", []))
+    if d.get("en_portada", True):
+        enlaces.insert(0, ("Ver presentación", f"{base}proyectos/{d['slug']}.html"))
+    acciones = "".join(f'<a href="{E(u)}">{E(t)}</a>' for t, u in enlaces)
+    cuerpo = f"""<a class="volver" href="../index.html">← Volver al catálogo</a>
+<article class="ficha">
+{aviso}
+  <div class="pres-arranque">
+    <header>
+      <small>{E(d['area'])}</small>
+      <h1>{E(d['titulo'])}</h1>
+      <p class="bajada">{E(d["resumen"])}</p>
+      <div class="acciones">{acciones}</div>
+    </header>
+    {portfolio.ilustracion(d, base)}
+  </div>
+  {portfolio.datos(d)}
+  {portfolio.resumen_tecnico(d, base)}
+</article>"""
+    return pagina(f"{d['titulo']} | {SITIO}", d["resumen"], cuerpo, base, vista_previa)
 
 
 def generar(destino, fichas, vista_previa=False):

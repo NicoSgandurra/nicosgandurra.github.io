@@ -5,16 +5,17 @@
 <script>document.documentElement.classList.replace('sin-js', 'js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MiBilletera | Nicolás Sgandurra</title>
-<meta name="description" content="Aplicación web de finanzas personales, con movimientos, tarjetas en cuotas, gastos fijos y ahorro.">
+<meta name="description" content="Aplicación web para registrar gastos y saber qué cuotas y pagos fijos vencen cada mes.">
 <meta name="theme-color" content="#08090a">
 <meta property="og:title" content="MiBilletera | Nicolás Sgandurra">
-<meta property="og:description" content="Aplicación web de finanzas personales, con movimientos, tarjetas en cuotas, gastos fijos y ahorro.">
+<meta property="og:description" content="Aplicación web para registrar gastos y saber qué cuotas y pagos fijos vencen cada mes.">
 <meta property="og:type" content="website">
 
 <link rel="icon" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/portfolio/portfolio.css">
-
+<link rel="stylesheet" href="../assets/portfolio/fichas.css">
 <script src="../assets/portfolio/pagina.js" defer></script>
+<script src="../assets/portfolio/ampliar.js" defer></script>
 </head>
 <body class="interior">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -29,41 +30,36 @@
   </ul></nav>
   <button class="buscar" type="button" data-paleta aria-haspopup="dialog" aria-label="Abrir el buscador del sitio"><span class="solo-escritorio">Buscar</span><span class="solo-movil">Menú</span><kbd data-atajo>Ctrl K</kbd></button>
 </header>
-<main id="contenido" class="pres" style="--tono:#f87192">
-<header class="pres-cabeza">
-  <a class="volver" href="../index.html#galeria">Volver al recorrido</a>
-  <p class="area"><i></i>Software y automatización</p>
-  <h1>MiBilletera</h1>
-  <p class="pres-lema">Ingresos, gastos, tarjetas y ahorros en una sola aplicación, en la computadora o en el celular.</p>
-  
-  <div class="botones">
-    <a class="boton lleno" href="mailto:nico.sgandurra@gmail.com?subject=MiBilletera">Pedir una demostración</a>
-    <a class="boton" href="#que-hace">Ver qué hace</a>
-  </div>
-</header>
-<figure class="pres-portada" data-inclinar><div class="marco con-captura" style="--tono:#f87192"><div class="captura"><div class="captura-barra" aria-hidden="true"><i></i><i></i><i></i></div><img src="../assets/img/mibilletera-resumen.jpg" alt="" loading="eager"></div></div></figure>
+<main id="contenido" class="pres" data-proyecto="mibilletera" style="--tono:#f87192">
+<a class="volver" href="../index.html#galeria">Volver al recorrido</a>
+<div class="pres-arranque">
+  <header class="pres-cabeza">
+    <p class="area"><i></i>Software y automatización</p>
+    <h1>MiBilletera</h1>
+    <p class="pres-lema">Creé una aplicación para registrar gastos, consultar vencimientos y ver cuánto del ingreso mensual queda disponible para ahorrar.</p>
+
+    <div class="botones"><a class="boton lleno" href="mailto:nico.sgandurra@gmail.com?subject=MiBilletera">Pedir una demostración</a><a class="boton" href="#que-hace">Ver las secciones</a></div>
+  </header>
+  <figure class="pres-portada"><a class="lamina" data-ampliar href="../assets/img/mibilletera-resumen.jpg" aria-label="Ampliar imagen. Resumen mensual con saldos y movimientos de ejemplo."><img src="../assets/img/mibilletera-resumen.jpg" alt="Resumen mensual con saldos y movimientos de ejemplo." loading="eager"><span class="zoom"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></a><figcaption>Resumen mensual con saldos y movimientos de ejemplo.</figcaption></figure>
+</div>
 <div class="pres-cuerpo">
 <dl class="pres-cifras"><div class="aparece"><dt>secciones, del resumen a las inversiones</dt><dd data-cifra>6</dd></div><div class="aparece"><dt>temas, claro y oscuro</dt><dd data-cifra>2</dd></div><div class="aparece"><dt>se instala como app en el celular</dt><dd data-cifra>PWA</dd></div></dl>
 <section class="pres-bloque pres-dos">
-  <h2 class="aparece">Qué es</h2>
-  <div class="aparece"><p class="pres-grande">MiBilletera es una aplicación web de finanzas personales. Tomé como referencia la app Cashew y le di la estética de cuaderno de Cuackdernos. Guarda los datos en la nube con Firebase y se puede instalar en el celular.</p></div>
-</section>
-<section class="pres-bloque pres-dos">
-  <h2 class="aparece">El problema</h2>
-  <div class="aparece"><p>Llevar las finanzas personales con tarjetas de crédito obliga a seguir cuotas, fechas de cierre y vencimientos, y una planilla simple no lo resuelve.</p></div>
+  <h2 class="aparece">¿En qué resumen entra la primera cuota?</h2>
+  <div class="aparece"><p class="pres-grande">Una compra hecha cerca del cierre de la tarjeta puede aparecer en el próximo resumen o en el siguiente. Para prever cuánto pagar cada mes hay que ubicar la primera cuota y sumar las que siguen pendientes.</p><p>La aplicación usa la fecha de cierre de cada tarjeta para asignar la primera cuota al vencimiento correspondiente. En el resumen mensual se puede consultar ese importe junto con los gastos fijos.</p></div>
 </section>
 <section class="pres-bloque" id="que-hace">
-  <h2 class="aparece">Qué hace</h2>
-  <div class="pres-funciones"><article class="tarjeta funcion aparece"><span class="funcion-num">01</span><h3>Resumen</h3><p>Saldo total, ingresos y egresos del mes, próximos vencimientos y la evolución del saldo.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">02</span><h3>Movimientos</h3><p>Lista por fecha con filtros por mes y año. En el celular, un movimiento se borra deslizándolo.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">03</span><h3>Tarjetas de crédito</h3><p>Límite disponible, monto a pagar y compras en cuotas. Según la fecha de cierre, ubica la primera cuota en el vencimiento que corresponde.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">04</span><h3>Gastos fijos</h3><p>Suscripciones y pagos mensuales con su día de cobro, para saber qué falta pagar.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">05</span><h3>Ahorro e inversiones</h3><p>Metas de ahorro con interés compuesto y seguimiento de inversiones.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">06</span><h3>Flujo del dinero</h3><p>Un gráfico en cascada muestra cómo se reparte el ingreso entre gastos fijos, variables y ahorro.</p></article></div>
+  <h2 class="aparece">Del movimiento al presupuesto mensual</h2>
+  <div class="pres-funciones"><article class="tarjeta funcion aparece"><span class="funcion-num">01</span><h3>Resumen</h3><p>Reúne el saldo, los ingresos y egresos del mes, la evolución del dinero disponible y los próximos vencimientos.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">02</span><h3>Movimientos</h3><p>Agrupa las operaciones por fecha. Se pueden filtrar por mes y año y, en el celular, borrar con un gesto.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">03</span><h3>Tarjetas de crédito</h3><p>Muestra el límite disponible, las compras en cuotas y cuánto corresponde pagar en el próximo vencimiento.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">04</span><h3>Gastos fijos</h3><p>Cada suscripción o pago mensual muestra el día de cobro para identificar lo que queda por pagar.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">05</span><h3>Ahorro e inversiones</h3><p>Permite seguir las inversiones y estimar el avance de las metas de ahorro con interés compuesto.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">06</span><h3>Flujo del dinero</h3><p>Un gráfico en cascada muestra cómo se reparte el ingreso entre gastos fijos, variables y ahorro.</p></article></div>
 </section>
 <section class="pres-bloque">
-  <h2 class="aparece">Cómo se ve</h2>
-  <div class="pres-galeria"><figure class="pres-figura aparece"><div class="lamina"><img src="../assets/img/mibilletera-movimientos.jpg" alt="Movimientos" loading="lazy"></div><figcaption><h3>Movimientos</h3><p>Ingresos, egresos y ajustes agrupados por día.</p></figcaption></figure><figure class="pres-figura aparece"><div class="lamina"><img src="../assets/img/mibilletera-cuotas.jpg" alt="Cuotas" loading="lazy"></div><figcaption><h3>Cuotas</h3><p>La aplicación calcula qué cuota toca según el cierre de la tarjeta y permite adelantarlas.</p></figcaption></figure><figure class="pres-figura aparece"><div class="lamina"><img src="../assets/img/mibilletera-programados.jpg" alt="Gastos fijos" loading="lazy"></div><figcaption><h3>Gastos fijos</h3><p>Cada suscripción muestra cuántos días faltan para el cobro.</p></figcaption></figure><figure class="pres-figura aparece"><div class="lamina"><img src="../assets/img/mibilletera-ahorro.jpg" alt="Metas de ahorro" loading="lazy"></div><figcaption><h3>Metas de ahorro</h3><p>El avance de cada meta, con el interés que genera.</p></figcaption></figure></div>
+  <h2 class="aparece">Un mes con datos de ejemplo</h2>
+  <div class="pres-galeria"><figure class="pres-figura aparece"><a class="lamina" data-ampliar href="../assets/img/mibilletera-movimientos.jpg" aria-label="Ampliar imagen. Movimientos"><img src="../assets/img/mibilletera-movimientos.jpg" alt="Movimientos" loading="lazy"><span class="zoom"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></a><figcaption><h3>Movimientos</h3><p>Ingresos, egresos y ajustes agrupados por día.</p></figcaption></figure><figure class="pres-figura aparece"><a class="lamina" data-ampliar href="../assets/img/mibilletera-cuotas.jpg" aria-label="Ampliar imagen. Cuotas"><img src="../assets/img/mibilletera-cuotas.jpg" alt="Cuotas" loading="lazy"><span class="zoom"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></a><figcaption><h3>Cuotas</h3><p>Cada compra muestra qué cuota corresponde al período. También se pueden adelantar cuotas.</p></figcaption></figure><figure class="pres-figura aparece"><a class="lamina" data-ampliar href="../assets/img/mibilletera-programados.jpg" aria-label="Ampliar imagen. Gastos fijos"><img src="../assets/img/mibilletera-programados.jpg" alt="Gastos fijos" loading="lazy"><span class="zoom"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></a><figcaption><h3>Gastos fijos</h3><p>Cada suscripción muestra cuántos días faltan para el cobro.</p></figcaption></figure><figure class="pres-figura aparece"><a class="lamina" data-ampliar href="../assets/img/mibilletera-ahorro.jpg" aria-label="Ampliar imagen. Metas de ahorro"><img src="../assets/img/mibilletera-ahorro.jpg" alt="Metas de ahorro" loading="lazy"><span class="zoom"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></a><figcaption><h3>Metas de ahorro</h3><p>El avance de cada meta, con el interés que genera.</p></figcaption></figure></div>
 </section>
 <section class="pres-bloque pres-dos">
-  <h2 class="aparece">Cómo lo hice</h2>
+  <h2 class="aparece">Una aplicación para escritorio y celular</h2>
   <div>
-    <ol class="pres-pasos"><li class="aparece"><h3>Diseño</h3><p>Estética de cuaderno, con fondo punteado, tarjetas redondeadas y una paleta pastel en claro y oscuro.</p></li><li class="aparece"><h3>Datos</h3><p>Firebase guarda los movimientos en la nube y el navegador los mantiene en caché para abrir rápido.</p></li><li class="aparece"><h3>Celular</h3><p>En la computadora hay una barra lateral. En el celular, la navegación pasa abajo y un botón flotante carga un gasto.</p></li></ol>
+    <ol class="pres-pasos"><li class="aparece"><h3>Diseño</h3><p>Tomé como referencia la aplicación Cashew y adapté la estética de cuaderno de Cuackdernos, con fondo punteado y temas claro y oscuro.</p></li><li class="aparece"><h3>Sincronización</h3><p>Usé Firebase para guardar los movimientos de la cuenta y una caché en el navegador para agilizar la carga.</p></li><li class="aparece"><h3>Navegación adaptable</h3><p>En escritorio usé una barra lateral. En la versión instalable para celular, los accesos quedan abajo y un botón flotante permite registrar gastos.</p></li></ol>
     <div class="pres-tec aparece"><span>Herramientas</span><ul class="chips"><li>JavaScript</li><li>Tailwind CSS</li><li>Chart.js</li><li>Firebase</li></ul></div>
   </div>
 </section>

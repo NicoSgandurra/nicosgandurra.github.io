@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Intercambiador de calor de casco y tubos | Nicolás Sgandurra</title>
-<meta name="description" content="Ocho simuladores en Python para diseñar y revisar un intercambiador metanol-agua.">
+<meta name="description" content="Programé ocho simuladores para estudiar cómo influyen el caudal y la geometría en el enfriamiento de metanol con agua.">
 
 <link rel="icon" href="../../assets/favicon.svg">
 <link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="stylesheet" href="../../assets/portfolio/fichas.css">
+<script src="../../assets/portfolio/ampliar.js" defer></script>
 <script src="../../assets/tema.js" defer></script>
 </head>
 <body>
@@ -21,23 +23,23 @@
   </nav>
 </header>
 <main>
-<a class="volver" href="../index.html">Todos los proyectos</a>
+<a class="volver" href="../index.html">← Volver al catálogo</a>
 <article class="ficha">
-<h1>Intercambiador de calor de casco y tubos</h1>
-<p class="bajada">Ocho simuladores en Python para diseñar y revisar un intercambiador metanol-agua.</p>
-<dl class="datos">
-<div><dt>Estado</dt><dd>Proyecto académico (2026)</dd></div>
-<div><dt>Autoría</dt><dd>Usa la biblioteca ht, de Caleb Bell.</dd></div>
-<div><dt>Herramientas</dt><dd>Python, ht, NumPy, SciPy, Matplotlib</dd></div>
-</dl>
-<h2>Problema</h2>
-<p>La memoria de cálculo de un intercambiador se hace una vez y con valores fijos. Cambiar un caudal o la geometría obliga a rehacerla entera.</p>
-<h2>Qué hice</h2>
-<ul><li>Réplica de la memoria de cálculo de 20 páginas: calor intercambiado, DMLT, coeficiente global y caídas de presión.</li><li>Comparación de cuatro métodos para el lado de la carcasa.</li><li>Optimización de geometría, análisis de sensibilidad, análisis económico y Monte Carlo.</li></ul>
-<h2>Resultados</h2>
-<table><tr><th scope="row">Calor intercambiado</th><td>56,3 kW</td></tr><tr><th scope="row">Coeficiente global calculado</th><td>607 W/m²K</td></tr><tr><th scope="row">Margen sobre el adoptado (500 W/m²K)</th><td>21 %</td></tr><tr><th scope="row">Caída de presión en tubos</th><td>10,75 kPa (límite 20 kPa)</td></tr><tr><th scope="row">Caída de presión en carcasa</th><td>0,90 kPa (límite 20 kPa)</td></tr></table>
-<h2>Límites</h2>
-<ul><li>No está validado contra un equipo real.</li><li>Las propiedades de los fluidos salen de tablas interpoladas.</li></ul>
+
+  <div class="pres-arranque">
+    <header>
+      <small>Ingeniería mecánica y térmica</small>
+      <h1>Intercambiador de calor de casco y tubos</h1>
+      <p class="bajada">Programé ocho simuladores para estudiar cómo influyen el caudal y la geometría en el enfriamiento de metanol con agua.</p>
+      <div class="acciones"><a href="../../proyectos/intercambiador-de-calor.html">Ver presentación</a></div>
+    </header>
+    <figure class="pres-portada"><a class="lamina" data-ampliar href="../../assets/portfolio/corte.webp" aria-label="Ampliar imagen. Corte ilustrativo del intercambiador de casco y tubos."><img src="../../assets/portfolio/corte.webp" alt="Corte ilustrativo del intercambiador de casco y tubos." loading="eager"><span class="zoom"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></a><figcaption>Corte ilustrativo del intercambiador de casco y tubos.</figcaption></figure>
+  </div>
+  <dl class="datos"><div><dt>Estado</dt><dd>Proyecto académico (2026)</dd></div><div><dt>Autoría</dt><dd>Desarrollé los simuladores con la biblioteca ht, de Caleb Bell.</dd></div><div><dt>Herramientas</dt><dd>Python, ht, NumPy, SciPy, Matplotlib</dd></div></dl>
+  <div class="resumen-tecnico">
+  <section><h2>¿Cómo cambia el diseño si varía el caudal?</h2><p>La memoria de cálculo ocupa 20 páginas. Para evaluar otro caudal de agua o una geometría distinta había que repetir los cálculos de transferencia de calor y pérdida de presión.</p><h2>Resultados</h2><table class="pres-tabla"><tr><th scope="row">Calor intercambiado</th><td>56,3 kW</td></tr><tr><th scope="row">Coeficiente global calculado</th><td>607 W/m²K</td></tr><tr><th scope="row">Margen sobre el adoptado (500 W/m²K)</th><td>21 %</td></tr><tr><th scope="row">Caída de presión en tubos</th><td>10,75 kPa (límite 20 kPa)</td></tr><tr><th scope="row">Caída de presión en carcasa</th><td>0,90 kPa (límite 20 kPa)</td></tr></table></section>
+  <section><h2>Desarrollo de los simuladores</h2><ul><li>Reproduje en Python el balance térmico, la diferencia media logarítmica de temperatura (DMLT), el coeficiente global y las caídas de presión.</li><li>Comparé cuatro métodos de cálculo del lado de la carcasa y evalué 3.600 configuraciones geométricas.</li><li>Estudié la sensibilidad del diseño y los costos. Usé Monte Carlo para analizar el efecto conjunto de las incertidumbres.</li></ul><h2>Alcance y límites</h2><ul><li>Los resultados corresponden al modelo de cálculo. Falta contrastarlos con mediciones de un equipo real.</li><li>Calculé las propiedades de los fluidos por interpolación de datos tabulados.</li></ul></section>
+</div>
 </article>
 </main>
 <footer>

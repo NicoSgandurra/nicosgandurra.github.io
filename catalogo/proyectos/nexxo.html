@@ -8,6 +8,8 @@
 
 <link rel="icon" href="../../assets/favicon.svg">
 <link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="stylesheet" href="../../assets/portfolio/fichas.css">
+<script src="../../assets/portfolio/ampliar.js" defer></script>
 <script src="../../assets/tema.js" defer></script>
 </head>
 <body>
@@ -21,22 +23,23 @@
   </nav>
 </header>
 <main>
-<a class="volver" href="../index.html">Todos los proyectos</a>
+<a class="volver" href="../index.html">← Volver al catálogo</a>
 <article class="ficha">
-<h1>Nexxo</h1>
-<p class="bajada">Sistema de gestión para un comercio de motos y repuestos, con ventas, stock, caja y encargos en un mismo programa.</p>
-<dl class="datos">
-<div><dt>Estado</dt><dd>En uso, en paralelo con el sistema anterior</dd></div>
-<div><dt>Autoría</dt><dd>Desarrollo propio.</dd></div>
-<div><dt>Herramientas</dt><dd>Python, FastAPI, PostgreSQL, React, TypeScript, Tauri</dd></div>
-</dl>
-<figure><img src="../../assets/img/nexxo-tablero.jpg" alt="Inicio del sistema, con datos de ejemplo."><figcaption>Inicio del sistema, con datos de ejemplo.</figcaption></figure>
-<h2>Problema</h2>
-<p>Un comercio de motos, cascos, indumentaria y repuestos trabajaba con un sistema que no se adaptaba a su mostrador. Había que reemplazarlo sin frenar las ventas del día.</p>
-<h2>Qué hice</h2>
-<ul><li>Relevamiento con el cliente del trabajo en mostrador, stock, caja y listas de proveedores.</li><li>Módulos de ventas, caja, encargos, catálogo, stock, etiquetas, importación de precios, reportes, permisos y respaldos.</li><li>Aplicación de escritorio para varias computadoras del local conectadas a la misma base de datos.</li></ul>
-<h2>Límites</h2>
-<ul><li>La facturación electrónica está preparada en el entorno de pruebas de ARCA y todavía no se usa en producción.</li><li>Las compras a proveedores y la publicación de precios en la web quedaron para una etapa siguiente.</li></ul>
+
+  <div class="pres-arranque">
+    <header>
+      <small>Software y automatización</small>
+      <h1>Nexxo</h1>
+      <p class="bajada">Sistema de gestión para un comercio de motos y repuestos, con ventas, stock, caja y encargos en un mismo programa.</p>
+      <div class="acciones"><a href="../../proyectos/nexxo.html">Ver presentación</a></div>
+    </header>
+    <figure class="pres-portada"><a class="lamina" data-ampliar href="../../assets/img/nexxo-tablero.jpg" aria-label="Ampliar imagen. Tablero de ventas, caja, stock y encargos con datos de ejemplo."><img src="../../assets/img/nexxo-tablero.jpg" alt="Tablero de ventas, caja, stock y encargos con datos de ejemplo." loading="eager"><span class="zoom"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></a><figcaption>Tablero de ventas, caja, stock y encargos con datos de ejemplo.</figcaption></figure>
+  </div>
+  <dl class="datos"><div><dt>Estado</dt><dd>En uso, en paralelo con el sistema anterior</dd></div><div><dt>Autoría</dt><dd>Desarrollo propio.</dd></div><div><dt>Herramientas</dt><dd>Python, FastAPI, PostgreSQL, React, TypeScript, Tauri</dd></div></dl>
+  <div class="resumen-tecnico">
+  <section><h2>¿Cómo cambiar de sistema sin parar las ventas?</h2><p>En un comercio de motos y repuestos, varios vendedores comparten los puestos de trabajo. Necesitan consultar existencias, cobrar y retomar encargos mientras el local sigue atendiendo.</p></section>
+  <section><h2>Del mostrador al cierre de caja</h2><ul><li>Relevé con el dueño y los vendedores cómo atienden en el mostrador, controlan el stock y reciben las listas de precios.</li><li>Desarrollé diez módulos para ventas, caja, encargos, catálogo, stock, etiquetas, importación de precios, reportes, permisos y respaldos.</li><li>Conecté los puestos de escritorio a una base de datos común en la red local.</li></ul><h2>Alcance y límites</h2><ul><li>La facturación electrónica está preparada en el entorno de pruebas de ARCA y todavía no se usa en producción.</li><li>Las compras a proveedores y la publicación de precios en la web quedaron para una etapa siguiente.</li></ul></section>
+</div>
 </article>
 </main>
 <footer>

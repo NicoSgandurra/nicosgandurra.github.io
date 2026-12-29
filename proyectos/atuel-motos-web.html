@@ -13,8 +13,9 @@
 
 <link rel="icon" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/portfolio/portfolio.css">
-
+<link rel="stylesheet" href="../assets/portfolio/fichas.css">
 <script src="../assets/portfolio/pagina.js" defer></script>
+<script src="../assets/portfolio/ampliar.js" defer></script>
 </head>
 <body class="interior">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -29,41 +30,36 @@
   </ul></nav>
   <button class="buscar" type="button" data-paleta aria-haspopup="dialog" aria-label="Abrir el buscador del sitio"><span class="solo-escritorio">Buscar</span><span class="solo-movil">Menú</span><kbd data-atajo>Ctrl K</kbd></button>
 </header>
-<main id="contenido" class="pres" style="--tono:#f43f5e">
-<header class="pres-cabeza">
-  <a class="volver" href="../index.html#atuel">Volver al recorrido</a>
-  <p class="area"><i></i>Sitios web</p>
-  <h1>Sitio web de Atuel Motos</h1>
-  <p class="pres-lema">El catálogo de un local de motos en internet, con precios, gastos y cuotas a la vista.</p>
-  
-  <div class="botones">
-    <a class="boton lleno" href="https://atuelmotos.com.ar/">Visitar el sitio</a>
-    <a class="boton" href="#que-hace">Ver qué hace</a>
-  </div>
-</header>
-<figure class="pres-portada" data-inclinar><div class="marco con-captura" style="--tono:#f43f5e"><div class="captura"><div class="captura-barra" aria-hidden="true"><i></i><i></i><i></i></div><img src="../assets/img/atuel-motos-inicio.jpg" alt="" loading="eager"></div></div></figure>
+<main id="contenido" class="pres" data-proyecto="atuel-motos-web" style="--tono:#ff6176">
+<a class="volver" href="../index.html#atuel">Volver al recorrido</a>
+<div class="pres-arranque">
+  <header class="pres-cabeza">
+    <p class="area"><i></i>Sitios web</p>
+    <h1>Sitio web de Atuel Motos</h1>
+    <p class="pres-lema">Armé el catálogo de un comercio de San Rafael para comparar motos nuevas y usadas, consultar gastos iniciales y simular cuotas.</p>
+
+    <div class="botones"><a class="boton lleno" href="https://atuelmotos.com.ar/">Visitar el sitio</a><a class="boton" href="#que-hace">Ver funciones</a></div>
+  </header>
+  <figure class="pres-portada"><a class="lamina" data-ampliar href="../assets/img/atuel-motos-inicio.jpg" aria-label="Ampliar imagen. Portada de Atuel Motos. Las cantidades indicadas corresponden al catálogo en el momento de la captura."><img src="../assets/img/atuel-motos-inicio.jpg" alt="Portada de Atuel Motos. Las cantidades indicadas corresponden al catálogo en el momento de la captura." loading="eager"><span class="zoom"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></a><figcaption>Portada de Atuel Motos. Las cantidades indicadas corresponden al catálogo en el momento de la captura.</figcaption></figure>
+</div>
 <div class="pres-cuerpo">
 <dl class="pres-cifras"><div class="aparece"><dt>motos en el catálogo</dt><dd data-cifra>16</dd></div><div class="aparece"><dt>cascos y prendas</dt><dd data-cifra>304</dd></div><div class="aparece"><dt>cuotas en el simulador</dt><dd data-cifra>3 a 24</dd></div></dl>
 <section class="pres-bloque pres-dos">
-  <h2 class="aparece">Qué es</h2>
-  <div class="aparece"><p class="pres-grande">Es el sitio de un comercio de motos, cascos e indumentaria de San Rafael. Muestra las motos nuevas y usadas con su precio y el detalle de los gastos de patentamiento y flete, y un catálogo de equipamiento que se actualiza desde una planilla de precios.</p></div>
-</section>
-<section class="pres-bloque pres-dos">
-  <h2 class="aparece">El problema</h2>
-  <div class="aparece"><p>Un comercio de motos de San Rafael necesitaba mostrar su catálogo y sus precios en internet, con la información de gastos y financiación antes de que el cliente llegue al local.</p></div>
+  <h2 class="aparece">¿Cuánto cuesta poner la moto en la calle?</h2>
+  <div class="aparece"><p class="pres-grande">El precio publicado de una moto es solo una parte del desembolso inicial. El cliente también necesita conocer el costo del patentamiento, el flete y las opciones de financiación antes de ir al local.</p><p>Separé en la ficha el valor de la unidad, el patentamiento y el flete. Desde ahí se puede simular la financiación. El comercio confirma los precios y las condiciones vigentes en el local.</p></div>
 </section>
 <section class="pres-bloque" id="que-hace">
-  <h2 class="aparece">Qué hace</h2>
-  <div class="pres-funciones"><article class="tarjeta funcion aparece"><span class="funcion-num">01</span><h3>Catálogo de motos</h3><p>Cada moto tiene galería de fotos, cilindrada, descripción, precio y una estimación de los gastos iniciales.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">02</span><h3>Simulador de cuotas</h3><p>Calcula la financiación en 3 a 24 cuotas fijas para la moto elegida.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">03</span><h3>Cascos e indumentaria</h3><p>Cascos, camperas, guantes y otros equipos, cada uno con su ficha y su precio.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">04</span><h3>Precios desde una planilla</h3><p>Un script actualiza todos los precios de una vez a partir de una planilla, con vista previa antes de aplicar.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">05</span><h3>Panel de administración</h3><p>El comercio carga y edita cascos e indumentaria desde un panel propio, sin tocar el código.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">06</span><h3>Buscadores y opiniones</h3><p>Datos estructurados para los buscadores y las opiniones de Google del local en la portada.</p></article></div>
+  <h2 class="aparece">De la ficha de la moto a la financiación</h2>
+  <div class="pres-funciones"><article class="tarjeta funcion aparece"><span class="funcion-num">01</span><h3>Catálogo de motos</h3><p>Cada moto tiene galería de fotos, cilindrada, descripción, precio y una estimación de los gastos iniciales.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">02</span><h3>Simulador de cuotas</h3><p>Calcula la financiación en 3 a 24 cuotas fijas para la moto elegida.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">03</span><h3>Cascos e indumentaria</h3><p>Cada casco, campera o par de guantes tiene su ficha con precio y descripción.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">04</span><h3>Precios desde una planilla</h3><p>El personal puede revisar los cambios antes de aplicar los nuevos precios a todo el catálogo de equipamiento.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">05</span><h3>Panel de administración</h3><p>El comercio carga y edita cascos e indumentaria desde un panel propio, sin tocar el código.</p></article><article class="tarjeta funcion aparece"><span class="funcion-num">06</span><h3>Buscadores y opiniones</h3><p>Agregué datos estructurados para los buscadores e integré las opiniones de Google del local en la portada.</p></article></div>
 </section>
 <section class="pres-bloque">
-  <h2 class="aparece">Cómo se ve</h2>
-  <div class="pres-galeria"><figure class="pres-figura aparece"><div class="lamina"><img src="../assets/img/atuel-motos-catalogo.jpg" alt="Motos destacadas" loading="lazy"></div><figcaption><h3>Motos destacadas</h3><p>Fotos del showroom, estado de cada unidad, precio y el desglose de patentamiento y flete.</p></figcaption></figure><figure class="pres-figura aparece"><div class="lamina"><img src="../assets/img/atuel-motos-financiacion.jpg" alt="Financiación" loading="lazy"></div><figcaption><h3>Financiación</h3><p>Acceso al simulador de cuotas y aviso de que las condiciones se confirman en el local.</p></figcaption></figure></div>
+  <h2 class="aparece">Catálogo y simulador</h2>
+  <div class="pres-galeria"><figure class="pres-figura aparece"><a class="lamina" data-ampliar href="../assets/img/atuel-motos-catalogo.jpg" aria-label="Ampliar imagen. Motos destacadas"><img src="../assets/img/atuel-motos-catalogo.jpg" alt="Motos destacadas" loading="lazy"><span class="zoom"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></a><figcaption><h3>Motos destacadas</h3><p>La ficha reúne fotos del salón, el estado de la unidad y los importes de la moto, el patentamiento y el flete.</p></figcaption></figure><figure class="pres-figura aparece"><a class="lamina" data-ampliar href="../assets/img/atuel-motos-financiacion.jpg" aria-label="Ampliar imagen. Financiación"><img src="../assets/img/atuel-motos-financiacion.jpg" alt="Financiación" loading="lazy"><span class="zoom"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M21 21l-5-5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0M7 10.5h7m-3.5-3.5v7"/></svg></span></a><figcaption><h3>Financiación</h3><p>El simulador permite elegir el plazo y consultar el importe estimado de cada cuota.</p></figcaption></figure></div>
 </section>
 <section class="pres-bloque pres-dos">
-  <h2 class="aparece">Cómo lo hice</h2>
+  <h2 class="aparece">Publicación y gestión del catálogo</h2>
   <div>
-    <ol class="pres-pasos"><li class="aparece"><h3>Alcance</h3><p>Definición con el comercio de qué mostrar, cómo presentar los precios y qué condiciones aclarar.</p></li><li class="aparece"><h3>Desarrollo</h3><p>Sitio en Astro y TypeScript, con la base de datos de productos en Supabase.</p></li><li class="aparece"><h3>Publicación</h3><p>Despliegue en Cloudflare, con las imágenes optimizadas para que el catálogo cargue rápido.</p></li></ol>
+    <ol class="pres-pasos"><li class="aparece"><h3>Precios y condiciones</h3><p>Definí con el comercio qué gastos mostrar por separado y qué condiciones debía confirmar el cliente en el local.</p></li><li class="aparece"><h3>Catálogo administrable</h3><p>Desarrollé el sitio con Astro y TypeScript y guardé los productos en Supabase. El personal puede editar el equipamiento desde un panel.</p></li><li class="aparece"><h3>Imágenes y publicación</h3><p>Optimicé las fotos del salón para el catálogo y publiqué la web en Cloudflare.</p></li></ol>
     <div class="pres-tec aparece"><span>Herramientas</span><ul class="chips"><li>Astro</li><li>TypeScript</li><li>Supabase</li><li>Cloudflare Workers</li></ul></div>
   </div>
 </section>
@@ -73,7 +69,7 @@
   <ul class="pres-limites"><li>Los precios y las condiciones se confirman en el local antes de contratar.</li></ul></div>
 </section>
 <section class="tarjeta pres-cierre aparece">
-  <p>El sitio está publicado y se puede recorrer. Si querés saber cómo está hecho, escribime.</p>
+  <p>Si te interesa cómo conecté el catálogo con la planilla de precios del comercio, escribime.</p>
   <div class="botones"><a class="boton lleno" href="mailto:nico.sgandurra@gmail.com?subject=Sitio%20web%20de%20Atuel%20Motos">Escribime</a><button class="boton" type="button" data-copiar="nico.sgandurra@gmail.com" hidden>Copiar el correo</button></div>
 </section>
 <nav class="pasar" aria-label="Otros proyectos">

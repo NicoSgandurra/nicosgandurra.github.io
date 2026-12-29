@@ -4,9 +4,9 @@
   "titulo": "Proyectos de la facultad",
   "sigla": "UTN",
   "tono": "#bd9aff",
-  "resumen": "Tres proyectos de la UTN San Rafael. Una red de distribución, el plan energético del sur de Mendoza y el diseño de una línea de alta tensión.",
+  "resumen": "En la UTN San Rafael trabajé en la red de un loteo en General Alvear, el plan energético del sur de Mendoza a 2040 y una línea de 132 kV entre Los Reyunos y Pedro Vargas.",
   "estado": "Trabajos académicos",
-  "autoria": "Trabajos académicos de la UTN San Rafael. Plan Sur 2040 y línea de 132 kV en equipo con Daniel Fendyk y Pablo Nuñez.",
+  "autoria": "Trabajé con Daniel Fendyk y Pablo Nuñez en Plan Sur 2040 y en la línea de 132 kV.",
   "tecnologias": [
     "Python",
     "Mathcad",
@@ -15,7 +15,7 @@
   ],
   "enlaces": [
     [
-      "Plan energético del sur mendocino 2040",
+      "Ver Plan Sur 2040",
       "https://nicosgandurra.github.io/Presentations-Deploy/tp7-plan-sur-2040/"
     ],
     [
@@ -52,9 +52,9 @@
           "12"
         ]
       ],
-      "detalle": "Los 83 apoyos urbanos incluyen tres estructuras de dos postes. En la red rural, 51 apoyos requieren 52 postes. Las seis subestaciones se reparten en partes iguales entre las dos redes.",
-      "limite": "Los 1.885 m de cable subterráneo de baja tensión corresponden al presupuesto rural, con reservas y conexiones, sin el parque fotovoltaico. En la red urbana se calcularon otros 447,1 m para los circuitos de baja tensión de las esquinas. No se incluyen la plaza ni el alumbrado en esa cifra.",
-      "nota": "Tomamos como referencias las reglamentaciones AEA 95201 y 95301 y las especificaciones de EDEMSA. El presupuesto rural incluye tres seccionadores fusibles en la entrada y nueve en las subestaciones. La coordinación definitiva depende de los equipos seleccionados."
+      "detalle": "En la red urbana, tres de los 83 apoyos llevan dos postes. En la rural, 51 apoyos requieren 52 postes. Cada red tiene tres subestaciones. De los 12 seccionadores fusibles rurales, tres están en la entrada y nueve en las subestaciones.",
+      "limite": "Los 1.885 m de cable subterráneo de baja tensión del presupuesto rural incluyen reservas y conexiones. El parque fotovoltaico queda fuera de ese cómputo. En las esquinas urbanas calculamos otros 447,1 m para baja tensión, sin contar la plaza ni el alumbrado.",
+      "nota": "Usamos las reglamentaciones AEA 95201 y 95301 y las especificaciones de EDEMSA. La coordinación definitiva de las protecciones depende de los equipos seleccionados."
     },
     {
       "id": "plan-sur",
@@ -85,7 +85,7 @@
         ]
       ],
       "detalle": "Propusimos una línea desde Mendoza Sur hasta el Parque Industrial San Rafael y un autotransformador de 150 MVA. Ordenamos las obras firmes en tres etapas.",
-      "limite": "Comparamos tres escenarios de demanda. En las líneas radiales largas evaluamos el costo de una segunda alimentación por separado. Las tres obras condicionadas solo se justifican si se alcanzan los umbrales previstos."
+      "limite": "Comparamos tres escenarios de demanda. Las tres obras condicionadas dependen de que la demanda alcance los umbrales previstos. En las líneas radiales largas evaluamos por separado el costo de una segunda alimentación."
     },
     {
       "id": "linea-132-kv",
@@ -116,7 +116,7 @@
         ]
       ],
       "detalle": "Comparamos alternativas de 132 y 220 kV. Para la opción de 132 kV analizamos el flujo de carga en operación normal y con un circuito o un transformador fuera de servicio. Verificamos la capacidad térmica y estudiamos el tendido, las estructuras, las fundaciones y la puesta a tierra.",
-      "limite": "Para calcular las acciones del viento y del hielo usamos la zona B de la AEA 95301. La revisión B corresponde a un anteproyecto. Para definir las fundaciones y la puesta a tierra faltan ensayos de suelo y mediciones de resistividad en los emplazamientos."
+      "limite": "Para calcular las acciones del viento y del hielo usamos la zona B de la AEA 95301. La revisión B es un anteproyecto. Para definir las fundaciones y la puesta a tierra faltan ensayos de suelo y mediciones de resistividad en cada emplazamiento."
     }
   ]
 }

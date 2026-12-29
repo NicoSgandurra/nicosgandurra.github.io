@@ -36,7 +36,7 @@ Los datos, textos y alcances se editan en `contenido/facultad.json`. El orden de
 
 ## Pruebas y publicación
 
-Con Node.js, Playwright y Chromium disponibles, ejecutá `node pruebas.cjs`. La prueba recorre las 35 escenas en 11 tamaños de ventana y comprueba controles, visor, buscador, calculadora y lectura sin JavaScript. Revisá además la animación WebGL en un navegador con aceleración gráfica.
+Con Node.js, Playwright y Chromium disponibles, ejecutá `node pruebas.cjs` y `node pruebas-fichas.cjs`. La primera prueba recorre las 35 escenas en 12 tamaños de ventana y comprueba controles, galería, visor, buscador, calculadora y lectura sin JavaScript. La segunda verifica las páginas interiores en nueve anchos de 320 a 2560 px, la ampliación de imágenes y los enlaces a cada trabajo de la facultad. Revisá además la animación WebGL en un navegador con aceleración gráfica.
 
 Mantené los materiales privados en `borradores/`. Si existen, el generador crea `vista-previa/`. Ambas carpetas están excluidas de Git. Revisá `git status --short` y `git diff --check` antes de publicar. Los JSON de `contenido/`, las imágenes de `assets/` y los archivos de código del repositorio serán públicos.
 
